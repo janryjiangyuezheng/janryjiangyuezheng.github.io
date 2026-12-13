@@ -148,7 +148,7 @@
  <h2 class="smalltitle" id="abstract">Abstract</h2>
  <div><p>These notes study <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>-divisible groups through the information retained by a finite layer, an isogeny class and a lift. Two elliptic reductions lead from Witt vectors to Dieudonné modules and Newton polygons. The Hodge filtration then controls infinitesimal lifts, leading to Serre–Tate coordinates and Lubin–Tate space. The final chapters follow a unit extension through its Tate module, Sen operator and crystalline periods.</p>
  <div class="booklinks"><a class="start" href="pdiv-finite.html">Start reading <span>→</span></a><a href="#outline-dieudonne">Parts IV–VII ↓</a><a href="#chapters">Contents ↓</a></div>
- <div class="paper-jump"><a href="p-divisible-groups.pdf" download>Download PDF · 29 chapters · 119 pages ↓</a></div>
+ <div class="paper-jump"><a href="p-divisible-groups.pdf" download>Download PDF · 29 chapters · 121 pages ↓</a></div>
  <p id="continue" hidden><a id="saved"></a></p>
  <details class="assume"><summary>Prerequisites and reading order</summary><p>Start with commutative algebra and basic scheme theory. The arithmetic chapters use local fields and continuous Galois actions. The comparison theorems also use sheaf cohomology.</p><p>For the classification over a perfect field, read Chapters 12–18. For deformations, follow Chapters 19–25. Compare the two elliptic reductions in Chapters 15 and 18 with the test for rational lines in Chapter 35.</p><p>The unit extension in Chapter 24 leads to Chapters 26–32. Chapter 27 also supplies the calculation of fixed vectors for the planned proof of Tate’s point pairing.</p><p>These notes grew out of a reading course with Bao Le Hung at Northwestern University in Fall 2025.</p></details></div>
 </div>
@@ -163,7 +163,7 @@
       </div>
     </div>
     <section class="edition-panel" id="expanded-outline" aria-label="Expanded outline">
-      <p class="explain">Parts IV–VII are now available in full. Open a title for section links, prerequisites and a problem. Elsewhere in the outline, § links point to related material in the 29-chapter reading edition.</p>
+      <p class="explain">The revised chapters include Chapter 1 and all of Parts IV–VII. Open a title for section links, prerequisites and a problem. Elsewhere in the outline, § links point to related material in the 29-chapter reading edition.</p>
       <nav class="part-nav" aria-label="Expanded outline parts"><ol><li><a href="#outline-finite"><span>I</span>Finite flat groups</a></li><li><a href="#outline-towers"><span>II</span>Towers and formal groups</a></li><li><a href="#outline-points"><span>III</span>Points and Tate’s theorems</a></li><li><a href="#outline-dieudonne"><span>IV</span>Witt vectors and Dieudonné theory</a></li><li><a href="#outline-slopes"><span>V</span>Isocrystals and Newton polygons</a></li><li><a href="#outline-crystals"><span>VI</span>Crystals and deformations</a></li><li><a href="#outline-local-moduli"><span>VII</span>Serre–Tate and Lubin–Tate theory</a></li><li><a href="#outline-hodge-tate"><span>VIII</span>Hodge–Tate and Sen theory</a></li><li><a href="#outline-integral"><span>IX</span>Crystalline representations</a></li><li><a href="#outline-geometry"><span>X</span>Universal covers and period maps</a></li><li><a href="#appendices"><span>A–D</span>Appendices</a></li></ol></nav><section class="part-group" id="outline-finite">
         <div class="part-intro">
           <h3><span class="smalltitle">Part I</span>Finite flat commutative group schemes</h3>
@@ -171,19 +171,20 @@
           <a href="https://www.math.purdue.edu/~tongliu/teaching/598/p-divisible.pdf#page=1">Tate, §1 ↗</a><a href="https://www.math.uni-bonn.de/people/rapoport/meine-lehre/veranstaltungen/Vorlesungen/2015ws_vl_morrow/2015ws_vl_p-div%20final.pdf#page=35">Morrow, §7 ↗</a>
           <a class="to-contents" href="#expanded-outline">Contents ↑</a>
         </div>
-        <ol class="plan"><li class="plan-row" id="plan-hopf">
+        <ol class="plan"><li class="plan-row ready" id="plan-hopf">
       <details class="plan-entry">
         <summary><span class="numeral">1</span>
-          <span class="description"><b>Finite groups in coordinates</b><span>In characteristic <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>, the schemes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mu_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> have the same tangent dimension. Their group laws distinguish them.</span></span>
+          <span class="description"><b>Finite group schemes and their points</b><span>Over <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">F</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>u</mi><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mi>u</mi><mi>r</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb F_p[u]/(u^r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal">u</span><span class="mclose">]</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, a truncated logarithm identifies the groups of points of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mu_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>. Two independent nilpotents reveal the difference.</span></span>
           <span class="toggle-mark" aria-hidden="true"></span>
         </summary>
-        <div class="units"><ol><li><span>1.1</span><div>Points on nonreduced rings</div></li><li><span>1.2</span><div>The Hopf algebra and its augmentation ideal</div></li><li><span>1.3</span><div>Kernels and the differential at the identity</div></li></ol>
+        <div class="units"><ol><li><span>1.1</span><div><a href="pdiv-finite.html#roots">Counting points over nonreduced rings</a></div></li><li><span>1.2</span><div><a href="pdiv-finite.html#hopf">The group law in coordinates</a></div></li><li><span>1.3</span><div><a href="pdiv-finite.html#kernels">Kernels and the choice of coordinate</a></div></li><li><span>1.4</span><div><a href="pdiv-finite.html#tangent">The differential at the identity</a></div></li></ol>
 
-          <div class="revisit"><span class="smalltitle">Problem</span><p>In characteristic <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>, compare the algebras and coproducts of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mu_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> after translating the identity to zero.</p></div>
+          <div class="revisit"><span class="smalltitle">Problem</span><p>Why does the logarithm identify <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mu_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> on each <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">F</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>u</mi><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mi>u</mi><mi>r</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb F_p[u]/(u^r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal">u</span><span class="mclose">]</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>? Find the obstruction on a ring with two independent nilpotents.</p></div>
           <a class="also" href="#plan-hopf">Permalink</a>
         </div>
       </details>
-      <div class="edition-links"><span>Related reading</span><a href="pdiv-finite.html#roots" title="§1.1 · A root with multiplicity" aria-label="§1.1 · A root with multiplicity">§1.1</a><a href="pdiv-finite.html#hopf" title="§1.2 · The group law in coordinates" aria-label="§1.2 · The group law in coordinates">§1.2</a><a href="pdiv-finite.html#kernels" title="§1.3 · Kernels and first derivatives" aria-label="§1.3 · Kernels and first derivatives">§1.3</a></div>
+      <div class="edition-links"><a href="pdiv-finite.html" data-file="pdiv-finite.html" data-n="1" data-title="Finite group schemes and their points">Read chapter 1 →</a>
+         <a href="p-divisible-groups.pdf#page=4">PDF p. 4 ↗</a></div>
     </li><li class="plan-row" id="plan-quotients">
       <details class="plan-entry">
         <summary><span class="numeral">2</span>
@@ -191,7 +192,7 @@
           <span class="toggle-mark" aria-hidden="true"></span>
         </summary>
         <div class="units"><ol><li><span>2.1</span><div>Local solutions to a division problem</div></li><li><span>2.2</span><div>Finite locally free descent and torsors</div></li><li><span>2.3</span><div>Representable quotients and multiplication of ranks</div></li></ol>
-          <div class="outline-deps"><span class="smalltitle">Prerequisites</span><a href="#plan-hopf">1. Finite groups in coordinates</a></div>
+          <div class="outline-deps"><span class="smalltitle">Prerequisites</span><a href="#plan-hopf">1. Finite group schemes and their points</a></div>
           <div class="revisit"><span class="smalltitle">Problem</span><p>Over <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">F</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb F_p(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span>, construct a finite flat cover on which <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> has a <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>th root. Identify the group that acts simply transitively on the fiber.</p></div>
           <a class="also" href="#plan-quotients">Permalink</a>
         </div>
@@ -345,13 +346,13 @@
           <span class="toggle-mark" aria-hidden="true"></span>
         </summary>
         <div class="units"><ol><li><span>12.1</span><div><a href="pdiv-witt.html#ghost">Witt polynomials and the first two addition laws</a></div></li><li><span>12.2</span><div><a href="pdiv-witt.html#lifts">Teichmüller lifts and Frobenius</a></div></li><li><span>12.3</span><div><a href="pdiv-witt.html#shift">Verschiebung and truncation</a></div></li><li><span>12.4</span><div><a href="pdiv-witt.html#covectors">The Artin–Hasse exponential and Witt covectors</a></div></li></ol>
-          <div class="outline-deps"><span class="smalltitle">Prerequisites</span><a href="#plan-hopf">1. Finite groups in coordinates</a></div>
+          <div class="outline-deps"><span class="smalltitle">Prerequisites</span><a href="#plan-hopf">1. Finite group schemes and their points</a></div>
           <div class="revisit"><span class="smalltitle">Problem</span><p>Compute the second Witt coordinate of a sum of two Teichmüller lifts. Why does checking the ghost coordinates over <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">F</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb F_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.975em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> alone fail?</p></div>
           <a class="also" href="#plan-witt">Permalink</a>
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-witt.html" data-file="pdiv-witt.html" data-n="12" data-title="Witt vectors and covectors">Read chapter 12 →</a>
-         <a href="p-divisible-groups.pdf#page=29">PDF p. 29 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=31">PDF p. 31 ↗</a></div>
     </li><li class="plan-row ready" id="plan-finite-modules">
       <details class="plan-entry">
         <summary><span class="numeral">13</span>
@@ -365,7 +366,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-finite-modules.html" data-file="pdiv-finite-modules.html" data-n="13" data-title="Finite Dieudonné modules">Read chapter 13 →</a>
-         <a href="p-divisible-groups.pdf#page=33">PDF p. 33 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=35">PDF p. 35 ↗</a></div>
     </li><li class="plan-row ready" id="plan-lattices">
       <details class="plan-entry">
         <summary><span class="numeral">14</span>
@@ -379,7 +380,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-frobenius.html" data-file="pdiv-frobenius.html" data-n="14" data-title="From finite modules to a free lattice">Read chapter 14 →</a>
-         <a href="p-divisible-groups.pdf#page=37">PDF p. 37 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=39">PDF p. 39 ↗</a></div>
     </li><li class="plan-row ready" id="plan-first-layer">
       <details class="plan-entry">
         <summary><span class="numeral">15</span>
@@ -393,7 +394,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-elliptic.html" data-file="pdiv-elliptic.html" data-n="15" data-title="The first truncation of an elliptic curve">Read chapter 15 →</a>
-         <a href="p-divisible-groups.pdf#page=41">PDF p. 41 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=43">PDF p. 43 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="outline-slopes">
         <div class="part-intro">
@@ -415,7 +416,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-isocrystals.html" data-file="pdiv-isocrystals.html" data-n="16" data-title="Inverting p and passing to isogenies">Read chapter 16 →</a>
-         <a href="p-divisible-groups.pdf#page=46">PDF p. 46 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=48">PDF p. 48 ↗</a></div>
     </li><li class="plan-row ready" id="plan-blocks">
       <details class="plan-entry">
         <summary><span class="numeral">17</span>
@@ -429,7 +430,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-blocks.html" data-file="pdiv-blocks.html" data-n="17" data-title="The Dieudonné–Manin classification">Read chapter 17 →</a>
-         <a href="p-divisible-groups.pdf#page=49">PDF p. 49 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=51">PDF p. 51 ↗</a></div>
     </li><li class="plan-row ready" id="plan-specialization">
       <details class="plan-entry">
         <summary><span class="numeral">18</span>
@@ -443,7 +444,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-newton.html" data-file="pdiv-newton.html" data-n="18" data-title="Newton polygons in families">Read chapter 18 →</a>
-         <a href="p-divisible-groups.pdf#page=53">PDF p. 53 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=55">PDF p. 55 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="outline-crystals">
         <div class="part-intro">
@@ -465,7 +466,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-pd.html" data-file="pdiv-pd.html" data-n="19" data-title="Divided powers and infinitesimal thickenings">Read chapter 19 →</a>
-         <a href="p-divisible-groups.pdf#page=57">PDF p. 57 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=59">PDF p. 59 ↗</a></div>
     </li><li class="plan-row ready" id="plan-crystal">
       <details class="plan-entry">
         <summary><span class="numeral">20</span>
@@ -479,7 +480,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-crystal.html" data-file="pdiv-crystal.html" data-n="20" data-title="The Dieudonné crystal and its Hodge filtration">Read chapter 20 →</a>
-         <a href="p-divisible-groups.pdf#page=61">PDF p. 61 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=63">PDF p. 63 ↗</a></div>
     </li><li class="plan-row ready" id="plan-messing">
       <details class="plan-entry">
         <summary><span class="numeral">21</span>
@@ -493,7 +494,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-messing.html" data-file="pdiv-messing.html" data-n="21" data-title="The Grothendieck–Messing lifting theorem">Read chapter 21 →</a>
-         <a href="p-divisible-groups.pdf#page=65">PDF p. 65 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=67">PDF p. 67 ↗</a></div>
     </li><li class="plan-row ready" id="plan-tangent">
       <details class="plan-entry">
         <summary><span class="numeral">22</span>
@@ -507,7 +508,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-tangent.html" data-file="pdiv-tangent.html" data-n="22" data-title="The universal deformation space">Read chapter 22 →</a>
-         <a href="p-divisible-groups.pdf#page=69">PDF p. 69 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=71">PDF p. 71 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="outline-local-moduli">
         <div class="part-intro">
@@ -529,7 +530,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-serre-tate.html" data-file="pdiv-serre-tate.html" data-n="23" data-title="Deforming an abelian variety">Read chapter 23 →</a>
-         <a href="p-divisible-groups.pdf#page=74">PDF p. 74 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=76">PDF p. 76 ↗</a></div>
     </li><li class="plan-row ready" id="plan-ordinary">
       <details class="plan-entry">
         <summary><span class="numeral">24</span>
@@ -543,7 +544,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-deformations.html" data-file="pdiv-deformations.html" data-n="24" data-title="Ordinary coordinates and the canonical lift">Read chapter 24 →</a>
-         <a href="p-divisible-groups.pdf#page=79">PDF p. 79 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=81">PDF p. 81 ↗</a></div>
     </li><li class="plan-row ready" id="plan-lubin-tate">
       <details class="plan-entry">
         <summary><span class="numeral">25</span>
@@ -557,7 +558,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-lubin-tate.html" data-file="pdiv-lubin-tate.html" data-n="25" data-title="Lubin–Tate deformation space">Read chapter 25 →</a>
-         <a href="p-divisible-groups.pdf#page=84">PDF p. 84 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=86">PDF p. 86 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="outline-hodge-tate">
         <div class="part-intro">
@@ -788,7 +789,7 @@
     </li></ol>
       </section>
       </section><section class="edition-panel" id="reading-edition" aria-label="Reading edition">
-      <p class="explain">The 29 chapters below follow the 119-page PDF. Numbers follow the full outline. Chapters 2 and 6 also cover material from 3 and 7. Chapters 10–11, 33–34 and 36 are reserved for later installments.</p>
+      <p class="explain">The 29 chapters below follow the 121-page PDF. Numbers follow the full outline. Chapters 2 and 6 also cover material from 3 and 7. Chapters 10–11, 33–34 and 36 are reserved for later installments.</p>
       <nav class="part-nav" aria-label="Reading edition parts"><ol><li><a href="#part-towers"><span>I</span>Finite flat commutative group schemes</a></li><li><a href="#part-formal"><span>II</span>Barsotti–Tate groups and formal Lie groups</a></li><li><a href="#part-points"><span>III</span>Points, duality and Tate’s theorems</a></li><li><a href="#part-modules"><span>IV</span>Witt vectors and Dieudonné theory</a></li><li><a href="#part-slopes"><span>V</span>Isocrystals and Newton polygons</a></li><li><a href="#part-crystals"><span>VI</span>Crystals and deformation theory</a></li><li><a href="#part-lifts"><span>VII</span>Serre–Tate and Lubin–Tate theory</a></li><li><a href="#part-sen"><span>VIII</span>Hodge–Tate decomposition and Sen theory</a></li><li><a href="#part-periods"><span>IX</span>Crystalline representations and integral classification</a></li><li><a href="#part-geometry"><span>X</span>Universal covers and period maps</a></li></ol></nav><section class="part-group" id="part-towers">
         <div class="part-intro">
           <h3><span class="smalltitle">Part I</span>Finite flat commutative group schemes</h3>
@@ -799,12 +800,12 @@
         <ol class="plan"><li class="plan-row ready" id="chapter-finite">
       <details class="plan-entry">
         <summary><span class="numeral">1</span>
-          <span class="description"><b>Finite group schemes and their points</b><span>What can a nilpotent element detect about a group with only one geometric point?</span></span>
+          <span class="description"><b>Finite group schemes and their points</b><span>Can two nonisomorphic group schemes give isomorphic groups of points over every ring <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">F</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>u</mi><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mi>u</mi><mi>r</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb F_p[u]/(u^r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal">u</span><span class="mclose">]</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>?</span></span>
           <span class="toggle-mark" aria-hidden="true"></span>
         </summary>
-        <div class="units"><ol><li><span>1.1</span><div><a href="pdiv-finite.html#roots">A root with multiplicity</a></div></li><li><span>1.2</span><div><a href="pdiv-finite.html#hopf">The group law in coordinates</a></div></li><li><span>1.3</span><div><a href="pdiv-finite.html#kernels">Kernels and first derivatives</a></div></li></ol>
+        <div class="units"><ol><li><span>1.1</span><div><a href="pdiv-finite.html#roots">Counting points over nonreduced rings</a></div></li><li><span>1.2</span><div><a href="pdiv-finite.html#hopf">The group law in coordinates</a></div></li><li><span>1.3</span><div><a href="pdiv-finite.html#kernels">Kernels and the choice of coordinate</a></div></li><li><span>1.4</span><div><a href="pdiv-finite.html#tangent">The differential at the identity</a></div></li></ol>
 
-          <div class="revisit"><span class="smalltitle">Review</span><p>Over a field of characteristic <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>, distinguish <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mu_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> using the coproduct. Why do their tangent spaces agree?</p></div>
+          <div class="revisit"><span class="smalltitle">Review</span><p>Why does the logarithm identify <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mu_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> on each <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">F</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>u</mi><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mi>u</mi><mi>r</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb F_p[u]/(u^r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal">u</span><span class="mclose">]</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>? Find the obstruction on a ring with two independent nilpotents.</p></div>
           <a class="also" href="#chapter-finite">Permalink</a>
         </div>
       </details>
@@ -823,7 +824,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-exact.html" data-file="pdiv-exact.html" data-n="2" data-title="Flat covers and Cartier duality">Read chapter 2 →</a>
-         <a href="p-divisible-groups.pdf#page=7">PDF p. 7 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=9">PDF p. 9 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-formal">
         <div class="part-intro">
@@ -845,7 +846,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-height.html" data-file="pdiv-height.html" data-n="4" data-title="Torsion towers, height and isogenies">Read chapter 4 →</a>
-         <a href="p-divisible-groups.pdf#page=11">PDF p. 11 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=13">PDF p. 13 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-components">
       <details class="plan-entry">
         <summary><span class="numeral">5</span>
@@ -859,7 +860,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-components.html" data-file="pdiv-components.html" data-n="5" data-title="The connected–étale sequence">Read chapter 5 →</a>
-         <a href="p-divisible-groups.pdf#page=14">PDF p. 14 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=16">PDF p. 16 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-formal">
       <details class="plan-entry">
         <summary><span class="numeral">6</span>
@@ -873,7 +874,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-formal.html" data-file="pdiv-formal.html" data-n="6" data-title="Formal groups from connected towers">Read chapter 6 →</a>
-         <a href="p-divisible-groups.pdf#page=18">PDF p. 18 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=20">PDF p. 20 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-points">
         <div class="part-intro">
@@ -895,7 +896,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-points.html" data-file="pdiv-points.html" data-n="8" data-title="Completed points and the logarithm">Read chapter 8 →</a>
-         <a href="p-divisible-groups.pdf#page=23">PDF p. 23 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=25">PDF p. 25 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-duality">
       <details class="plan-entry">
         <summary><span class="numeral">9</span>
@@ -909,7 +910,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-duality.html" data-file="pdiv-duality.html" data-n="9" data-title="Cartier duality and the Tate module">Read chapter 9 →</a>
-         <a href="p-divisible-groups.pdf#page=26">PDF p. 26 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=28">PDF p. 28 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-modules">
         <div class="part-intro">
@@ -931,7 +932,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-witt.html" data-file="pdiv-witt.html" data-n="12" data-title="Witt vectors and covectors">Read chapter 12 →</a>
-         <a href="p-divisible-groups.pdf#page=29">PDF p. 29 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=31">PDF p. 31 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-finite-modules">
       <details class="plan-entry">
         <summary><span class="numeral">13</span>
@@ -945,7 +946,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-finite-modules.html" data-file="pdiv-finite-modules.html" data-n="13" data-title="Finite Dieudonné modules">Read chapter 13 →</a>
-         <a href="p-divisible-groups.pdf#page=33">PDF p. 33 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=35">PDF p. 35 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-frobenius">
       <details class="plan-entry">
         <summary><span class="numeral">14</span>
@@ -959,7 +960,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-frobenius.html" data-file="pdiv-frobenius.html" data-n="14" data-title="From finite modules to a free lattice">Read chapter 14 →</a>
-         <a href="p-divisible-groups.pdf#page=37">PDF p. 37 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=39">PDF p. 39 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-elliptic">
       <details class="plan-entry">
         <summary><span class="numeral">15</span>
@@ -973,7 +974,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-elliptic.html" data-file="pdiv-elliptic.html" data-n="15" data-title="The first truncation of an elliptic curve">Read chapter 15 →</a>
-         <a href="p-divisible-groups.pdf#page=41">PDF p. 41 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=43">PDF p. 43 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-slopes">
         <div class="part-intro">
@@ -995,7 +996,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-isocrystals.html" data-file="pdiv-isocrystals.html" data-n="16" data-title="Inverting p and passing to isogenies">Read chapter 16 →</a>
-         <a href="p-divisible-groups.pdf#page=46">PDF p. 46 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=48">PDF p. 48 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-blocks">
       <details class="plan-entry">
         <summary><span class="numeral">17</span>
@@ -1009,7 +1010,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-blocks.html" data-file="pdiv-blocks.html" data-n="17" data-title="The Dieudonné–Manin classification">Read chapter 17 →</a>
-         <a href="p-divisible-groups.pdf#page=49">PDF p. 49 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=51">PDF p. 51 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-newton">
       <details class="plan-entry">
         <summary><span class="numeral">18</span>
@@ -1023,7 +1024,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-newton.html" data-file="pdiv-newton.html" data-n="18" data-title="Newton polygons in families">Read chapter 18 →</a>
-         <a href="p-divisible-groups.pdf#page=53">PDF p. 53 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=55">PDF p. 55 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-crystals">
         <div class="part-intro">
@@ -1045,7 +1046,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-pd.html" data-file="pdiv-pd.html" data-n="19" data-title="Divided powers and infinitesimal thickenings">Read chapter 19 →</a>
-         <a href="p-divisible-groups.pdf#page=57">PDF p. 57 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=59">PDF p. 59 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-crystal">
       <details class="plan-entry">
         <summary><span class="numeral">20</span>
@@ -1059,7 +1060,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-crystal.html" data-file="pdiv-crystal.html" data-n="20" data-title="The Dieudonné crystal and its Hodge filtration">Read chapter 20 →</a>
-         <a href="p-divisible-groups.pdf#page=61">PDF p. 61 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=63">PDF p. 63 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-messing">
       <details class="plan-entry">
         <summary><span class="numeral">21</span>
@@ -1073,7 +1074,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-messing.html" data-file="pdiv-messing.html" data-n="21" data-title="The Grothendieck–Messing lifting theorem">Read chapter 21 →</a>
-         <a href="p-divisible-groups.pdf#page=65">PDF p. 65 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=67">PDF p. 67 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-tangent">
       <details class="plan-entry">
         <summary><span class="numeral">22</span>
@@ -1087,7 +1088,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-tangent.html" data-file="pdiv-tangent.html" data-n="22" data-title="The universal deformation space">Read chapter 22 →</a>
-         <a href="p-divisible-groups.pdf#page=69">PDF p. 69 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=71">PDF p. 71 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-lifts">
         <div class="part-intro">
@@ -1109,7 +1110,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-serre-tate.html" data-file="pdiv-serre-tate.html" data-n="23" data-title="Deforming an abelian variety">Read chapter 23 →</a>
-         <a href="p-divisible-groups.pdf#page=74">PDF p. 74 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=76">PDF p. 76 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-deformations">
       <details class="plan-entry">
         <summary><span class="numeral">24</span>
@@ -1123,7 +1124,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-deformations.html" data-file="pdiv-deformations.html" data-n="24" data-title="Ordinary coordinates and the canonical lift">Read chapter 24 →</a>
-         <a href="p-divisible-groups.pdf#page=79">PDF p. 79 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=81">PDF p. 81 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-lubin-tate">
       <details class="plan-entry">
         <summary><span class="numeral">25</span>
@@ -1137,7 +1138,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-lubin-tate.html" data-file="pdiv-lubin-tate.html" data-n="25" data-title="Lubin–Tate deformation space">Read chapter 25 →</a>
-         <a href="p-divisible-groups.pdf#page=84">PDF p. 84 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=86">PDF p. 86 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-sen">
         <div class="part-intro">
@@ -1159,7 +1160,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-tate.html" data-file="pdiv-tate.html" data-n="26" data-title="The Hodge–Tate exact sequence">Read chapter 26 →</a>
-         <a href="p-divisible-groups.pdf#page=89">PDF p. 89 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=91">PDF p. 91 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-cohomology">
       <details class="plan-entry">
         <summary><span class="numeral">27</span>
@@ -1173,7 +1174,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-cohomology.html" data-file="pdiv-cohomology.html" data-n="27" data-title="Continuous cohomology of Tate twists">Read chapter 27 →</a>
-         <a href="p-divisible-groups.pdf#page=92">PDF p. 92 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=94">PDF p. 94 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-sen">
       <details class="plan-entry">
         <summary><span class="numeral">28</span>
@@ -1187,7 +1188,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-sen.html" data-file="pdiv-sen.html" data-n="28" data-title="Finite vectors and the Sen operator">Read chapter 28 →</a>
-         <a href="p-divisible-groups.pdf#page=96">PDF p. 96 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=98">PDF p. 98 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-weights">
       <details class="plan-entry">
         <summary><span class="numeral">29</span>
@@ -1201,7 +1202,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-weights.html" data-file="pdiv-weights.html" data-n="29" data-title="Weights and the Hodge–Tate splitting">Read chapter 29 →</a>
-         <a href="p-divisible-groups.pdf#page=101">PDF p. 101 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=103">PDF p. 103 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-periods">
         <div class="part-intro">
@@ -1223,7 +1224,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-periods.html" data-file="pdiv-periods.html" data-n="30" data-title="The cyclotomic period">Read chapter 30 →</a>
-         <a href="p-divisible-groups.pdf#page=105">PDF p. 105 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=107">PDF p. 107 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-derham">
       <details class="plan-entry">
         <summary><span class="numeral">31</span>
@@ -1237,7 +1238,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-derham.html" data-file="pdiv-derham.html" data-n="31" data-title="The de Rham filtration">Read chapter 31 →</a>
-         <a href="p-divisible-groups.pdf#page=108">PDF p. 108 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=110">PDF p. 110 ↗</a></div>
     </li><li class="plan-row ready" id="chapter-crystalline">
       <details class="plan-entry">
         <summary><span class="numeral">32</span>
@@ -1251,7 +1252,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-crystalline.html" data-file="pdiv-crystalline.html" data-n="32" data-title="Frobenius and the Hodge line">Read chapter 32 →</a>
-         <a href="p-divisible-groups.pdf#page=112">PDF p. 112 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=114">PDF p. 114 ↗</a></div>
     </li></ol>
       </section><section class="part-group" id="part-geometry">
         <div class="part-intro">
@@ -1273,7 +1274,7 @@
         </div>
       </details>
       <div class="edition-links"><a href="pdiv-modification.html" data-file="pdiv-modification.html" data-n="35" data-title="A modification at infinity">Read chapter 35 →</a>
-         <a href="p-divisible-groups.pdf#page=116">PDF p. 116 ↗</a></div>
+         <a href="p-divisible-groups.pdf#page=118">PDF p. 118 ↗</a></div>
     </li></ol>
       </section>
       </section>
