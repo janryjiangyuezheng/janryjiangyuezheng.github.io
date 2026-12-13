@@ -1223,6 +1223,20 @@
 .geo-reading .geo-theorem::before {
   border-left: 3px solid var(--rule);
 }
+.geo-reading .geo-definition em {
+  font-weight: 700;
+  font-style: normal;
+  color: var(--ink);
+}
+.geo-reading .geo-argument p:has(> strong:first-child) {
+  margin-top: 1.05em;
+}
+.geo-reading .geo-argument p:first-child {
+  margin-top: 0;
+}
+.geo-reading .geo-argument p > strong:first-child {
+  color: var(--ink);
+}
 .geo-reading :is(.geo-example, .geo-remark) {
   --rule: var(--muted);
 }
@@ -1257,7 +1271,7 @@
 .geo-reading .geo-proof {
   margin: -0.94rem 0 1.5rem;
   font: var(--technical);
-  scroll-margin-top: 4rem;
+  scroll-margin-top: min(12rem, 26vh);
 }
 .geo-reading .geo-proof summary {
   color: var(--accent);
