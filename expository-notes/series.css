@@ -1165,3 +1165,157 @@
 .lecture-key li a + a {
   margin-top: 0.32rem;
 }
+
+/* The statement and its argument use the full width for display mathematics. */
+.geo-reading .geo-item {
+  --rule: var(--accent);
+  position: relative;
+  margin: 1.65rem 0 1.35rem;
+  font: var(--technical);
+  scroll-margin-top: 4.6rem;
+}
+.geo-reading .geo-item::before {
+  content: '';
+  position: absolute;
+  inset: 0.24em auto 0.22em -1.05rem;
+  border-left: 2px solid color-mix(in srgb, var(--rule) 55%, var(--paper));
+}
+.geo-reading .geo-theorem {
+  --rule: var(--ochre);
+}
+.geo-reading .geo-theorem::before {
+  border-left: 3px solid var(--rule);
+}
+.geo-reading :is(.geo-example, .geo-remark) {
+  --rule: var(--muted);
+}
+.geo-reading :is(.geo-example, .geo-remark)::before {
+  display: none;
+}
+.geo-reading .geo-item h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1em 0.6em;
+  margin: 0 0 0.48em;
+  font: 540 1.25rem/1.32 var(--display);
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
+.geo-reading .geo-number {
+  color: var(--rule);
+  text-decoration: none;
+  font: 620 1rem/1.4 var(--sans);
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.geo-reading .geo-number:hover,
+.geo-reading .geo-number:focus-visible {
+  text-decoration: underline;
+}
+.geo-reading .geo-item:target h3 {
+  background: var(--tint);
+  outline: 0.35rem solid var(--tint);
+}
+.geo-reading .geo-proof {
+  margin: -0.94rem 0 1.5rem;
+  font: var(--technical);
+  scroll-margin-top: 4rem;
+}
+.geo-reading .geo-proof summary {
+  color: var(--accent);
+  width: fit-content;
+  cursor: pointer;
+  padding: 0.42rem 0.6rem 0.42rem 0;
+  font: italic 1.1rem/1.43 var(--serif);
+}
+.geo-reading .geo-proof summary::marker {
+  font-size: 0.72em;
+}
+.geo-reading .geo-argument {
+  padding: 0.15rem 0 0.6rem;
+}
+.geo-reading .geo-qed {
+  color: var(--accent);
+  display: block;
+  text-align: right;
+  line-height: 1;
+}
+.geo-reading :is(.geo-item, .geo-argument) p.indent {
+  text-indent: 0;
+  margin-top: 0.56em;
+}
+.geo-reading .geo-tools {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1.45rem;
+  font: 500 0.925rem/1.45 var(--sans);
+  color: var(--accent);
+}
+.geo-tools summary,
+.geo-tools button {
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+.geo-tools button {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.geo-index[open] {
+  width: 100%;
+}
+.geo-index ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+}
+.geo-index li {
+  border-top: 1px solid var(--line);
+}
+.geo-index li a {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.12rem 0.6rem;
+  padding: 0.52rem 0;
+  text-decoration: none;
+  color: var(--ink);
+}
+.geo-index li a span {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.geo-index li a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 45rem) {
+  .geo-reading .geo-item::before {
+    left: -0.63rem;
+  }
+  .geo-reading .geo-item h3 {
+    font-size: 1.17rem;
+  }
+  .geo-reading .geo-number {
+    font-size: 0.935rem;
+  }
+  .geo-reading .geo-proof summary {
+    padding-block: 0.66rem;
+  }
+  .geo-index li a {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .geo-reading .geo-tools {
+    display: none;
+  }
+  .geo-reading .geo-item h3,
+  .geo-reading .geo-proof summary {
+    break-after: avoid;
+  }
+}
