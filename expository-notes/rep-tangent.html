@@ -36,7 +36,7 @@
     </header>
     <main class="reading chapter rep-reading">
  <header class="chapter-header"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-lie">Vol. V · Lie groups and algebras</a></p>
- <p class="context">Part I · Lie groups and Lie algebras <span class="draft-mark">Draft</span></p><h1>What multiplication remembers at the identity</h1><div class="paper-jump"><a href="representation-theory.pdf#page=5">In the paper · p. 5 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
+ <p class="context">Collected edition · Part I · Lie groups and Lie algebras <span class="draft-mark">Draft</span></p><h1>What multiplication remembers at the identity</h1><div class="paper-jump"><a href="representation-theory.pdf#page=5">In the paper · p. 5 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open>
  <summary>Chapter 2<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-short="2.1  Velocities at one point" data-n="1" href="#velocity">Velocities at one point</a></li><li><a data-short="2.2  Moving at constant velocity" data-n="2" href="#exponential">Moving at constant velocity</a></li><li><a data-short="2.3  Differentiating conjugation twice" data-n="3" href="#bracket">Differentiating conjugation twice</a></li><li><a data-short="2.4  The quadratic term of a product" data-n="4" href="#product">The quadratic term of a product</a></li><li><a data-short="2.5  One exponential or several?" data-n="5" href="#local">One exponential or several?</a></li><li><a data-short="Exercise" data-n="•" href="#exercise">Exercise</a></li><li><a data-short="References" data-n="§" href="#references">References</a></li></ol><div class="reading-path">
@@ -189,7 +189,7 @@
       if (currentChapter === next) return;
       currentChapter?.removeAttribute('aria-current');
       currentChapter = next;
-     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash]))} catch {}
+     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash, new URLSearchParams(location.search).get('path')]))} catch {}
       currentChapter.setAttribute('aria-current', 'location');
       if (desktop.matches && contents.open) {
         const rail = contents.closest('nav');

@@ -36,7 +36,7 @@
     </header>
     <main class="reading chapter rep-reading">
  <header class="chapter-header"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-real">Vol. VIII · Compact and real groups</a></p>
- <p class="context">Part V · Real forms and harmonic analysis <span class="draft-mark">Draft</span></p><h1>Hearing the sphere</h1><div class="paper-jump"><a href="representation-theory.pdf#page=47">In the paper · p. 47 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
+ <p class="context">Collected edition · Part V · Real forms and harmonic analysis <span class="draft-mark">Draft</span></p><h1>Hearing the sphere</h1><div class="paper-jump"><a href="representation-theory.pdf#page=47">In the paper · p. 47 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open>
  <summary>Chapter 23<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-short="23.1  A projection made from an integral" data-n="1" href="#haar">A projection made from an integral</a></li><li><a data-short="23.2  Matrix entries as Fourier modes" data-n="2" href="#coefficients">Matrix entries as Fourier modes</a></li><li><a data-short="23.3  Why every degree occurs once" data-n="3" href="#sphere">Why every degree occurs once</a></li><li><a data-short="23.4  The angular part of hydrogen" data-n="4" href="#hydrogen">The angular part of hydrogen</a></li><li><a data-short="Exercise" data-n="•" href="#exercise">Exercise</a></li><li><a data-short="References" data-n="§" href="#references">References</a></li></ol><div class="reading-path">
@@ -210,7 +210,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
       if (currentChapter === next) return;
       currentChapter?.removeAttribute('aria-current');
       currentChapter = next;
-     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash]))} catch {}
+     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash, new URLSearchParams(location.search).get('path')]))} catch {}
       currentChapter.setAttribute('aria-current', 'location');
       if (desktop.matches && contents.open) {
         const rail = contents.closest('nav');

@@ -36,7 +36,7 @@
     </header>
     <main class="reading chapter rep-reading">
  <header class="chapter-header"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-real">Vol. VIII · Compact and real groups</a></p>
- <p class="context">Part V · Real forms and harmonic analysis <span class="draft-mark">Draft</span></p><h1>Real forms and quaternionic representations</h1><div class="paper-jump"><a href="representation-theory.pdf#page=45">In the paper · p. 45 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
+ <p class="context">Collected edition · Part V · Real forms and harmonic analysis <span class="draft-mark">Draft</span></p><h1>Real forms and quaternionic representations</h1><div class="paper-jump"><a href="representation-theory.pdf#page=45">In the paper · p. 45 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open>
  <summary>Chapter 22<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-short="22.1  Two conjugations on traceless matrices" data-n="1" href="#forms">Two conjugations on traceless matrices</a></li><li><a data-short="22.2  An operator whose square is negative" data-n="2" href="#antilinear">An operator whose square is negative</a></li><li><a data-short="22.3  A test using squared group elements" data-n="3" href="#indicator">A test using squared group elements</a></li><li><a data-short="22.4  Eight unit quaternions" data-n="4" href="#quaternions">Eight unit quaternions</a></li><li><a data-short="Exercise" data-n="•" href="#exercise">Exercise</a></li><li><a data-short="References" data-n="§" href="#references">References</a></li></ol><div class="reading-path">
@@ -145,7 +145,7 @@
       if (currentChapter === next) return;
       currentChapter?.removeAttribute('aria-current');
       currentChapter = next;
-     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash]))} catch {}
+     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash, new URLSearchParams(location.search).get('path')]))} catch {}
       currentChapter.setAttribute('aria-current', 'location');
       if (desktop.matches && contents.open) {
         const rail = contents.closest('nav');

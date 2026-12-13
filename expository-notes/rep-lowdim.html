@@ -36,7 +36,7 @@
     </header>
     <main class="reading chapter rep-reading">
  <header class="chapter-header"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-lie">Vol. V · Lie groups and algebras</a></p>
- <p class="context">Part II · Structure and highest weights <span class="draft-mark">Draft</span></p><h1>Brackets in dimensions two and three</h1><div class="paper-jump"><a href="representation-theory.pdf#page=13">In the paper · p. 13 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
+ <p class="context">Collected edition · Part II · Structure and highest weights <span class="draft-mark">Draft</span></p><h1>Brackets in dimensions two and three</h1><div class="paper-jump"><a href="representation-theory.pdf#page=13">In the paper · p. 13 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open>
  <summary>Chapter 6<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-short="6.1  One bracket in a plane" data-n="1" href="#plane">One bracket in a plane</a></li><li><a data-short="6.2  A plane inside a three-dimensional algebra" data-n="2" href="#derived">A plane inside a three-dimensional algebra</a></li><li><a data-short="6.3  When brackets fill the space" data-n="3" href="#perfect">When brackets fill the space</a></li><li><a data-short="Exercise" data-n="•" href="#exercise">Exercise</a></li><li><a data-short="References" data-n="§" href="#references">References</a></li></ol><div class="reading-path">
@@ -136,7 +136,7 @@
       if (currentChapter === next) return;
       currentChapter?.removeAttribute('aria-current');
       currentChapter = next;
-     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash]))} catch {}
+     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash, new URLSearchParams(location.search).get('path')]))} catch {}
       currentChapter.setAttribute('aria-current', 'location');
       if (desktop.matches && contents.open) {
         const rail = contents.closest('nav');

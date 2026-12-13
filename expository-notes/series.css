@@ -1105,7 +1105,66 @@
 .rep-reading .contents .reading-path strong a {
   text-wrap: pretty;
 }
+.rep-reading .metadata .volume-back {
+  color: var(--muted);
+  letter-spacing: 0.075em;
+}
+.rep-reading .metadata .volume-back::before {
+  content: ' / ';
+  color: var(--ochre);
+  margin-right: 0.72rem;
+}
+/* A cached copy of the first volume index still loads the shared stylesheet. */
+.rep-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  padding-block: 0.85rem;
+  margin-bottom: 1.6rem;
+  border-block: 1px solid var(--line);
+}
+.volume-list a {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 0.45rem;
+  align-items: baseline;
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.volume-list a[aria-current] {
+  background: var(--tint);
+}
+#volume-picker {
+  display: none;
+}
+@media (min-width: 54.001rem) {
+  .rep-book #volumes:not([hidden]) {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+@media (max-width: 54rem) {
+  .rep-book.interactive .volume-list {
+    display: none;
+  }
+  .rep-book.interactive #volume-picker {
+    display: block;
+    width: 100%;
+    min-height: 2.8rem;
+    font: inherit;
+    margin-bottom: 1.25rem;
+  }
+}
 @media (max-width: 45rem) {
+  .rep-reading .metadata .volume-back::before {
+    display: none;
+  }
+  .rep-reading .metadata {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
   .rep-book .cover h1 {
     font-size: clamp(1.69rem, 7.75vw, 2.72rem);
   }
@@ -1142,372 +1201,6 @@
 }
 .lecture-key li a + a {
   margin-top: 0.32rem;
-}
-
-/* Volume numbers identify subjects. The collected edition keeps its own parts. */
-.rep-book {
-  max-width: 63rem;
-}
-.rep-book .cover {
-  margin-block: 2.6rem 1.85rem;
-}
-.rep-book .cover .byline {
-  font-size: 1.06rem;
-  margin-top: 0.35rem;
-}
-.rep-book #continue {
-  margin: -0.4rem 0 1.15rem;
-}
-.rep-nav {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 clamp(1.25rem, 3vw, 2.55rem);
-  border-block: 1px solid var(--line);
-  margin-bottom: 1.85rem;
-  background: var(--paper);
-}
-.rep-nav a {
-  font: 535 0.954rem/1.48 var(--sans);
-  text-decoration: none;
-  padding-block: 0.9rem 0.73rem;
-  border-bottom: 3px solid transparent;
-}
-.rep-nav a:hover {
-  border-color: var(--line);
-}
-.rep-nav a[aria-current] {
-  border-color: var(--accent);
-}
-.rep-book [data-rep-view][hidden],
-.rep-book .volume[hidden] {
-  display: none;
-}
-.rep-book.interactive [data-rep-view],
-.rep-book.interactive .volume {
-  scroll-margin-top: 6rem;
-}
-.rep-book #chapters {
-  scroll-margin-top: 23rem;
-}
-.rep-book #reading-guide {
-  scroll-margin-top: 2rem;
-}
-.rep-book #volumes:not([hidden]) {
-  display: grid;
-  grid-template-columns: 19.75rem minmax(0, 1fr);
-  gap: clamp(2rem, 4vw, 3.35rem);
-}
-.volume-list {
-  border-top: 1px solid var(--line);
-  align-self: start;
-}
-.volume-list a {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) auto;
-  gap: 0.35rem;
-  align-items: center;
-  padding: 0.83rem 0.7rem;
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  font: 460 0.9rem/1.4 var(--sans);
-}
-.volume-list span,
-.volume-contents span,
-.path-steps span {
-  color: var(--ochre);
-  font: 455 1.05rem/1 var(--serif);
-}
-.volume-list small {
-  font: 420 0.772rem/1.4 var(--sans);
-  color: var(--muted);
-}
-.volume-list a[aria-current],
-.volume-list a:hover {
-  background: var(--tint);
-  color: var(--accent);
-}
-.volume-list a[aria-current] {
-  box-shadow: inset 3px 0 0 var(--accent);
-  font-weight: 610;
-}
-#volume-picker {
-  display: none;
-}
-.rep-book .volume,
-.rep-essay {
-  font: 400 1.06rem/1.61 var(--serif);
-  text-wrap: pretty;
-  overflow-wrap: break-word;
-}
-.rep-book .volume + .volume {
-  margin-top: 2rem;
-}
-.rep-book.interactive .volume + .volume {
-  margin-top: 0;
-}
-.rep-book .volume h2,
-.rep-essay h2 {
-  font: 465 clamp(1.96rem, 3vw, 2.38rem) / 1.13 var(--display);
-  color: var(--ink);
-  text-wrap: balance;
-  letter-spacing: -0.023em;
-  margin: 0.67rem 0 0.76rem;
-}
-.rep-book .volume p,
-.rep-essay p {
-  margin: 0.9rem 0;
-}
-.rep-book .volume .volume-question {
-  font: 420 1.34rem/1.4 var(--display);
-  color: var(--accent);
-  margin-block: 0.75rem 1.1rem;
-}
-.rep-book .volume strong,
-.rep-essay strong {
-  color: var(--ink);
-  font-weight: 585;
-}
-.volume-start,
-.volume-extra,
-.rep-related {
-  font: 530 0.935rem/1.52 var(--sans);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem 1.5rem;
-}
-.volume-start a:first-child {
-  background: var(--accent);
-  color: var(--paper);
-  padding: 0.54rem 0.95rem;
-  border-radius: 3px;
-  text-decoration: none;
-}
-.volume-start a:first-child:hover {
-  text-decoration: underline;
-}
-.volume-contents {
-  border-block: 1px solid var(--line);
-  margin: 1.28rem 0;
-}
-.volume-contents summary {
-  padding-block: 0.78rem;
-  color: var(--accent);
-  cursor: pointer;
-  font: 540 0.92rem/1.5 var(--sans);
-}
-.volume-contents summary::marker {
-  color: var(--ochre);
-}
-.rep-book .volume ol,
-.rep-book .volume ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 0.8rem;
-}
-.rep-book .volume ol li + li {
-  margin: 0;
-  border-top: 1px solid var(--line);
-}
-.volume-contents a {
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  align-items: baseline;
-  padding: 0.49rem 0;
-  text-decoration: none;
-}
-.volume-contents a:hover {
-  text-decoration: underline;
-}
-.rep-book .volume h3.smalltitle {
-  font: 580 0.73rem/1.5 var(--sans);
-  margin: 1.4rem 0 0.58rem;
-  color: var(--ochre);
-  letter-spacing: 0.1em;
-}
-.volume-books {
-  font: 400 0.975rem/1.52 var(--serif);
-  color: var(--muted);
-}
-.rep-essay {
-  max-width: 43.5rem;
-  margin: 2.15rem auto;
-  font-size: 1.12rem;
-}
-.rep-essay h3 {
-  border-top: 1px solid var(--line);
-  padding-top: 1.4rem;
-  margin: 1.7rem 0 0.65rem;
-  font: 475 1.68rem/1.24 var(--display);
-  color: var(--ink);
-  text-wrap: balance;
-  letter-spacing: -0.017em;
-}
-.rep-essay h2 + h3 {
-  border: none;
-  margin-top: 1.35rem;
-  padding-top: 0;
-  color: var(--accent);
-}
-.path-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.72rem 0.6rem;
-  padding: 0;
-  list-style: none;
-  font: 495 0.915rem/1.6 var(--sans);
-}
-.path-steps li:not(:last-child)::after {
-  content: ' →';
-  color: var(--muted);
-  margin-left: 0.45rem;
-}
-.path-steps span {
-  margin-right: 0.15rem;
-}
-.rep-essay .next-essays {
-  padding-left: 1.38rem;
-}
-.next-essays li + li {
-  margin-top: 0.83rem;
-}
-.rep-book [data-rep-view='chapters'] .preface {
-  border: 0;
-  padding: 0;
-}
-.rep-book #coefficients {
-  background: var(--tint);
-  padding: 1.18rem 1.36rem;
-  margin: 1.5rem 0;
-}
-.rep-book #coefficients .numbers {
-  justify-content: flex-start;
-}
-#coefficients button {
-  font: 1.2rem/1.4 var(--serif);
-  min-width: 4rem;
-}
-#coefficients .response {
-  font: 420 1.03rem/1.6 var(--serif);
-}
-.rep-book:not(.interactive) #coefficients .numbers {
-  display: none;
-}
-.rep-book:not(.interactive) #coefficients [data-result] {
-  display: block;
-  margin-top: 0.6rem;
-}
-.rep-reading .metadata .volume-back {
-  color: var(--muted);
-  letter-spacing: 0.075em;
-}
-.rep-reading .metadata .volume-back::before {
-  content: ' / ';
-  color: var(--ochre);
-  margin-right: 0.72rem;
-}
-@media (max-width: 54rem) {
-  .rep-book #volumes:not([hidden]) {
-    display: block;
-  }
-  .rep-book.interactive .volume-list {
-    display: none;
-  }
-  .rep-book.interactive #volume-picker {
-    display: block;
-    width: 100%;
-    margin: 0 0 1.6rem;
-    padding: 0.6rem 0.75rem;
-    min-height: 2.85rem;
-    font: 490 1rem/1.45 var(--sans);
-    color: var(--accent);
-    background: var(--tint);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-  }
-  .volume-list {
-    margin-bottom: 1.8rem;
-  }
-  .rep-book .volume-body {
-    max-width: 43.5rem;
-    margin: auto;
-  }
-  .rep-nav {
-    gap: 0 1.15rem;
-  }
-}
-@media (max-width: 45rem) {
-  .rep-book .cover {
-    margin-block: 1.7rem 1.2rem;
-  }
-  .rep-book .cover .spine {
-    font-size: 1.06rem;
-  }
-  .rep-book .cover .byline {
-    font-size: 0.94rem;
-  }
-  .rep-nav {
-    margin-bottom: 1.12rem;
-    gap: 0 1.1rem;
-  }
-  .rep-nav a {
-    font-size: 0.86rem;
-    padding: 0.68rem 0 0.51rem;
-  }
-  .rep-book .volume,
-  .rep-essay {
-    font-size: 1.025rem;
-  }
-  .rep-book .volume .volume-question {
-    font-size: 1.24rem;
-  }
-  .rep-essay {
-    margin-top: 1.6rem;
-  }
-  .rep-essay h3 {
-    font-size: 1.5rem;
-  }
-  .rep-book #coefficients {
-    padding: 1rem;
-  }
-  .rep-reading .metadata .volume-back::before {
-    display: none;
-  }
-  .rep-reading .metadata {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-  .volume-start {
-    gap: 0.65rem 1rem;
-    font-size: 0.88rem;
-  }
-  .rep-book.interactive #volume-picker {
-    margin-bottom: 1.27rem;
-  }
-  .rep-book.interactive .volume {
-    scroll-margin-top: 11rem;
-  }
-  .rep-book #chapters {
-    scroll-margin-top: 28rem;
-  }
-  .rep-book .lecture-key li {
-    grid-template-columns: 4.8rem minmax(0, 1fr);
-  }
-}
-@media print {
-  .rep-nav,
-  .rep-book .volume-list,
-  .rep-book.interactive #volume-picker,
-  #coefficients .numbers {
-    display: none;
-  }
-  .rep-book #volumes:not([hidden]),
-  .rep-book #coefficients [data-result] {
-    display: block;
-  }
 }
 
 /* The statement and its argument use the full width for display mathematics. */

@@ -36,7 +36,7 @@
     </header>
     <main class="reading chapter rep-reading">
  <header class="chapter-header"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-lie">Vol. V · Lie groups and algebras</a></p>
- <p class="context">Part III · Characters and multiplicities <span class="draft-mark">Draft</span></p><h1>Counting weights and tensor factors</h1><div class="paper-jump"><a href="representation-theory.pdf#page=35">In the paper · p. 35 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
+ <p class="context">Collected edition · Part III · Characters and multiplicities <span class="draft-mark">Draft</span></p><h1>Counting weights and tensor factors</h1><div class="paper-jump"><a href="representation-theory.pdf#page=35">In the paper · p. 35 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open>
  <summary>Chapter 17<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-short="17.1  Partitioning a difference" data-n="1" href="#partitions">Partitioning a difference</a></li><li><a data-short="17.2  Folding a tensor product" data-n="2" href="#fold">Folding a tensor product</a></li><li><a data-short="17.3  An alternant in type A" data-n="3" href="#determinants">An alternant in type A</a></li><li><a data-short="Exercise" data-n="•" href="#exercise">Exercise</a></li><li><a data-short="References" data-n="§" href="#references">References</a></li></ol><div class="reading-path">
@@ -195,7 +195,7 @@
       if (currentChapter === next) return;
       currentChapter?.removeAttribute('aria-current');
       currentChapter = next;
-     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash]))} catch {}
+     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash, new URLSearchParams(location.search).get('path')]))} catch {}
       currentChapter.setAttribute('aria-current', 'location');
       if (desktop.matches && contents.open) {
         const rail = contents.closest('nav');

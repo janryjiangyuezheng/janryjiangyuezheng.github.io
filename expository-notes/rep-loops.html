@@ -36,7 +36,7 @@
     </header>
     <main class="reading chapter rep-reading">
  <header class="chapter-header"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-quantum">Vol. VII · Loops &amp; quantum groups</a></p>
- <p class="context">Part V · Real forms and harmonic analysis <span class="draft-mark">Draft</span></p><h1>Where the central term comes from</h1><div class="paper-jump"><a href="representation-theory.pdf#page=49">In the paper · p. 49 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
+ <p class="context">Collected edition · Part V · Real forms and harmonic analysis <span class="draft-mark">Draft</span></p><h1>Where the central term comes from</h1><div class="paper-jump"><a href="representation-theory.pdf#page=49">In the paper · p. 49 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open>
  <summary>Chapter 24<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-short="24.1  Which tails are small?" data-n="1" href="#tails">Which tails are small?</a></li><li><a data-short="24.2  Changing a splitting" data-n="2" href="#extension">Changing a splitting</a></li><li><a data-short="24.3  A cocycle from one coefficient" data-n="3" href="#residue">A cocycle from one coefficient</a></li><li><a data-short="24.4  Lifts without a preferred origin" data-n="4" href="#torsor">Lifts without a preferred origin</a></li><li><a data-short="Exercise" data-n="•" href="#exercise">Exercise</a></li><li><a data-short="References" data-n="§" href="#references">References</a></li></ol><div class="reading-path">
@@ -209,7 +209,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
       if (currentChapter === next) return;
       currentChapter?.removeAttribute('aria-current');
       currentChapter = next;
-     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash]))} catch {}
+     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash, new URLSearchParams(location.search).get('path')]))} catch {}
       currentChapter.setAttribute('aria-current', 'location');
       if (desktop.matches && contents.open) {
         const rail = contents.closest('nav');

@@ -26,7 +26,51 @@
 
 
 
-<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"></head>
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"><style>
+.rep-reading .reader-route {
+  margin-top: 1.1rem;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 0.95rem;
+  font: 475 0.93rem/1.5 var(--sans);
+}
+.rep-reading .reader-route > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.rep-reading .reader-route a {
+  padding-block: 0.22rem;
+  text-wrap: balance;
+}
+.rep-reading .reader-route span {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.rep-reading .reader-route .route-next {
+  margin-inline-start: auto;
+  text-align: end;
+}
+.rep-reading article .reader-route {
+  margin: 2rem 0 0;
+  padding: 1rem 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+}
+.rep-reading .reader-route a:focus-visible {
+  outline-offset: 1px;
+}
+@media (max-width: 32rem) {
+  .rep-reading .reader-route { font-size: 0.88rem; padding-inline-start: 0.7rem; }
+  .rep-reading .reader-route > div { gap: 0.6rem; }
+  .rep-reading .reader-route a { padding-block: 0.5rem; }
+}
+@media print {
+  .rep-reading .reader-route {
+    display: none;
+  }
+}</style></head>
 <body id="top">
   <a class="skip-notes" href="#content">Skip to the text</a>
   <div class="frame">
@@ -36,7 +80,26 @@
     </header>
     <main class="reading chapter rep-reading">
  <header class="chapter-header"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-finite">Vol. III · Finite groups</a></p>
- <p class="context">Part VI · Finite groups and Schur functors <span class="draft-mark">Draft</span></p><h1>From a subgroup to the whole group</h1><div class="paper-jump"><a href="representation-theory.pdf#page=57">In the paper · p. 57 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
+ <p class="context">Collected edition · Part VI · Finite groups and Schur functors <span class="draft-mark">Draft</span></p><h1>From a subgroup to the whole group</h1><nav class="reader-route" data-path="local" aria-label="Reading path" hidden>
+    <div><a href="representation-theory.html#route-local">From finite fields to local fields</a><span>Step 1 of 2</span></div>
+    <div><a class="route-next" href="rep-algebraic.html?path=local#determinant" aria-label="Next step, Determinant twists">Determinant twists&nbsp;→</a></div>
+  </nav>
+  <script>
+    (() => {
+      const path = new URLSearchParams(location.search).get('path')
+      if (!path) return
+      const header = document.currentScript.parentElement
+      const menu = [...header.querySelectorAll('.reader-route')].find(n => n.dataset.path === path)
+      if (!menu) return
+      menu.hidden = false
+      // Some paths enter at a section halfway through the chapter. Keep the
+      // next step at the foot of the text as well as in the chapter header.
+      document.addEventListener('DOMContentLoaded', () => {
+        const turn = document.querySelector('.rep-reading article .page-turn')
+        if (turn) turn.replaceWith(menu.cloneNode(true))
+      })
+    })()
+  </script><div class="paper-jump"><a href="representation-theory.pdf#page=57">In the paper · p. 57 ↗</a><a href="representation-theory.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open>
  <summary>Chapter 28<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-short="28.1  One copy over each coset" data-n="1" href="#cosets">One copy over each coset</a></li><li><a data-short="28.2  Recovering a map from one fiber" data-n="2" href="#reciprocity">Recovering a map from one fiber</a></li><li><a data-short="28.3  Rotations of the tetrahedron" data-n="3" href="#tetrahedron">Rotations of the tetrahedron</a></li><li><a data-short="28.4  A projective line over a finite field" data-n="4" href="#lines">A projective line over a finite field</a></li><li><a data-short="28.5  Counting what induction missed" data-n="5" href="#cuspidal">Counting what induction missed</a></li><li><a data-short="Exercise" data-n="•" href="#exercise">Exercise</a></li><li><a data-short="References" data-n="§" href="#references">References</a></li></ol><div class="reading-path">
@@ -155,7 +218,7 @@
       if (currentChapter === next) return;
       currentChapter?.removeAttribute('aria-current');
       currentChapter = next;
-     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash]))} catch {}
+     try {localStorage.setItem('janry.rep.bookmark.v1',JSON.stringify([location.pathname.split('/').pop(), next.hash, new URLSearchParams(location.search).get('path')]))} catch {}
       currentChapter.setAttribute('aria-current', 'location');
       if (desktop.matches && contents.open) {
         const rail = contents.closest('nav');
