@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Janry Zheng">
+  <title>Geometry and Topology · Janry Zheng</title>
+  <meta name="description" content="Study a space through tangent vectors, loops and differential forms. The sphere, the circle and projective space recur across all three parts.">
+  <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
+  <script>
+    // Honour the colour preference set on the main site, including system mode.
+    function applyTheme() {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        else delete document.documentElement.dataset.theme;
+      } catch {}
+    }
+    applyTheme();
+    window.addEventListener('storage', applyTheme);
+    window.addEventListener('pageshow', applyTheme);
+  </script>
+  
+  
+
+
+
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"></head>
+<body id="top">
+  <a class="skip-notes" href="#content">Skip to the text</a>
+  <div class="frame">
+    <header class="sitehead">
+      <p class="identity"><a href="/" rel="home"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Janry Jiangyue Zheng</a></p>
+      <p class="collection"><a href="/expository-notes">Expository notes</a></p>
+    </header>
+    <main class="book geo-book" id="content" tabindex="-1">
+<header class="cover">
+ <div>
+  <p class="metadata"><span><a href="/expository-notes#course-series">Series</a></span><span>Outline · 10 chapters</span></p>
+  <h1>Geometry and Topology</h1>
+  <p class="byline">Janry Zheng</p>
+ </div>
+ <svg class="frontispiece" role="img" aria-label="A great circle and a tangent to the sphere." viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="102" cy="77" r="61" stroke-width="1.45"/><g transform="rotate(-19 102 77)"><path d="M41 77A61 20 0 0 0 163 77" stroke-width="1.6"/><path d="M41 77A61 20 0 0 1 163 77" stroke-dasharray="3 4"/><ellipse cx="102" cy="77" rx="23" ry="61" opacity=".4"/><path d="M102 97h91m-8-5 8 5-8 5" stroke-width="1.8" stroke="var(--ochre)"/><circle cx="102" cy="97" r="4" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/></g></svg>
+</header>
+<div class="preface">
+ <div class="smalltitle">The guiding question</div>
+ <div><p>A loop around the origin can be drawn, lifted to a covering space, or integrated against a differential form. What information about the loop survives each description?</p>
+ <div class="booklinks"><a class="start" href="#chapters">View outline <span>↓</span></a><a href="/expository-notes/geometry-and-topology.html#chapter-sheaves">From local primitives to sheaves ↗</a></div>
+ 
+ <p id="continue" hidden><a id="saved"></a></p>
+ <details class="assume"><summary>Prerequisites and reading order</summary><p>Multivariable calculus and linear algebra suffice for the opening chapters. Part II begins independently with paths and coverings.</p><p>For a first reading on cohomology, start with Chapters 5 and 6, then follow the angular form through Chapters 7–9. Chapter 10 returns to bundles and Lie groups.</p></details></div>
+</div>
+<div id="chapters">
+ <div class="contents-bar"><h2 class="contents-title">Chapter outline</h2>
+ <div class="actions" hidden>
+ <div role="group" aria-label="Chapters to show" hidden><button type="button" aria-pressed="true" id="all">All 10</button><button type="button" aria-pressed="false" id="drafts">Drafts 0</button></div>
+ <button id="expand" type="button">Expand all</button></div></div>
+ <p class="explain">Open any title for its outline and a review question.</p>
+ <nav aria-label="Parts of the book" class="part-nav"><ol><li><a href="#part-manifolds"><span>I</span>Differential topology and geometry</a></li><li><a href="#part-algebraic"><span>II</span>Algebraic topology</a></li><li><a href="#part-forms"><span>III</span>Differential forms and cohomology</a></li></ol></nav>
+ <section class="part-group" id="part-manifolds">
+     <div class="part-intro"><h3><span class="smalltitle">Part I</span>Differential topology and geometry</h3>
+     <p>How much of a curved space can we see along a single path?</p><a href="https://link.springer.com/book/10.1007/978-3-319-91755-9">Lee, Introduction to Riemannian Manifolds <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row" id="chapter-charts">
+ <details class="plan-entry"><summary>
+  <span class="numeral">1</span>
+  <span class="description"><b>A sphere in local coordinates</b><span>How can the same sphere be a regular level set and a union of two charts?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>1.1</span><div>Smooth charts and the tangent map</div></li><li><span>1.2</span><div>Regular values and the implicit function theorem</div></li><li><span>1.3</span><div>Critical values and Sard’s theorem</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find the tangent plane at a point <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> of the unit sphere using the derivative of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi mathvariant="normal">∥</mi><mi>x</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x\mapsto\|x\|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.522em;vertical-align:-0.011em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord mathnormal">x</span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>.</p></div></div>
+ </details></li><li class="plan-row" id="chapter-flows">
+ <details class="plan-entry"><summary>
+  <span class="numeral">2</span>
+  <span class="description"><b>Vector fields and their flows</b><span>When does the order of two motions matter?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>2.1</span><div>Integral curves and local flows</div></li><li><span>2.2</span><div>Lie brackets and Lie derivatives</div></li><li><span>2.3</span><div>Integrable distributions and Frobenius</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Flow first along <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">∂</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\partial_x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord" style="margin-right:0.05556em;">∂</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0556em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and then along <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi mathvariant="normal">∂</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">x\partial_y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">x</span><span class="mord"><span class="mord" style="margin-right:0.05556em;">∂</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0556em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> on the plane. Reverse the order and compare endpoints.</p></div></div>
+ </details></li><li class="plan-row" id="chapter-geodesics">
+ <details class="plan-entry"><summary>
+  <span class="numeral">3</span>
+  <span class="description"><b>Measuring a curve</b><span>What distinguishes a great circle from another circle on a sphere?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>3.1</span><div>Metrics, length and distance</div></li><li><span>3.2</span><div>Connections and parallel transport</div></li><li><span>3.3</span><div>Geodesics, the exponential map and first variation</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Parametrize a great circle at unit speed. Which component of its ambient acceleration vanishes?</p></div></div>
+ </details></li></ol></section><section class="part-group" id="part-algebraic">
+     <div class="part-intro"><h3><span class="smalltitle">Part II</span>Algebraic topology</h3>
+     <p>What survives after we forget distances and angles?</p><a href="https://pi.math.cornell.edu/~hatcher/AT/ATchapters.html">Hatcher, Algebraic Topology, Chapters 1–3 <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row" id="chapter-loops">
+ <details class="plan-entry"><summary>
+  <span class="numeral">4</span>
+  <span class="description"><b>Loops and covers</b><span>How does a path remember which sheet of a covering it ends on?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>4.1</span><div>Homotopy classes and the fundamental group</div></li><li><span>4.2</span><div>Cutting a space with van Kampen</div></li><li><span>4.3</span><div>Path lifting and the classification of covers</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Which loops in the circle lift to loops under <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>↦</mo><msup><mi>z</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">z\mapsto z^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.522em;vertical-align:-0.011em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span>?</p></div></div>
+ </details></li><li class="plan-row" id="chapter-chains">
+ <details class="plan-entry"><summary>
+  <span class="numeral">5</span>
+  <span class="description"><b>Cutting and gluing spaces</b><span>How can two contractible hemispheres account for the top class of a sphere?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>5.1</span><div>Singular chains and relative homology</div></li><li><span>5.2</span><div>The long exact sequence and excision</div></li><li><span>5.3</span><div>The connecting map in Mayer–Vietoris</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Cover the two-sphere by two punctured spheres and follow its fundamental class to the equator.</p></div></div>
+ </details></li><li class="plan-row" id="chapter-cells">
+ <details class="plan-entry"><summary>
+  <span class="numeral">6</span>
+  <span class="description"><b>Reading a cell decomposition</b><span>Which attaching maps produce torsion?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>6.1</span><div>CW complexes and cellular boundaries</div></li><li><span>6.2</span><div>Universal coefficients and the Künneth formula</div></li><li><span>6.3</span><div>Degree and Euler characteristic</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the cellular boundary maps for the torus and the real projective plane. Where does the integer two enter?</p></div></div>
+ </details></li></ol></section><section class="part-group" id="part-forms">
+     <div class="part-intro"><h3><span class="smalltitle">Part III</span>Differential forms and cohomology</h3>
+     <p>How does integration turn a differential form into a topological invariant?</p><a href="https://link.springer.com/book/10.1007/978-1-4757-3951-0">Bott and Tu, Differential Forms in Algebraic Topology <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row" id="chapter-integration">
+ <details class="plan-entry"><summary>
+  <span class="numeral">7</span>
+  <span class="description"><b>The period of a closed form</b><span>Why can a form be exact on each small disc and fail to be exact globally?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>7.1</span><div>Exterior differentiation and the Poincaré lemma</div></li><li><span>7.2</span><div>Orientation, integration and Stokes’ theorem</div></li><li><span>7.3</span><div>The angular form and a loop around the origin</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Integrate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mtext> </mtext><mi>d</mi><mi>y</mi><mo>−</mo><mi>y</mi><mtext> </mtext><mi>d</mi><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x\,dy-y\,dx)/(x^2+y^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> on the positively oriented unit circle.</p><a class="also" href="ff-periods.html#loop">A loop in the punctured plane ↗</a></div></div>
+ </details></li><li class="plan-row" id="chapter-sheaves">
+ <details class="plan-entry"><summary>
+  <span class="numeral">8</span>
+  <span class="description"><b>From local primitives to sheaves</b><span>How do the differences between local primitives define a cohomology class?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>8.1</span><div>Exactness on stalks and global sections</div></li><li><span>8.2</span><div>The de Rham resolution and acyclic sheaves</div></li><li><span>8.3</span><div>Comparing Čech, de Rham and singular cohomology</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Cover the circle by two arcs with disconnected intersection. How many independent differences of constants survive?</p></div></div>
+ </details></li><li class="plan-row" id="chapter-duality">
+ <details class="plan-entry"><summary>
+  <span class="numeral">9</span>
+  <span class="description"><b>Pairings and projective spaces</b><span>Which classes pair with the powers of a hyperplane class?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>9.1</span><div>Compact supports and Poincaré duality</div></li><li><span>9.2</span><div>Cup products and intersection numbers</div></li><li><span>9.3</span><div>Complex projective space and its cohomology ring</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>On the complex projective plane, which class pairs with the class of a projective line to give one?</p></div></div>
+ </details></li><li class="plan-row" id="chapter-bundles">
+ <details class="plan-entry"><summary>
+  <span class="numeral">10</span>
+  <span class="description"><b>Bundles and homogeneous spaces</b><span>How do the cohomology classes of a fiber fit together over a base?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>10.1</span><div>Vector bundles and transition functions</div></li><li><span>10.2</span><div>Stiefel manifolds, Grassmannians and group actions</div></li><li><span>10.3</span><div>The Leray–Hirsch theorem and projective bundles</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Describe the fiber of the map sending a unitary matrix to its first column. What changes when the first column varies?</p><a class="also" href="unitary-group.html">The cohomology of U(2) ↗</a></div></div>
+ </details></li></ol></section>
+ </div>
+ 
+ <script>
+ (()=>{
+  const toc=document.getElementById('chapters'),rows=[...toc.querySelectorAll('.plan-row')],groups=[...toc.querySelectorAll('.part-group')];
+  const find=id=>document.getElementById(id);
+  const visible=()=>rows.filter(r=>!r.hidden).map(r=>r.querySelector('details'));
+  function adjust(){find('expand').textContent=visible().every(d=>d.open)?'Collapse all':'Expand all'}
+  function filter(drafts){
+    find('drafts').setAttribute('aria-pressed',String(drafts));find('all').setAttribute('aria-pressed',String(!drafts));
+    rows.forEach(r=>r.hidden=drafts&&!r.classList.contains('ready'));
+    for(const g of groups){
+      g.hidden=!g.querySelector('.plan-row:not([hidden])');
+      toc.querySelector('.part-nav a[href="#'+g.id+'"]').parentNode.hidden=g.hidden;
+    }
+    adjust()
+  }
+  find('drafts').onclick=()=>filter(true);find('all').onclick=()=>filter(false);
+  find('expand').onclick=()=>{const items=visible(),to=!items.every(d=>d.open);items.forEach(d=>d.open=to);adjust()}
+  toc.addEventListener('toggle',adjust,true);
+  function jump(){
+    const el=find(location.hash.slice(1));
+    if(!el||!el.matches('.plan-row,.part-group'))return;
+    if(el.hidden)filter(false);
+    if(el.matches('.plan-row'))el.querySelector('details').open=true;
+    requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
+  }
+  toc.querySelector('.actions').hidden=false;
+  window.addEventListener('hashchange',jump);jump();adjust()
+ })()
+ </script>
+<div class="endnotes"><a href="/expository-notes#course-series">All expository notes</a><a class="back-top" href="#top">Back to top ↑</a></div></main></div>
+<script>
+function updateBookmark(){
+ try {
+  const entry=JSON.parse(localStorage.getItem('janry.geo.bookmark.v1'));
+  if(!Array.isArray(entry))return;
+  const [url,hash]=entry, link=[...document.querySelectorAll('[data-file]')].find(l=>l.dataset.file===url)
+  if(!link || !/^#[a-zA-Z0-9-]+$/.test(hash))return;
+  const saved=document.getElementById('saved')
+  saved.href=url+hash;
+  saved.textContent='Continue with Chapter '+link.dataset.n+' · '+link.dataset.title+' →'
+  saved.parentNode.hidden=false;
+ } catch {}
+}
+window.addEventListener('pageshow',updateBookmark)
+</script></body></html>

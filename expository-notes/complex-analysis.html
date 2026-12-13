@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Janry Zheng">
+  <title>Complex Analysis · Janry Zheng</title>
+  <meta name="description" content="From a single contour integral, recover the value of a function, read off a Laurent coefficient and count the zeros inside a curve.">
+  <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
+  <script>
+    // Honour the colour preference set on the main site, including system mode.
+    function applyTheme() {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        else delete document.documentElement.dataset.theme;
+      } catch {}
+    }
+    applyTheme();
+    window.addEventListener('storage', applyTheme);
+    window.addEventListener('pageshow', applyTheme);
+  </script>
+  
+  
+
+
+
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"></head>
+<body id="top">
+  <a class="skip-notes" href="#content">Skip to the text</a>
+  <div class="frame">
+    <header class="sitehead">
+      <p class="identity"><a href="/" rel="home"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Janry Jiangyue Zheng</a></p>
+      <p class="collection"><a href="/expository-notes">Expository notes</a></p>
+    </header>
+    <main class="book complex-book" id="content" tabindex="-1">
+<header class="cover">
+ <div>
+  <p class="metadata"><span><a href="/expository-notes#course-series">Series</a></span><span>A book in progress</span></p>
+  <h1>Complex Analysis</h1>
+  <p class="byline">Janry Zheng</p>
+ </div>
+ <svg class="frontispiece" role="img" aria-label="A positively oriented contour encircling one pole." viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 82H212M92 148V6" opacity=".38"/><path d="M52 41C19 69 49 134 98 131S186 114 181 77S106 0 52 41Z" stroke-width="1.7"/><path d="M174 79l7-7 6 6" stroke-width="1.7"/><circle cx="125" cy="65" r="4" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/><text x="140" y="61" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">a</text><text x="50" y="26" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">γ</text></svg>
+</header>
+<div class="preface">
+ <div class="smalltitle">The guiding question</div>
+ <div><p>Why does integrating <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">1/z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span></span></span></span> around the origin give a nonzero answer? The same calculation reappears in Cauchy’s formula, the residue theorem, the argument principle and the obstruction to choosing a logarithm.</p>
+ <div class="booklinks"><a class="start" href="complex-argument.html">Read Chapter 4 <span>→</span></a><a href="#chapters">Contents ↓</a></div>
+ <div class="paper-jump"><a href="complex-analysis.pdf" download>Paper PDF · 7 pages ↓</a><br>The Argument Principle and Rouché’s Theorem</div>
+ <p id="continue" hidden><a id="saved"></a></p>
+ <details class="assume"><summary>Prerequisites and reading order</summary><p>Start with calculus on the real plane and integration along parametrized curves. Part II concentrates on computations. Part III returns to the geometry of maps.</p><p>The logarithm also gives a first example of a period in the opening chapter of The Fargues–Fontaine Curve.</p><p>Chapter 4 and its companion paper can be read independently with a working knowledge of contour integration and residues.</p></details></div>
+</div>
+<div id="chapters">
+ <div class="contents-bar"><h2 class="contents-title">Contents</h2>
+ <div class="actions" hidden>
+ <div role="group" aria-label="Chapters to show" ><button type="button" aria-pressed="true" id="all">All 6</button><button type="button" aria-pressed="false" id="drafts">Drafts 1</button></div>
+ <button id="expand" type="button">Expand all</button></div></div>
+ <p class="explain">Open any title for its outline and a review question. Follow “Read draft” for the chapters available so far.</p>
+ <nav aria-label="Parts of the book" class="part-nav"><ol><li><a href="#part-integrals"><span>I</span>Holomorphic functions and integrals</a></li><li><a href="#part-singularities"><span>II</span>Singularities and zeros</a></li><li><a href="#part-maps"><span>III</span>Logarithms and conformal maps</a></li></ol></nav>
+ <section class="part-group" id="part-integrals">
+     <div class="part-intro"><h3><span class="smalltitle">Part I</span>Holomorphic functions and integrals</h3>
+     <p>What can boundary values tell us about the interior of a disc?</p><a href="https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/">MIT 18.04, Topics 2–4 <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row" id="chapter-derivative">
+ <details class="plan-entry"><summary>
+  <span class="numeral">1</span>
+  <span class="description"><b>A derivative in every direction</b><span>Which real linear maps of the plane are complex linear?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>1.1</span><div>Continuity and complex differentiation</div></li><li><span>1.2</span><div>The Cauchy–Riemann equations</div></li><li><span>1.3</span><div>Curves and complex line integrals</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Test <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>↦</mo><mover accent="true"><mi>z</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">z\mapsto\bar z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.522em;vertical-align:-0.011em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span> along the real and imaginary axes at zero.</p></div></div>
+ </details></li><li class="plan-row" id="chapter-cauchy">
+ <details class="plan-entry"><summary>
+  <span class="numeral">2</span>
+  <span class="description"><b>Recovering a function from its boundary</b><span>Where does the factor <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">2\pi i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord">2</span><span class="mord mathnormal">πi</span></span></span></span> in Cauchy’s formula come from?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>2.1</span><div>Cauchy’s theorem and contour deformation</div></li><li><span>2.2</span><div>The integral formula and its derivatives</div></li><li><span>2.3</span><div>Cauchy estimates and bounded entire functions</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Recover the coefficient of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>z</mi></msup></mrow><annotation encoding="application/x-tex">e^z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.04398em;">z</span></span></span></span></span></span></span></span></span></span></span> from an integral over the unit circle.</p></div></div>
+ </details></li></ol></section><section class="part-group" id="part-singularities">
+     <div class="part-intro"><h3><span class="smalltitle">Part II</span>Singularities and zeros</h3>
+     <p>What does a small circle around a singularity measure?</p><a href="https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/">MIT 18.04, Topics 7–8 and 11 <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row" id="chapter-residues">
+ <details class="plan-entry"><summary>
+  <span class="numeral">3</span>
+  <span class="description"><b>The coefficient that survives integration</b><span>Which Laurent coefficients depend on the annulus of expansion?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>3.1</span><div>Taylor series and isolated zeros</div></li><li><span>3.2</span><div>Laurent series, poles and essential singularities</div></li><li><span>3.3</span><div>Residues and contour integrals</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Expand <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(z(z-1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> on the two annuli separated by the unit circle. Compare the coefficients of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">z^{-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>.</p></div></div>
+ </details></li><li class="plan-row ready" id="chapter-argument">
+ <details class="plan-entry"><summary>
+  <span class="numeral">4</span>
+  <span class="description"><b>Counting roots without solving for them</b><span>How can the image of a contour count the zeros inside?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>4.1</span><div>Winding number and logarithmic derivatives</div></li><li><span>4.2</span><div>The argument principle for meromorphic functions</div></li><li><span>4.3</span><div>Comparing terms with Rouché’s theorem</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>How many zeros does <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mn>5</mn></msup><mo>+</mo><mn>4</mn><mi>z</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z^5+4z+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> have inside the unit circle?</p></div></div>
+ </details><a class="read-draft" aria-label="Read draft of Chapter 4, Counting roots without solving for them" href="complex-argument.html" data-file="complex-argument.html" data-title="Counting roots without solving for them" data-n="4">Read draft <span aria-hidden="true">→</span></a></li></ol></section><section class="part-group" id="part-maps">
+     <div class="part-intro"><h3><span class="smalltitle">Part III</span>Logarithms and conformal maps</h3>
+     <p>What gets in the way of defining an inverse globally?</p><a href="https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/">MIT 18.04, Topics 9–10 <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row" id="chapter-logarithm">
+ <details class="plan-entry"><summary>
+  <span class="numeral">5</span>
+  <span class="description"><b>Choosing a branch</b><span>How far can we continue a logarithm around zero?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>5.1</span><div>A primitive for the reciprocal function</div></li><li><span>5.2</span><div>Branch cuts and analytic continuation</div></li><li><span>5.3</span><div>The exponential map as a covering</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare two logarithms on a connected domain. Which constants can occur as their difference?</p><a class="also" href="geometry-and-topology.html#chapter-integration">The angular form ↗</a></div></div>
+ </details></li><li class="plan-row" id="chapter-maps">
+ <details class="plan-entry"><summary>
+  <span class="numeral">6</span>
+  <span class="description"><b>From a half-plane to a disc</b><span>How does a conformal map change area while preserving angles?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>6.1</span><div>Linear fractional transformations</div></li><li><span>6.2</span><div>The Jacobian and the area formula</div></li><li><span>6.3</span><div>The Schwarz lemma and automorphisms of the disc</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Where does <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(z-i)/(z+i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">i</span><span class="mclose">)</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span> send the real axis, the point <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> and the positive imaginary axis?</p></div></div>
+ </details></li></ol></section>
+ </div>
+ 
+ <script>
+ (()=>{
+  const toc=document.getElementById('chapters'),rows=[...toc.querySelectorAll('.plan-row')],groups=[...toc.querySelectorAll('.part-group')];
+  const find=id=>document.getElementById(id);
+  const visible=()=>rows.filter(r=>!r.hidden).map(r=>r.querySelector('details'));
+  function adjust(){find('expand').textContent=visible().every(d=>d.open)?'Collapse all':'Expand all'}
+  function filter(drafts){
+    find('drafts').setAttribute('aria-pressed',String(drafts));find('all').setAttribute('aria-pressed',String(!drafts));
+    rows.forEach(r=>r.hidden=drafts&&!r.classList.contains('ready'));
+    for(const g of groups){
+      g.hidden=!g.querySelector('.plan-row:not([hidden])');
+      toc.querySelector('.part-nav a[href="#'+g.id+'"]').parentNode.hidden=g.hidden;
+    }
+    adjust()
+  }
+  find('drafts').onclick=()=>filter(true);find('all').onclick=()=>filter(false);
+  find('expand').onclick=()=>{const items=visible(),to=!items.every(d=>d.open);items.forEach(d=>d.open=to);adjust()}
+  toc.addEventListener('toggle',adjust,true);
+  function jump(){
+    const el=find(location.hash.slice(1));
+    if(!el||!el.matches('.plan-row,.part-group'))return;
+    if(el.hidden)filter(false);
+    if(el.matches('.plan-row'))el.querySelector('details').open=true;
+    requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
+  }
+  toc.querySelector('.actions').hidden=false;
+  window.addEventListener('hashchange',jump);jump();adjust()
+ })()
+ </script>
+<div class="endnotes"><a href="/expository-notes#course-series">All expository notes</a><a class="back-top" href="#top">Back to top ↑</a></div></main></div>
+<script>
+function updateBookmark(){
+ try {
+  const entry=JSON.parse(localStorage.getItem('janry.complex.bookmark.v1'));
+  if(!Array.isArray(entry))return;
+  const [url,hash]=entry, link=[...document.querySelectorAll('[data-file]')].find(l=>l.dataset.file===url)
+  if(!link || !/^#[a-zA-Z0-9-]+$/.test(hash))return;
+  const saved=document.getElementById('saved')
+  saved.href=url+hash;
+  saved.textContent='Continue with Chapter '+link.dataset.n+' · '+link.dataset.title+' →'
+  saved.parentNode.hidden=false;
+ } catch {}
+}
+window.addEventListener('pageshow',updateBookmark)
+</script></body></html>
