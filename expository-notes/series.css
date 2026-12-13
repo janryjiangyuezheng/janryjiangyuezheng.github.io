@@ -1010,3 +1010,158 @@
     padding: 0.95rem 0.65rem;
   }
 }
+
+.first-lab .first-plot {
+  width: min(100%, 25rem);
+  margin: 1rem auto;
+}
+.first-lab .first-plot svg {
+  width: 100%;
+  display: block;
+  text-anchor: middle;
+  font: 15px var(--serif);
+  fill: var(--ink);
+}
+.first-lab .first-plot .first-grid {
+  width: 8.5rem;
+  margin: auto;
+}
+.first-lab .first-readout {
+  min-width: 2.5em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  text-align: right;
+}
+.first-lab .controls input {
+  min-width: 4rem;
+}
+.first-lab .controls label {
+  min-width: 7em;
+}
+.first-lab .first-pair {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0.5rem;
+  font: clamp(0.93rem, 3.7vw, 1.15rem) / 1.45 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.first-lab .first-matrix {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.15em 0.8em;
+  padding: 0.2em 0.5em;
+  text-align: center;
+  border-inline: 1.4px solid var(--ink);
+  border-radius: 12%;
+}
+
+.rep-book .cover .byline {
+  margin-top: 0.7rem;
+}
+.rep-book .spine {
+  font: italic 1.38rem/1.35 var(--display);
+  color: var(--accent);
+  text-wrap: balance;
+  margin: 0.65rem 0 0;
+}
+.rep-book .part-nav li:last-child {
+  grid-column: auto;
+}
+.rep-book .entry-paths {
+  display: flex;
+  gap: 0.5rem 1.3rem;
+  flex-wrap: wrap;
+  font: 500 0.94rem/1.5 var(--sans);
+  padding: 0.5rem 0;
+}
+.rep-book .entry-paths a {
+  text-underline-offset: 0.24em;
+}
+.rep-book #chapters {
+  scroll-margin-top: 1.5rem;
+}
+.rep-book .booklinks {
+  margin-top: 1.4rem;
+}
+.rep-book .booklinks .start {
+  padding: 0.56rem 1.1rem;
+}
+.rep-book .frontispiece {
+  color: var(--accent);
+}
+.rep-lab p {
+  font: 400 1.02rem/1.55 var(--serif);
+  margin: 0.6rem 0 1rem;
+}
+.rep-lab .response {
+  font: 430 0.94rem/1.55 var(--sans);
+}
+.rep-lab .first-pair {
+  flex-wrap: wrap;
+}
+.rep-lab .response .display-math {
+  margin: 0.6rem auto;
+}
+.rep-lab .numbers button:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
+.rep-lab .numbers button {
+  min-height: 2.4rem;
+}
+.rep-lab,
+.permutations {
+  scroll-margin-top: 4rem;
+}
+.rep-reading .chapter-list .reading-path {
+  padding-bottom: 1rem;
+}
+.rep-reading .contents .reading-path strong a {
+  text-wrap: pretty;
+}
+@media (max-width: 45rem) {
+  .rep-book .spine {
+    font-size: 1.19rem;
+  }
+  .rep-book .cover {
+    margin-bottom: 1.2rem;
+  }
+  .rep-book .cover h1 {
+    font-size: clamp(1.69rem, 7.75vw, 2.72rem);
+  }
+  .rep-book .booklinks {
+    gap: 1rem;
+  }
+  .rep-lab .controls {
+    gap: 0.4rem;
+  }
+  .rep-lab .first-pair {
+    gap: 0.4rem;
+  }
+}
+.lecture-key ol {
+  padding: 0;
+  margin: 0 0 1.3rem;
+  list-style: none;
+}
+.lecture-key li {
+  display: grid;
+  grid-template-columns: 5.8rem 1fr;
+  border-top: 1px solid var(--line);
+  padding: 0.52rem 0;
+  gap: 0.7rem;
+}
+.lecture-key li span {
+  font: 500 0.86rem/1.8 var(--sans);
+  color: var(--ochre);
+}
+.lecture-key li a {
+  display: block;
+  font: 440 1.04rem/1.5 var(--serif);
+  text-underline-offset: 0.2em;
+}
+.lecture-key li a + a {
+  margin-top: 0.32rem;
+}
