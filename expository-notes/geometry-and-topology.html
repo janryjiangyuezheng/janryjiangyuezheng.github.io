@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Janry Zheng">
   <title>Geometry and Topology · Janry Zheng</title>
-  <meta name="description" content="Follow a circle from a tangent vector to a lifted loop and a period integral. The last part uses these ideas to compute the cohomology of bundles, Grassmannians and Lie groups.">
+  <meta name="description" content="The notes cover differential topology, Riemannian geometry, algebraic topology and de Rham cohomology, with applications to vector bundles and Lie groups.">
   <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
   <script>
     // Honour the colour preference set on the main site, including system mode.
@@ -26,7 +26,92 @@
 
 
 
-<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"></head>
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"><style>.geo-guide .booklinks {
+  column-gap: 1.25rem;
+  margin-bottom: 1.1rem;
+}
+.geo-guide .geo-part {
+  border-top: 1px solid var(--line);
+  padding-block: 1.1rem;
+  display: grid;
+  grid-template-columns: 13.4rem minmax(0, 1fr);
+  gap: 2.7rem;
+}
+.geo-part h3 {
+  margin: 0;
+  font: 460 1.29rem/1.2 var(--display);
+  text-wrap: balance;
+}
+.geo-part .smalltitle {
+  margin: 0.1rem 0 0.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.075em;
+}
+.geo-guide .geo-part p,
+.geo-guide .geo-study {
+  margin: 0;
+  font: 400 1.115rem/1.48 var(--serif);
+  text-wrap: pretty;
+}
+.geo-guide .geo-study {
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.geo-guide a:not(.start) {
+  text-decoration: none;
+}
+.geo-guide a:not(.start):hover {
+  text-decoration: underline;
+}
+.geo-guide p a {
+  white-space: nowrap;
+}
+.geo-guide .assume {
+  border-top: 1px solid var(--line);
+  padding-block: 0.4rem;
+}
+.geo-guide .assume summary {
+  color: var(--accent);
+}
+.geo-guide .assume p {
+  max-width: 65ch;
+  margin-left: 1rem;
+}
+.geo-book .part-nav ol {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.geo-book .part-nav a span {
+  width: 1.65em;
+}
+@media (max-width: 71.999rem) {
+  .geo-guide .geo-part {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+  .geo-book .part-nav ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 45rem) {
+  .geo-guide .geo-part {
+    display: block;
+  }
+  .geo-part h3 {
+    margin-bottom: 0.45rem;
+  }
+  .geo-guide .geo-part p,
+  .geo-guide .geo-study {
+    font-size: 1.06rem;
+  }
+  .geo-guide .booklinks {
+    font-size: 0.89rem;
+    column-gap: 1.1rem;
+  }
+  .geo-book .part-nav ol {
+    grid-template-columns: 1fr;
+  }
+}
+</style></head>
 <body id="top">
   <a class="skip-notes" href="#content">Skip to the text</a>
   <div class="frame">
@@ -43,14 +128,40 @@
  </div>
  <svg class="frontispiece" role="img" aria-label="A great circle and a tangent to the sphere." viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="102" cy="77" r="61" stroke-width="1.45"/><g transform="rotate(-19 102 77)"><path d="M41 77A61 20 0 0 0 163 77" stroke-width="1.6"/><path d="M41 77A61 20 0 0 1 163 77" stroke-dasharray="3 4"/><ellipse cx="102" cy="77" rx="23" ry="61" opacity=".4"/><path d="M102 97h91m-8-5 8 5-8 5" stroke-width="1.8" stroke="var(--ochre)"/><circle cx="102" cy="97" r="4" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/></g></svg>
 </header>
-<div class="preface">
- <h2 class="smalltitle" id="abstract">Abstract</h2>
- <div><p>These notes introduce differential topology, Riemannian geometry and algebraic topology. We begin with smooth manifolds, vector fields, connections and geodesics, then study the fundamental group, covering spaces and homology. Integration of differential forms connects geometry with topology through the de Rham theorem and Poincaré duality. The final part introduces vector bundles and characteristic classes and explores the topology of Grassmannians and classical Lie groups.</p>
- <div class="booklinks"><a class="start" href="geo-charts.html">Start reading <span>→</span></a><a href="#chapters">Contents ↓</a></div>
- <div class="paper-jump"><a href="geometry-and-topology.pdf" download>Download PDF · 237 pages ↓</a></div>
- <p id="continue" hidden><a id="saved"></a></p>
- <details class="assume"><summary>Prerequisites and reading order</summary><p>Begin with multivariable calculus and linear algebra. Part II starts independently with paths and coverings. Familiarity with groups and basic point-set topology will help there.</p><p>For a short route through winding numbers, read Chapters 9, 10 and 17. Chapters 18–23 explain how local primitives, compact supports and integration give global invariants.</p><p>Chapter 24 connects cellular calculations with intersection theory. Part IV uses it to study vector bundles and the topology of classical groups.</p><p>Open “Definitions and results” in any chapter to jump to a numbered statement. Expand one proof at a time or select “Show all proofs” to read the chapter in full. The PDF uses the same numbering.</p></details></div>
-</div>
+<section aria-labelledby="abstract" class="geo-guide">
+    <div class="preface">
+      <h2 class="smalltitle" id="abstract">How to read these notes</h2>
+      <div><p>There are two starting points. With multivariable calculus and linear algebra, begin with manifolds in Part I. With point-set topology and basic group theory, begin with loops in Part II. The two approaches meet in Part III, where integration relates differential forms to topological invariants.</p>
+        <div class="booklinks">
+          <a class="start" href="geo-charts.html">Start Part I <span>→</span></a>
+          <a href="geo-loops.html">Start Part II →</a>
+          <a href="#chapters">Contents ↓</a>
+          <a href="geometry-and-topology.pdf" download>PDF · 250 pages ↓</a>
+        </div>
+        <p id="continue" hidden><a id="saved"></a></p>
+      </div>
+    </div>
+    <div class="geo-part">
+      <h3><span class="smalltitle">Part I · Chapters 1–8</span><a href="#part-manifolds">Differential topology and geometry</a></h3>
+      <p><a href="geo-charts.html">Chapters 1–5</a> develop the differential topology of smooth manifolds through regular values, vector fields, flows and differential forms. Continue to <a href="geo-metrics.html">Chapters 6–8</a> for Riemannian metrics, parallel transport and geodesics, or go from <a href="geo-tensors.html">Chapter 5</a> to <a href="geo-integration.html">Chapter 17</a> for de Rham cohomology.</p>
+    </div>
+<div class="geo-part">
+      <h3><span class="smalltitle">Part II · Chapters 9–16</span><a href="#part-algebraic">Algebraic topology</a></h3>
+      <p><a href="geo-loops.html">Chapters 9–10</a> introduce the fundamental group and covering spaces. For homology, begin with singular chains in <a href="geo-chains.html">Chapter 11</a> and learn to compute with cells in <a href="geo-cells.html">Chapter 13</a>. <a href="geo-coefficients.html">Chapters 14–16</a> treat changes of coefficients, products, degree and Euler characteristic.</p>
+    </div>
+<div class="geo-part">
+      <h3><span class="smalltitle">Part III · Chapters 17–24</span><a href="#part-forms">Differential forms and cohomology</a></h3>
+      <p><a href="geo-integration.html">Chapters 17–20</a> use Stokes’ theorem, the Poincaré lemmas and Mayer–Vietoris to compute de Rham cohomology. With some homological algebra, follow the proof of the de Rham theorem via sheaves and Čech cohomology in <a href="geo-sheaves.html">Chapters 21–22</a>. For Poincaré duality, you can go straight from <a href="geo-patches.html">Chapter 20</a> to <a href="geo-duality.html">Chapter 23</a>. <a href="geo-projective.html">Chapter 24</a> computes the cohomology rings of projective spaces.</p>
+    </div>
+<div class="geo-part">
+      <h3><span class="smalltitle">Part IV · Chapters 25–31</span><a href="#part-bundles">Bundles and Lie groups</a></h3>
+      <p>Use the projective spaces of <a href="geo-projective.html">Chapter 24</a> as examples while studying vector bundles and characteristic classes. After learning the Gysin sequence in <a href="geo-euler.html">Chapter 29</a>, revisit the Hopf fibration in <a href="geo-projective.html">Chapter 24</a> and the frame calculation in <a href="geo-frames.html">Chapter 26</a>. <a href="geo-planes.html">Chapters 30–31</a> apply these tools to Grassmannians and Lie groups.</p>
+    </div>
+    <p class="geo-study">On a first reading, return to the opening example after each main theorem and try to explain what the theorem tells you about it. For exam review, try the final exercise before reading its solution. Check where your argument uses each hypothesis of the relevant theorem.</p>
+    <details class="assume"><summary>Two shorter readings</summary>
+      <p>To compare two definitions of winding number, lift a loop in <a href="geo-loops.html">Chapters 9–10</a> and integrate the angular form in <a href="geo-integration.html">Chapter 17</a>.</p><p>To see what torsion contributes, compute the cellular boundary of real projective space in <a href="geo-cells.html">Chapter 13</a>, change coefficients in <a href="geo-coefficients.html">Chapter 14</a> and determine the integral ring in <a href="geo-projective.html">Chapter 24</a>.</p>
+    </details>
+  </section>
 <div id="chapters">
  <div class="contents-bar"><h2 class="contents-title">Contents</h2>
  <div class="actions" hidden>
@@ -60,106 +171,106 @@
  <nav aria-label="Parts of the book" class="part-nav"><ol><li><a href="#part-manifolds"><span>I</span>Differential topology and geometry</a></li><li><a href="#part-algebraic"><span>II</span>Algebraic topology</a></li><li><a href="#part-forms"><span>III</span>Differential forms and cohomology</a></li><li><a href="#part-bundles"><span>IV</span>Bundles and Lie groups</a></li></ol></nav>
  <section class="part-group" id="part-manifolds">
      <div class="part-intro"><h3><span class="smalltitle">Part I</span>Differential topology and geometry</h3>
-     <p>How much of a curved space can we see along a single path?</p><a href="https://link.springer.com/book/10.1007/978-3-319-91755-9">Lee, Introduction to Riemannian Manifolds <span aria-hidden="true">↗</span></a></div>
+     <p>How does a metric on tangent spaces determine the paths of shortest length?</p><a href="https://link.springer.com/book/10.1007/978-3-319-91755-9">Lee, Introduction to Riemannian Manifolds <span aria-hidden="true">↗</span></a></div>
      <ol class="plan"><li class="plan-row ready" id="chapter-charts">
  <details class="plan-entry"><summary>
   <span class="numeral">1</span>
   <span class="description"><b>A sphere in local coordinates</b><span>How do two projections describe the same tangent plane?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>1.1</span><div>Two ways to see the sphere</div></li><li><span>1.2</span><div>Charts and smooth maps</div></li><li><span>1.3</span><div>Connectedness, compactness and boundary</div></li><li><span>1.4</span><div>Tangent maps and embedded images</div></li><li><span>1.5</span><div>Choosing a sign consistently</div></li><li><span>1.6</span><div>Compact support and proper maps</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find the transition between the stereographic charts and the point where it fails.</p></div></div>
+  <div class="units"><ol><li><span>1.1</span><div><a href="geo-charts.html#stereographic">Two ways to see the sphere</a></div></li><li><span>1.2</span><div><a href="geo-charts.html#atlases">Charts and smooth maps</a></div></li><li><span>1.3</span><div><a href="geo-charts.html#boundary">Connectedness, compactness and boundary</a></div></li><li><span>1.4</span><div><a href="geo-charts.html#tangent">Tangent maps and embedded images</a></div></li><li><span>1.5</span><div><a href="geo-charts.html#sign">Choosing a sign consistently</a></div></li><li><span>1.6</span><div><a href="geo-charts.html#proper">Compact support and proper maps</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find the transition between the stereographic charts and the point where it fails.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 1, A sphere in local coordinates" href="geo-charts.html" data-file="geo-charts.html" data-title="A sphere in local coordinates" data-n="1">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-regular">
  <details class="plan-entry"><summary>
   <span class="numeral">2</span>
   <span class="description"><b>Regular values and the implicit function theorem</b><span>When do equations cut out a smooth submanifold?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>2.1</span><div>Where polar coordinates work</div></li><li><span>2.2</span><div>Using the equations as coordinates</div></li><li><span>2.3</span><div>Recognizing a smooth level set</div></li><li><span>2.4</span><div>How often regularity holds</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find a smooth level set whose defining function has zero derivative there.</p></div></div>
+  <div class="units"><ol><li><span>2.1</span><div><a href="geo-regular.html#inverse">Where polar coordinates work</a></div></li><li><span>2.2</span><div><a href="geo-regular.html#implicit">Using the equations as coordinates</a></div></li><li><span>2.3</span><div><a href="geo-regular.html#level">Recognizing a smooth level set</a></div></li><li><span>2.4</span><div><a href="geo-regular.html#sard">How often regularity holds</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find a smooth level set whose defining function has zero derivative there.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 2, Regular values and the implicit function theorem" href="geo-regular.html" data-file="geo-regular.html" data-title="Regular values and the implicit function theorem" data-n="2">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-flows">
  <details class="plan-entry"><summary>
   <span class="numeral">3</span>
   <span class="description"><b>Vector fields and their flows</b><span>How long can we follow a vector field starting at a given point?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>3.1</span><div>A velocity acting on functions</div></li><li><span>3.2</span><div>From a field to a family of maps</div></li><li><span>3.3</span><div>Translation, shear, dilation and rotation</div></li><li><span>3.4</span><div>A finite escape time</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find the maximal interval for a trajectory with velocity equal to the square of its position.</p></div></div>
+  <div class="units"><ol><li><span>3.1</span><div><a href="geo-flows.html#derivations">A velocity acting on functions</a></div></li><li><span>3.2</span><div><a href="geo-flows.html#flow">From a field to a family of maps</a></div></li><li><span>3.3</span><div><a href="geo-flows.html#examples">Translation, shear, dilation and rotation</a></div></li><li><span>3.4</span><div><a href="geo-flows.html#escape">A finite escape time</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find the maximal interval for a trajectory with velocity equal to the square of its position.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 3, Vector fields and their flows" href="geo-flows.html" data-file="geo-flows.html" data-title="Vector fields and their flows" data-n="3">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-brackets">
  <details class="plan-entry"><summary>
   <span class="numeral">4</span>
   <span class="description"><b>Lie brackets and integral manifolds</b><span>When do the planes prescribed at each point fit together to form surfaces?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>4.1</span><div>Moving in two orders</div></li><li><span>4.2</span><div>Straightening commuting fields</div></li><li><span>4.3</span><div>The Frobenius criterion</div></li><li><span>4.4</span><div>Testing a plane field with a form</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare a pair of commuting flows with two motions whose order changes the endpoint.</p></div></div>
+  <div class="units"><ol><li><span>4.1</span><div><a href="geo-brackets.html#order">Moving in two orders</a></div></li><li><span>4.2</span><div><a href="geo-brackets.html#straighten">Straightening commuting fields</a></div></li><li><span>4.3</span><div><a href="geo-brackets.html#frobenius">The Frobenius criterion</a></div></li><li><span>4.4</span><div><a href="geo-brackets.html#annihilator">Testing a plane field with a form</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare a pair of commuting flows with two motions whose order changes the endpoint.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 4, Lie brackets and integral manifolds" href="geo-brackets.html" data-file="geo-brackets.html" data-title="Lie brackets and integral manifolds" data-n="4">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-tensors">
  <details class="plan-entry"><summary>
   <span class="numeral">5</span>
   <span class="description"><b>Tensors, forms and Lie derivatives</b><span>How do we differentiate a tensor along a moving point?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>5.1</span><div>Reading a one-form along a curve</div></li><li><span>5.2</span><div>Tensor products and contraction</div></li><li><span>5.3</span><div>Alternating tensors and their derivatives</div></li><li><span>5.4</span><div>Inserting one vector</div></li><li><span>5.5</span><div>Comparing tensors along a flow</div></li><li><span>5.6</span><div>Cartan's formula and commutators</div></li><li><span>5.7</span><div>Volume change from June 2023</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Use Cartan’s formula to differentiate a one-form along a vector field.</p></div></div>
+  <div class="units"><ol><li><span>5.1</span><div><a href="geo-tensors.html#dual">Reading a one-form along a curve</a></div></li><li><span>5.2</span><div><a href="geo-tensors.html#tensors">Tensor products and contraction</a></div></li><li><span>5.3</span><div><a href="geo-tensors.html#exterior">Alternating tensors and their derivatives</a></div></li><li><span>5.4</span><div><a href="geo-tensors.html#insertion">Inserting one vector</a></div></li><li><span>5.5</span><div><a href="geo-tensors.html#lie">Comparing tensors along a flow</a></div></li><li><span>5.6</span><div><a href="geo-tensors.html#cartan">Cartan's formula and commutators</a></div></li><li><span>5.7</span><div><a href="geo-tensors.html#divergence">Volume change from June 2023</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Use Cartan’s formula to differentiate a one-form along a vector field.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 5, Tensors, forms and Lie derivatives" href="geo-tensors.html" data-file="geo-tensors.html" data-title="Tensors, forms and Lie derivatives" data-n="5">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-metrics">
  <details class="plan-entry"><summary>
   <span class="numeral">6</span>
   <span class="description"><b>Metrics, length and distance</b><span>What is the shortest way to join two points when the cost of motion varies?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>6.1</span><div>Two circles of the same radius</div></li><li><span>6.2</span><div>Pullback and the geometry of a surface</div></li><li><span>6.3</span><div>Isometries and symmetry</div></li><li><span>6.4</span><div>Length, speed and energy</div></li><li><span>6.5</span><div>Why the distance separates points</div></li><li><span>6.6</span><div>Completeness and diameter</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the length and energy of a path before and after changing its speed.</p></div></div>
+  <div class="units"><ol><li><span>6.1</span><div><a href="geo-metrics.html#inner">Two circles of the same radius</a></div></li><li><span>6.2</span><div><a href="geo-metrics.html#induced">Pullback and the geometry of a surface</a></div></li><li><span>6.3</span><div><a href="geo-metrics.html#isometries">Isometries and symmetry</a></div></li><li><span>6.4</span><div><a href="geo-metrics.html#length">Length, speed and energy</a></div></li><li><span>6.5</span><div><a href="geo-metrics.html#distance">Why the distance separates points</a></div></li><li><span>6.6</span><div><a href="geo-metrics.html#complete">Completeness and diameter</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the length and energy of a path before and after changing its speed.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 6, Metrics, length and distance" href="geo-metrics.html" data-file="geo-metrics.html" data-title="Metrics, length and distance" data-n="6">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-transport">
  <details class="plan-entry"><summary>
   <span class="numeral">7</span>
   <span class="description"><b>Connections and parallel transport</b><span>How can a vector stay parallel while its coordinates change?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>7.1</span><div>A constant vector in a moving frame</div></li><li><span>7.2</span><div>How the metric selects a connection</div></li><li><span>7.3</span><div>Computing the coefficients</div></li><li><span>7.4</span><div>Differentiating tensors</div></li><li><span>7.5</span><div>Transport along a curve</div></li><li><span>7.6</span><div>Flat connections from frames</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Transport a Cartesian unit vector around a circle and write its polar components.</p></div></div>
+  <div class="units"><ol><li><span>7.1</span><div><a href="geo-transport.html#connection">A constant vector in a moving frame</a></div></li><li><span>7.2</span><div><a href="geo-transport.html#koszul">How the metric selects a connection</a></div></li><li><span>7.3</span><div><a href="geo-transport.html#coefficients">Computing the coefficients</a></div></li><li><span>7.4</span><div><a href="geo-transport.html#covariant">Differentiating tensors</a></div></li><li><span>7.5</span><div><a href="geo-transport.html#parallel">Transport along a curve</a></div></li><li><span>7.6</span><div><a href="geo-transport.html#flat">Flat connections from frames</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Transport a Cartesian unit vector around a circle and write its polar components.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 7, Connections and parallel transport" href="geo-transport.html" data-file="geo-transport.html" data-title="Connections and parallel transport" data-n="7">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-geodesics">
  <details class="plan-entry"><summary>
   <span class="numeral">8</span>
   <span class="description"><b>Geodesics and the first variation</b><span>Why is a great circle locally shortest, and where does it stop minimizing?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>8.1</span><div>Why a great circle is straight</div></li><li><span>8.2</span><div>The equation and its parameter</div></li><li><span>8.3</span><div>The exponential map and normal coordinates</div></li><li><span>8.4</span><div>The first variations from Spring 2020</div></li><li><span>8.5</span><div>Gauss's lemma and the shortest route</div></li><li><span>8.6</span><div>Completeness and a uniform radius</div></li><li><span>8.7</span><div>Semicircles and surfaces of revolution</div></li><li><span>8.8</span><div>What an isometry fixes</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find two points on a round sphere joined by more than one shortest arc.</p></div></div>
+  <div class="units"><ol><li><span>8.1</span><div><a href="geo-geodesics.html#great-circle">Why a great circle is straight</a></div></li><li><span>8.2</span><div><a href="geo-geodesics.html#equation">The equation and its parameter</a></div></li><li><span>8.3</span><div><a href="geo-geodesics.html#exponential">The exponential map and normal coordinates</a></div></li><li><span>8.4</span><div><a href="geo-geodesics.html#variation">The first variations from Spring 2020</a></div></li><li><span>8.5</span><div><a href="geo-geodesics.html#gauss">Gauss's lemma and the shortest route</a></div></li><li><span>8.6</span><div><a href="geo-geodesics.html#injectivity">Completeness and a uniform radius</a></div></li><li><span>8.7</span><div><a href="geo-geodesics.html#models">Semicircles and surfaces of revolution</a></div></li><li><span>8.8</span><div><a href="geo-geodesics.html#fixed">What an isometry fixes</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find two points on a round sphere joined by more than one shortest arc.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 8, Geodesics and the first variation" href="geo-geodesics.html" data-file="geo-geodesics.html" data-title="Geodesics and the first variation" data-n="8">Read <span aria-hidden="true">→</span></a></li></ol></section><section class="part-group" id="part-algebraic">
      <div class="part-intro"><h3><span class="smalltitle">Part II</span>Algebraic topology</h3>
-     <p>What survives after we forget distances and angles?</p><a href="https://pi.math.cornell.edu/~hatcher/AT/ATchapters.html">Hatcher, Algebraic Topology, Chapters 1–3 <span aria-hidden="true">↗</span></a></div>
+     <p>What happens to loops and cycles when we attach a cell?</p><a href="https://pi.math.cornell.edu/~hatcher/AT/ATchapters.html">Hatcher, Algebraic Topology, Chapters 1–3 <span aria-hidden="true">↗</span></a></div>
      <ol class="plan"><li class="plan-row ready" id="chapter-loops">
  <details class="plan-entry"><summary>
   <span class="numeral">9</span>
   <span class="description"><b>Loops and relations</b><span>What changes in the fundamental group when we puncture a torus?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>9.1</span><div>A square with its center missing</div></li><li><span>9.2</span><div>What the basepoint records</div></li><li><span>9.3</span><div>Counting turns and cutting loops</div></li><li><span>9.4</span><div>Generators from edges and relations from disks</div></li><li><span>9.5</span><div>Reading polygons</div></li><li><span>9.6</span><div>Loops in a group</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Read the boundary word of a square with opposite sides identified.</p></div></div>
+  <div class="units"><ol><li><span>9.1</span><div><a href="geo-loops.html#paths">A square with its center missing</a></div></li><li><span>9.2</span><div><a href="geo-loops.html#basepoint">What the basepoint records</a></div></li><li><span>9.3</span><div><a href="geo-loops.html#vankampen">Counting turns and cutting loops</a></div></li><li><span>9.4</span><div><a href="geo-loops.html#presentations">Generators from edges and relations from disks</a></div></li><li><span>9.5</span><div><a href="geo-loops.html#surfaces">Reading polygons</a></div></li><li><span>9.6</span><div><a href="geo-loops.html#groups">Loops in a group</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Read the boundary word of a square with opposite sides identified.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 9, Loops and relations" href="geo-loops.html" data-file="geo-loops.html" data-title="Loops and relations" data-n="9">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-covers">
  <details class="plan-entry"><summary>
   <span class="numeral">10</span>
   <span class="description"><b>Coverings and monodromy</b><span>How much does the endpoint of a lifted loop remember?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>10.1</span><div>Where a lifted loop ends</div></li><li><span>10.2</span><div>The lifting test</div></li><li><span>10.3</span><div>The action on a fiber</div></li><li><span>10.4</span><div>Building a cover from its subgroup</div></li><li><span>10.5</span><div>Deck transformations and normality</div></li><li><span>10.6</span><div>Drawing covers of a figure eight</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Decide which loops lift to loops through a cover of the circle with three sheets.</p></div></div>
+  <div class="units"><ol><li><span>10.1</span><div><a href="geo-covers.html#lifts">Where a lifted loop ends</a></div></li><li><span>10.2</span><div><a href="geo-covers.html#criterion">The lifting test</a></div></li><li><span>10.3</span><div><a href="geo-covers.html#monodromy">The action on a fiber</a></div></li><li><span>10.4</span><div><a href="geo-covers.html#classification">Building a cover from its subgroup</a></div></li><li><span>10.5</span><div><a href="geo-covers.html#deck">Deck transformations and normality</a></div></li><li><span>10.6</span><div><a href="geo-covers.html#graphs">Drawing covers of a figure eight</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Decide which loops lift to loops through a cover of the circle with three sheets.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 10, Coverings and monodromy" href="geo-covers.html" data-file="geo-covers.html" data-title="Coverings and monodromy" data-n="10">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-chains">
  <details class="plan-entry"><summary>
   <span class="numeral">11</span>
   <span class="description"><b>Chains, pairs and excision</b><span>How does relative homology detect the dimension at a point?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>11.1</span><div>A disk whose boundary counts</div></li><li><span>11.2</span><div>What a homotopy does to chains</div></li><li><span>11.3</span><div>The exact sequence of a pair</div></li><li><span>11.4</span><div>Excision and the homology of a sphere</div></li><li><span>11.5</span><div>Local classes and punctures</div></li><li><span>11.6</span><div>What happens to the entire boundary</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compute the relative homology of an open ball relative to the complement of its center.</p></div></div>
+  <div class="units"><ol><li><span>11.1</span><div><a href="geo-chains.html#simplices">A disk whose boundary counts</a></div></li><li><span>11.2</span><div><a href="geo-chains.html#prism">What a homotopy does to chains</a></div></li><li><span>11.3</span><div><a href="geo-chains.html#pair">The exact sequence of a pair</a></div></li><li><span>11.4</span><div><a href="geo-chains.html#excision">Excision and the homology of a sphere</a></div></li><li><span>11.5</span><div><a href="geo-chains.html#punctures">Local classes and punctures</a></div></li><li><span>11.6</span><div><a href="geo-chains.html#boundary">What happens to the entire boundary</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compute the relative homology of an open ball relative to the complement of its center.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 11, Chains, pairs and excision" href="geo-chains.html" data-file="geo-chains.html" data-title="Chains, pairs and excision" data-n="11">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-gluing">
  <details class="plan-entry"><summary>
   <span class="numeral">12</span>
   <span class="description"><b>Cutting and gluing spaces</b><span>How does a cycle on two pieces produce a cycle on their overlap?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>12.1</span><div>Where the circle hides a cycle</div></li><li><span>12.2</span><div>Kernels in the overlap</div></li><li><span>12.3</span><div>Filling a surface polygon</div></li><li><span>12.4</span><div>Removing a ball and joining two manifolds</div></li><li><span>12.5</span><div>How a gluing matrix changes the answer</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Trace the fundamental class of a sphere to a cycle on the equator.</p></div></div>
+  <div class="units"><ol><li><span>12.1</span><div><a href="geo-gluing.html#small">Where the circle hides a cycle</a></div></li><li><span>12.2</span><div><a href="geo-gluing.html#kernels">Kernels in the overlap</a></div></li><li><span>12.3</span><div><a href="geo-gluing.html#surfaces">Filling a surface polygon</a></div></li><li><span>12.4</span><div><a href="geo-gluing.html#sums">Removing a ball and joining two manifolds</a></div></li><li><span>12.5</span><div><a href="geo-gluing.html#tori">How a gluing matrix changes the answer</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Trace the fundamental class of a sphere to a cycle on the equator.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 12, Cutting and gluing spaces" href="geo-gluing.html" data-file="geo-gluing.html" data-title="Cutting and gluing spaces" data-n="12">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-cells">
  <details class="plan-entry"><summary>
   <span class="numeral">13</span>
   <span class="description"><b>Reading a cell decomposition</b><span>How does an attaching map put torsion in homology?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>13.1</span><div>One generator per cell</div></li><li><span>13.2</span><div>Reading the boundary matrix</div></li><li><span>13.3</span><div>From a word to a column</div></li><li><span>13.4</span><div>Surface calculations and intersections</div></li><li><span>13.5</span><div>Projective spaces and the parity of a cell</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compute the boundary of the top cell of the real projective plane.</p></div></div>
+  <div class="units"><ol><li><span>13.1</span><div><a href="geo-cells.html#skeleta">One generator per cell</a></div></li><li><span>13.2</span><div><a href="geo-cells.html#incidence">Reading the boundary matrix</a></div></li><li><span>13.3</span><div><a href="geo-cells.html#words">From a word to a column</a></div></li><li><span>13.4</span><div><a href="geo-cells.html#surfaces">Surface calculations and intersections</a></div></li><li><span>13.5</span><div><a href="geo-cells.html#projective">Projective spaces and the parity of a cell</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compute the boundary of the top cell of the real projective plane.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 13, Reading a cell decomposition" href="geo-cells.html" data-file="geo-cells.html" data-title="Reading a cell decomposition" data-n="13">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-coefficients">
  <details class="plan-entry"><summary>
   <span class="numeral">14</span>
   <span class="description"><b>Changing coefficients</b><span>How does torsion move when we pass from homology to cohomology?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>14.1</span><div>Two classes from one torsion group</div></li><li><span>14.2</span><div>The homology coefficient sequence</div></li><li><span>14.3</span><div>Evaluation and cohomology</div></li><li><span>14.4</span><div>Testing a map one prime at a time</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compute the tensor product and torsion product of cyclic groups of orders six and four.</p></div></div>
+  <div class="units"><ol><li><span>14.1</span><div><a href="geo-coefficients.html#cyclic">Two classes from one torsion group</a></div></li><li><span>14.2</span><div><a href="geo-coefficients.html#homology">The homology coefficient sequence</a></div></li><li><span>14.3</span><div><a href="geo-coefficients.html#cohomology">Evaluation and cohomology</a></div></li><li><span>14.4</span><div><a href="geo-coefficients.html#cone">Testing a map one prime at a time</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compute the tensor product and torsion product of cyclic groups of orders six and four.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 14, Changing coefficients" href="geo-coefficients.html" data-file="geo-coefficients.html" data-title="Changing coefficients" data-n="14">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-products">
  <details class="plan-entry"><summary>
   <span class="numeral">15</span>
   <span class="description"><b>Products and the Künneth formula</b><span>Which homology classes of a product come from pairs of cycles?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>15.1</span><div>A class above the product of two cycles</div></li><li><span>15.2</span><div>The two degrees in the Künneth formula</div></li><li><span>15.3</span><div>Spheres, tori and projective planes</div></li><li><span>15.4</span><div>Fields and the ring structure</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Look for the extra torsion class in a product of two real projective planes.</p></div></div>
+  <div class="units"><ol><li><span>15.1</span><div><a href="geo-products.html#cross">A class above the product of two cycles</a></div></li><li><span>15.2</span><div><a href="geo-products.html#kunneth">The two degrees in the Künneth formula</a></div></li><li><span>15.3</span><div><a href="geo-products.html#examples">Spheres, tori and projective planes</a></div></li><li><span>15.4</span><div><a href="geo-products.html#rings">Fields and the ring structure</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Look for the extra torsion class in a product of two real projective planes.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 15, Products and the Künneth formula" href="geo-products.html" data-file="geo-products.html" data-title="Products and the Künneth formula" data-n="15">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-degree">
  <details class="plan-entry"><summary>
   <span class="numeral">16</span>
   <span class="description"><b>Degree and Euler characteristic</b><span>What can we count using a regular value or a cell decomposition?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>16.1</span><div>Three ways to count a turn</div></li><li><span>16.2</span><div>Local signs and integration</div></li><li><span>16.3</span><div>The image of the fundamental group</div></li><li><span>16.4</span><div>Euler characteristic from an exact sequence</div></li><li><span>16.5</span><div>Two reasons for vanishing</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the degrees of antipodal maps on even and odd spheres.</p></div></div>
+  <div class="units"><ol><li><span>16.1</span><div><a href="geo-degree.html#degree">Three ways to count a turn</a></div></li><li><span>16.2</span><div><a href="geo-degree.html#signs">Local signs and integration</a></div></li><li><span>16.3</span><div><a href="geo-degree.html#index">The image of the fundamental group</a></div></li><li><span>16.4</span><div><a href="geo-degree.html#euler">Euler characteristic from an exact sequence</a></div></li><li><span>16.5</span><div><a href="geo-degree.html#vanishing">Two reasons for vanishing</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the degrees of antipodal maps on even and odd spheres.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 16, Degree and Euler characteristic" href="geo-degree.html" data-file="geo-degree.html" data-title="Degree and Euler characteristic" data-n="16">Read <span aria-hidden="true">→</span></a></li></ol></section><section class="part-group" id="part-forms">
      <div class="part-intro"><h3><span class="smalltitle">Part III</span>Differential forms and cohomology</h3>
      <p>How does integration turn a differential form into a topological invariant?</p><a href="https://link.springer.com/book/10.1007/978-1-4757-3951-0">Bott and Tu, Differential Forms in Algebraic Topology <span aria-hidden="true">↗</span></a></div>
@@ -168,94 +279,94 @@
   <span class="numeral">17</span>
   <span class="description"><b>The period of a closed form</b><span>Why does a locally defined angle fail to give a global primitive?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>17.1</span><div>A turn around the origin</div></li><li><span>17.2</span><div>From coordinates to a complex</div></li><li><span>17.3</span><div>Classes and products</div></li><li><span>17.4</span><div>All periods on the circle</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Integrate the normalized angular form around a clockwise circle.</p><a class="also" href="ff-periods.html#loop">A loop in the punctured plane ↗</a></div></div>
+  <div class="units"><ol><li><span>17.1</span><div><a href="geo-integration.html#turn">A turn around the origin</a></div></li><li><span>17.2</span><div><a href="geo-integration.html#complex">From coordinates to a complex</a></div></li><li><span>17.3</span><div><a href="geo-integration.html#classes">Classes and products</a></div></li><li><span>17.4</span><div><a href="geo-integration.html#period">All periods on the circle</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Integrate the normalized angular form around a clockwise circle.</p><a class="also" href="ff-periods.html#loop">A loop in the punctured plane ↗</a></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 17, The period of a closed form" href="geo-integration.html" data-file="geo-integration.html" data-title="The period of a closed form" data-n="17">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-stokes">
  <details class="plan-entry"><summary>
   <span class="numeral">18</span>
   <span class="description"><b>Orientation, integration and Stokes’ theorem</b><span>Which way should the inner boundary of an annulus run?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>18.1</span><div>The two circles of an annulus</div></li><li><span>18.2</span><div>Choosing a sign consistently</div></li><li><span>18.3</span><div>Integrating a top form</div></li><li><span>18.4</span><div>Stokes' theorem</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Derive the sign of the boundary integral on a half-space.</p></div></div>
+  <div class="units"><ol><li><span>18.1</span><div><a href="geo-stokes.html#annulus">The two circles of an annulus</a></div></li><li><span>18.2</span><div><a href="geo-stokes.html#atlas">Choosing a sign consistently</a></div></li><li><span>18.3</span><div><a href="geo-stokes.html#integral">Integrating a top form</a></div></li><li><span>18.4</span><div><a href="geo-stokes.html#boundary">Stokes' theorem</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Derive the sign of the boundary integral on a half-space.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 18, Orientation, integration and Stokes’ theorem" href="geo-stokes.html" data-file="geo-stokes.html" data-title="Orientation, integration and Stokes’ theorem" data-n="18">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-supports">
  <details class="plan-entry"><summary>
   <span class="numeral">19</span>
   <span class="description"><b>The two Poincaré lemmas</b><span>What happens to a primitive when we require compact support?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>19.1</span><div>Two primitives on the line</div></li><li><span>19.2</span><div>The ordinary Poincaré lemma</div></li><li><span>19.3</span><div>Correcting the far end</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find a compactly supported one-form on the line without a compactly supported primitive.</p></div></div>
+  <div class="units"><ol><li><span>19.1</span><div><a href="geo-supports.html#bump">Two primitives on the line</a></div></li><li><span>19.2</span><div><a href="geo-supports.html#homotopy">The ordinary Poincaré lemma</a></div></li><li><span>19.3</span><div><a href="geo-supports.html#fiber">Correcting the far end</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find a compactly supported one-form on the line without a compactly supported primitive.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 19, The two Poincaré lemmas" href="geo-supports.html" data-file="geo-supports.html" data-title="The two Poincaré lemmas" data-n="19">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-patches">
  <details class="plan-entry"><summary>
   <span class="numeral">20</span>
   <span class="description"><b>Mayer–Vietoris for forms</b><span>How does a difference of constants on an overlap produce a one-form?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>20.1</span><div>Two constants on an overlap</div></li><li><span>20.2</span><div>Mayer–Vietoris for forms</div></li><li><span>20.3</span><div>Recovering the circle</div></li><li><span>20.4</span><div>Extension by zero</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Lift a function on the two components of an overlap and differentiate the lift.</p></div></div>
+  <div class="units"><ol><li><span>20.1</span><div><a href="geo-patches.html#arcs">Two constants on an overlap</a></div></li><li><span>20.2</span><div><a href="geo-patches.html#ordinary">Mayer–Vietoris for forms</a></div></li><li><span>20.3</span><div><a href="geo-patches.html#circle">Recovering the circle</a></div></li><li><span>20.4</span><div><a href="geo-patches.html#compact">Extension by zero</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Lift a function on the two components of an overlap and differentiate the lift.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 20, Mayer–Vietoris for forms" href="geo-patches.html" data-file="geo-patches.html" data-title="Mayer–Vietoris for forms" data-n="20">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-sheaves">
  <details class="plan-entry"><summary>
   <span class="numeral">21</span>
   <span class="description"><b>From local primitives to sheaves</b><span>Why can a surjection of sheaves fail to be onto on global sections?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>21.1</span><div>The derivative on a circle</div></li><li><span>21.2</span><div>Germs and sheafification</div></li><li><span>21.3</span><div>The obstruction to a global lift</div></li><li><span>21.4</span><div>Why smooth forms are acyclic</div></li><li><span>21.5</span><div>Resolving the constant sheaf</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Test the derivative on the stalks and global sections of the circle.</p></div></div>
+  <div class="units"><ol><li><span>21.1</span><div><a href="geo-sheaves.html#local">The derivative on a circle</a></div></li><li><span>21.2</span><div><a href="geo-sheaves.html#germs">Germs and sheafification</a></div></li><li><span>21.3</span><div><a href="geo-sheaves.html#derived">The obstruction to a global lift</a></div></li><li><span>21.4</span><div><a href="geo-sheaves.html#soft">Why smooth forms are acyclic</a></div></li><li><span>21.5</span><div><a href="geo-sheaves.html#resolution">Resolving the constant sheaf</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Test the derivative on the stalks and global sections of the circle.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 21, From local primitives to sheaves" href="geo-sheaves.html" data-file="geo-sheaves.html" data-title="From local primitives to sheaves" data-n="21">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-cech">
  <details class="plan-entry"><summary>
   <span class="numeral">22</span>
   <span class="description"><b>Čech cohomology and the de Rham theorem</b><span>How does integration over simplices compare two cohomology theories?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>22.1</span><div>Differences on triple intersections</div></li><li><span>22.2</span><div>The Čech differential</div></li><li><span>22.3</span><div>When a cover computes sheaf cohomology</div></li><li><span>22.4</span><div>Integration on a simplex</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Explain how a disconnected intersection changes the Čech complex of two arcs.</p></div></div>
+  <div class="units"><ol><li><span>22.1</span><div><a href="geo-cech.html#nerve">Differences on triple intersections</a></div></li><li><span>22.2</span><div><a href="geo-cech.html#differential">The Čech differential</a></div></li><li><span>22.3</span><div><a href="geo-cech.html#leray">When a cover computes sheaf cohomology</a></div></li><li><span>22.4</span><div><a href="geo-cech.html#comparison">Integration on a simplex</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Explain how a disconnected intersection changes the Čech complex of two arcs.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 22, Čech cohomology and the de Rham theorem" href="geo-cech.html" data-file="geo-cech.html" data-title="Čech cohomology and the de Rham theorem" data-n="22">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-duality">
  <details class="plan-entry"><summary>
   <span class="numeral">23</span>
   <span class="description"><b>Poincaré duality</b><span>Which compactly supported class pairs with the angular form on a cylinder?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>23.1</span><div>A pairing on an open cylinder</div></li><li><span>23.2</span><div>The duality map</div></li><li><span>23.3</span><div>The sign in the connecting square</div></li><li><span>23.4</span><div>Induction on the cover</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Track the sign in the two Mayer–Vietoris connecting maps.</p></div></div>
+  <div class="units"><ol><li><span>23.1</span><div><a href="geo-duality.html#cylinder">A pairing on an open cylinder</a></div></li><li><span>23.2</span><div><a href="geo-duality.html#pairing">The duality map</a></div></li><li><span>23.3</span><div><a href="geo-duality.html#sign">The sign in the connecting square</a></div></li><li><span>23.4</span><div><a href="geo-duality.html#induction">Induction on the cover</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Track the sign in the two Mayer–Vietoris connecting maps.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 23, Poincaré duality" href="geo-duality.html" data-file="geo-duality.html" data-title="Poincaré duality" data-n="23">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-projective">
  <details class="plan-entry"><summary>
   <span class="numeral">24</span>
   <span class="description"><b>Products in projective space</b><span>What does counting intersections add to a calculation with cells?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>24.1</span><div>Counting hyperplanes</div></li><li><span>24.2</span><div>Three cell structures</div></li><li><span>24.3</span><div>The complex and quaternionic rings</div></li><li><span>24.4</span><div>The integral ring of real projective space</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find the class dual to a linear subspace in complex projective space.</p></div></div>
+  <div class="units"><ol><li><span>24.1</span><div><a href="geo-projective.html#hyperplanes">Counting hyperplanes</a></div></li><li><span>24.2</span><div><a href="geo-projective.html#filtration">Three cell structures</a></div></li><li><span>24.3</span><div><a href="geo-projective.html#powers">The complex and quaternionic rings</a></div></li><li><span>24.4</span><div><a href="geo-projective.html#bockstein">The integral ring of real projective space</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Find the class dual to a linear subspace in complex projective space.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 24, Products in projective space" href="geo-projective.html" data-file="geo-projective.html" data-title="Products in projective space" data-n="24">Read <span aria-hidden="true">→</span></a></li></ol></section><section class="part-group" id="part-bundles">
      <div class="part-intro"><h3><span class="smalltitle">Part IV</span>Bundles and Lie groups</h3>
-     <p>How can the topology of a family of vector spaces obstruct a global choice of basis?</p><a href="https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf">Hatcher, Vector Bundles and K-Theory, Chapters 1 and 3 <span aria-hidden="true">↗</span></a></div>
+     <p>How can a calculation on the fibers determine the cohomology of a Lie group?</p><a href="https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf">Hatcher, Vector Bundles and K-Theory, Chapters 1 and 3 <span aria-hidden="true">↗</span></a></div>
      <ol class="plan"><li class="plan-row ready" id="chapter-bundles">
  <details class="plan-entry"><summary>
   <span class="numeral">25</span>
   <span class="description"><b>Bundles and homogeneous spaces</b><span>When do cohomology classes on a fiber extend to its total space?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>25.1</span><div>One coordinate around a circle</div></li><li><span>25.2</span><div>Transition functions and sections</div></li><li><span>25.3</span><div>Choosing a phase</div></li><li><span>25.4</span><div>From a frame to a plane</div></li><li><span>25.5</span><div>Lifting a basis from each fiber</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Describe the fiber over a unit vector of the first-column map on a unitary group.</p><a class="also" href="unitary-group.html">The cohomology of U(2) ↗</a></div></div>
+  <div class="units"><ol><li><span>25.1</span><div><a href="geo-bundles.html#seam">One coordinate around a circle</a></div></li><li><span>25.2</span><div><a href="geo-bundles.html#transition">Transition functions and sections</a></div></li><li><span>25.3</span><div><a href="geo-bundles.html#phase">Choosing a phase</a></div></li><li><span>25.4</span><div><a href="geo-bundles.html#span">From a frame to a plane</a></div></li><li><span>25.5</span><div><a href="geo-bundles.html#leray-hirsch">Lifting a basis from each fiber</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Describe the fiber over a unit vector of the first-column map on a unitary group.</p><a class="also" href="unitary-group.html">The cohomology of U(2) ↗</a></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 25, Bundles and homogeneous spaces" href="geo-bundles.html" data-file="geo-bundles.html" data-title="Bundles and homogeneous spaces" data-n="25">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-frames">
  <details class="plan-entry"><summary>
   <span class="numeral">26</span>
   <span class="description"><b>Frames and classical groups</b><span>How much cohomology changes when we forget one vector in a frame?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>26.1</span><div>Two projections from a unitary group</div></li><li><span>26.2</span><div>Lifting generators from a smaller group</div></li><li><span>26.3</span><div>Complex and quaternionic frames</div></li><li><span>26.4</span><div>Real frames and reflections</div></li><li><span>26.5</span><div>Why squares can survive</div></li><li><span>26.6</span><div>Completing a real frame</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the squares of generators over the integers and modulo two.</p></div></div>
+  <div class="units"><ol><li><span>26.1</span><div><a href="geo-frames.html#columns">Two projections from a unitary group</a></div></li><li><span>26.2</span><div><a href="geo-frames.html#unitary">Lifting generators from a smaller group</a></div></li><li><span>26.3</span><div><a href="geo-frames.html#odd">Complex and quaternionic frames</a></div></li><li><span>26.4</span><div><a href="geo-frames.html#reflections">Real frames and reflections</a></div></li><li><span>26.5</span><div><a href="geo-frames.html#squares">Why squares can survive</a></div></li><li><span>26.6</span><div><a href="geo-frames.html#components">Completing a real frame</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the squares of generators over the integers and modulo two.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 26, Frames and classical groups" href="geo-frames.html" data-file="geo-frames.html" data-title="Frames and classical groups" data-n="26">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-flags">
  <details class="plan-entry"><summary>
   <span class="numeral">27</span>
   <span class="description"><b>Flags and projective bundles</b><span>How does choosing one line at a time describe a complete flag?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>27.1</span><div>A line inside a plane</div></li><li><span>27.2</span><div>The class of a line</div></li><li><span>27.3</span><div>Adding the last line</div></li><li><span>27.4</span><div>A basis for finite flags</div></li><li><span>27.5</span><div>Fixing the length and increasing the ambient dimension</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Count the additive generators of the complete flag manifold in complex dimension three.</p></div></div>
+  <div class="units"><ol><li><span>27.1</span><div><a href="geo-flags.html#incidence">A line inside a plane</a></div></li><li><span>27.2</span><div><a href="geo-flags.html#line">The class of a line</a></div></li><li><span>27.3</span><div><a href="geo-flags.html#projectivization">Adding the last line</a></div></li><li><span>27.4</span><div><a href="geo-flags.html#basis">A basis for finite flags</a></div></li><li><span>27.5</span><div><a href="geo-flags.html#stable">Fixing the length and increasing the ambient dimension</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Count the additive generators of the complete flag manifold in complex dimension three.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 27, Flags and projective bundles" href="geo-flags.html" data-file="geo-flags.html" data-title="Flags and projective bundles" data-n="27">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-grassmannians">
  <details class="plan-entry"><summary>
   <span class="numeral">28</span>
   <span class="description"><b>Universal bundles and characteristic classes</b><span>Why do symmetric polynomials occur in the cohomology of Grassmannians?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>28.1</span><div>Forgetting the order of the lines</div></li><li><span>28.2</span><div>A monic polynomial for a vector bundle</div></li><li><span>28.3</span><div>Three universal rings</div></li><li><span>28.4</span><div>Counting Schubert cells</div></li><li><span>28.5</span><div>Recovering a finite flag product</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Pull back the first two Chern classes to a sum of two line bundles.</p></div></div>
+  <div class="units"><ol><li><span>28.1</span><div><a href="geo-grassmannians.html#symmetry">Forgetting the order of the lines</a></div></li><li><span>28.2</span><div><a href="geo-grassmannians.html#relation">A monic polynomial for a vector bundle</a></div></li><li><span>28.3</span><div><a href="geo-grassmannians.html#classes">Three universal rings</a></div></li><li><span>28.4</span><div><a href="geo-grassmannians.html#schubert">Counting Schubert cells</a></div></li><li><span>28.5</span><div><a href="geo-grassmannians.html#finite">Recovering a finite flag product</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Pull back the first two Chern classes to a sum of two line bundles.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 28, Universal bundles and characteristic classes" href="geo-grassmannians.html" data-file="geo-grassmannians.html" data-title="Universal bundles and characteristic classes" data-n="28">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-euler">
  <details class="plan-entry"><summary>
   <span class="numeral">29</span>
   <span class="description"><b>The Thom class and the Gysin sequence</b><span>What does a nowhere vanishing section imply about the Euler class?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>29.1</span><div>A missing class on a circle bundle</div></li><li><span>29.2</span><div>A relative orientation class</div></li><li><span>29.3</span><div>Restricting to the zero section</div></li><li><span>29.4</span><div>The Gysin sequence</div></li><li><span>29.5</span><div>Normalizing the top characteristic class</div></li><li><span>29.6</span><div>When the Euler class is a polynomial generator</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Identify multiplication by the Euler class in the sequence of a disk and sphere bundle.</p></div></div>
+  <div class="units"><ol><li><span>29.1</span><div><a href="geo-euler.html#hopf">A missing class on a circle bundle</a></div></li><li><span>29.2</span><div><a href="geo-euler.html#thom">A relative orientation class</a></div></li><li><span>29.3</span><div><a href="geo-euler.html#zero">Restricting to the zero section</a></div></li><li><span>29.4</span><div><a href="geo-euler.html#gysin">The Gysin sequence</a></div></li><li><span>29.5</span><div><a href="geo-euler.html#normalization">Normalizing the top characteristic class</a></div></li><li><span>29.6</span><div><a href="geo-euler.html#polynomial">When the Euler class is a polynomial generator</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Identify multiplication by the Euler class in the sequence of a disk and sphere bundle.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 29, The Thom class and the Gysin sequence" href="geo-euler.html" data-file="geo-euler.html" data-title="The Thom class and the Gysin sequence" data-n="29">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-planes">
  <details class="plan-entry"><summary>
   <span class="numeral">30</span>
   <span class="description"><b>Oriented planes and Grassmannians</b><span>How does choosing an orientation change the space of planes?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>30.1</span><div>Marking one vector in a plane</div></li><li><span>30.2</span><div>Recovering the universal rings by rank</div></li><li><span>30.3</span><div>Orientation and the top Pontryagin class</div></li><li><span>30.4</span><div>Even and odd oriented ranks</div></li><li><span>30.5</span><div>A unit normal to an oriented hyperplane</div></li><li><span>30.6</span><div>Two unit spheres from the Hodge star</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Identify oriented hyperplanes with unit normals and describe the effect of reversing orientation.</p></div></div>
+  <div class="units"><ol><li><span>30.1</span><div><a href="geo-planes.html#marked">Marking one vector in a plane</a></div></li><li><span>30.2</span><div><a href="geo-planes.html#rank">Recovering the universal rings by rank</a></div></li><li><span>30.3</span><div><a href="geo-planes.html#pontryagin">Orientation and the top Pontryagin class</a></div></li><li><span>30.4</span><div><a href="geo-planes.html#oriented">Even and odd oriented ranks</a></div></li><li><span>30.5</span><div><a href="geo-planes.html#normals">A unit normal to an oriented hyperplane</a></div></li><li><span>30.6</span><div><a href="geo-planes.html#hodge">Two unit spheres from the Hodge star</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Identify oriented hyperplanes with unit normals and describe the effect of reversing orientation.</p></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 30, Oriented planes and Grassmannians" href="geo-planes.html" data-file="geo-planes.html" data-title="Oriented planes and Grassmannians" data-n="30">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-groups">
  <details class="plan-entry"><summary>
   <span class="numeral">31</span>
   <span class="description"><b>The topology of Lie groups</b><span>What can we recover about a rotation group from its double cover?</span></span>
   <span class="toggle-mark" aria-hidden="true"></span></summary>
-  <div class="units"><ol><li><span>31.1</span><div>Orthogonal matrices inside invertible matrices</div></li><li><span>31.2</span><div>Conjugation by a unit quaternion</div></li><li><span>31.3</span><div>A section of the first-column projection</div></li><li><span>31.4</span><div>The determinant and the special unitary group</div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the degree-three classes on the group of rotations in four dimensions and on its double cover.</p><a class="also" href="rep-rotations.html">Two lifts of a rotation ↗</a></div></div>
+  <div class="units"><ol><li><span>31.1</span><div><a href="geo-groups.html#qr">Orthogonal matrices inside invertible matrices</a></div></li><li><span>31.2</span><div><a href="geo-groups.html#quaternions">Conjugation by a unit quaternion</a></div></li><li><span>31.3</span><div><a href="geo-groups.html#section">A section of the first-column projection</a></div></li><li><span>31.4</span><div><a href="geo-groups.html#determinant">The determinant and the special unitary group</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Compare the degree-three classes on the group of rotations in four dimensions and on its double cover.</p><a class="also" href="rep-rotations.html">Two lifts of a rotation ↗</a></div></div>
  </details><a class="read-draft" aria-label="Read Chapter 31, The topology of Lie groups" href="geo-groups.html" data-file="geo-groups.html" data-title="The topology of Lie groups" data-n="31">Read <span aria-hidden="true">→</span></a></li></ol></section>
  </div>
  
