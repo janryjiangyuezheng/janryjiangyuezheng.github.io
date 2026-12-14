@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"><script>
   (() => {
     function followSection() {
-      if (['#characters', '#pairings', '#ref-6', '#ref-7'].includes(location.hash))
+      if (["#characters","#pairings","#ref-6","#ref-7"].includes(location.hash))
         location.replace('pdiv-cartier.html' + location.search + location.hash)
     }
     window.addEventListener('hashchange', followSection)
