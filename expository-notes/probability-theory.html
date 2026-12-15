@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Janry Zheng">
+  <title>Probability Theory · Janry Zheng</title>
+  <meta name="description" content="From the expectation of an indicator to the spectrum of a random matrix, we study probability laws through their moments, tails and transforms.">
+  <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
+  <script>
+    // Honour the colour preference set on the main site, including system mode.
+    function applyTheme() {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        else delete document.documentElement.dataset.theme;
+      } catch {}
+    }
+    applyTheme();
+    window.addEventListener('storage', applyTheme);
+    window.addEventListener('pageshow', applyTheme);
+  </script>
+  
+  
+
+
+
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"></head>
+<body id="top">
+  <a class="skip-notes" href="#content">Skip to the text</a>
+  <div class="frame">
+    <header class="sitehead">
+      <p class="identity"><a href="/" rel="home"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Janry Jiangyue Zheng</a></p>
+      <p class="collection"><a href="/expository-notes">Expository notes</a></p>
+    </header>
+    <main class="book prob-book" id="content" tabindex="-1">
+<header class="cover">
+ <div>
+  <p class="metadata"><span><a href="/expository-notes#series">Series</a></span><span>Lecture notes · December 2026</span></p>
+  <h1>Probability Theory</h1>
+  <p class="byline">Janry Zheng</p>
+ </div>
+ <svg class="frontispiece" role="img" aria-label="The standard Gaussian in ochre and the semicircle density have the same variance." viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 119H212 M110 16V119" opacity=".46"/><path d="M46 119A64 76.394 0 0 1 174 119Z" fill="currentColor" fill-opacity=".07" stroke-width="1.8"/><path d="M14.0 117.94L15.6 117.77L17.2 117.57L18.8 117.35L20.4 117.10L22.0 116.82L23.6 116.50L25.2 116.14L26.8 115.74L28.4 115.29L30.0 114.79L31.6 114.24L33.2 113.63L34.8 112.95L36.4 112.20L38.0 111.38L39.6 110.49L41.2 109.51L42.8 108.44L44.4 107.29L46.0 106.04L47.6 104.70L49.2 103.25L50.8 101.70L52.4 100.05L54.0 98.29L55.6 96.43L57.2 94.46L58.8 92.38L60.4 90.20L62.0 87.92L63.6 85.54L65.2 83.07L66.8 80.51L68.4 77.87L70.0 75.16L71.6 72.40L73.2 69.58L74.8 66.72L76.4 63.83L78.0 60.93L79.6 58.03L81.2 55.14L82.8 52.28L84.4 49.47L86.0 46.73L87.6 44.06L89.2 41.49L90.8 39.03L92.4 36.69L94.0 34.50L95.6 32.47L97.2 30.62L98.8 28.94L100.4 27.47L102.0 26.20L103.6 25.15L105.2 24.32L106.8 23.73L108.4 23.37L110.0 23.25L111.6 23.37L113.2 23.73L114.8 24.32L116.4 25.15L118.0 26.20L119.6 27.47L121.2 28.94L122.8 30.62L124.4 32.47L126.0 34.50L127.6 36.69L129.2 39.03L130.8 41.49L132.4 44.06L134.0 46.73L135.6 49.47L137.2 52.28L138.8 55.14L140.4 58.03L142.0 60.93L143.6 63.83L145.2 66.72L146.8 69.58L148.4 72.40L150.0 75.16L151.6 77.87L153.2 80.51L154.8 83.07L156.4 85.54L158.0 87.92L159.6 90.20L161.2 92.38L162.8 94.46L164.4 96.43L166.0 98.29L167.6 100.05L169.2 101.70L170.8 103.25L172.4 104.70L174.0 106.04L175.6 107.29L177.2 108.44L178.8 109.51L180.4 110.49L182.0 111.38L183.6 112.20L185.2 112.95L186.8 113.63L188.4 114.24L190.0 114.79L191.6 115.29L193.2 115.74L194.8 116.14L196.4 116.50L198.0 116.82L199.6 117.10L201.2 117.35L202.8 117.57L204.4 117.77L206.0 117.94" stroke="var(--ochre)" stroke-width="2.2"/><text x="46" y="139" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">−2</text><text x="110" y="139" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">0</text><text x="174" y="139" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">2</text></svg>
+</header>
+<div class="preface">
+ <h2 class="smalltitle" id="abstract">Abstract</h2>
+ <div><p>The standard Gaussian and the semicircle law both have mean zero and variance one. Their fourth moments are three and two. How much information about a law do its moments carry? We begin with events and integration, use characteristic functions to study sums of independent variables, and estimate the probability of rare deviations. The last chapters turn to Gaussian approximation, random matrices and the Catalan numbers hidden in the moments of the semicircle law.</p>
+ <div class="booklinks"><a class="start" href="prob-spaces.html">Start reading <span>→</span></a><a href="#chapters">Contents ↓</a></div>
+ <div class="paper-jump"><a href="probability-theory.pdf" download>Download PDF · 36 pages ↓</a></div>
+ <p id="continue" hidden><a id="saved"></a></p>
+ <details class="assume"><summary>Prerequisites and reading order</summary><p>The first part develops probability spaces, integration and convergence. Familiarity with Lebesgue integration helps. The last part uses elementary linear algebra and complex analysis.</p><p>These independent study notes grew out of six problem sets for Math 450-1 at Northwestern University. The nine web chapters develop selected arguments and correspond, in order, to Sections 0–8 of the complete PDF.</p><p>The PDF includes a table of distributions on page 33, an index of all sixty problems on pages 34–35 and corrections on page 36.</p></details></div>
+</div>
+<div id="chapters">
+ <div class="contents-bar"><h2 class="contents-title">Contents</h2>
+ <div class="actions" hidden>
+ <div role="group" aria-label="Chapters to show" hidden><button type="button" aria-pressed="true" id="all">All 9</button><button type="button" aria-pressed="false" id="drafts">Drafts 9</button></div>
+ <button id="expand" type="button">Expand all</button></div></div>
+ <p class="explain">Open any title for its outline and a review question. Each chapter includes an interactive example and a solved exercise.</p>
+ <nav aria-label="Parts of the book" class="part-nav"><ol><li><a href="#part-foundations"><span>I</span>Laws and convergence</a></li><li><a href="#part-sums"><span>II</span>Sums of independent variables</a></li><li><a href="#part-geometry"><span>III</span>Gaussian approximation and random matrices</a></li></ol></nav>
+ <section class="part-group" id="part-foundations">
+     <div class="part-intro"><h3><span class="smalltitle">Part I</span>Laws and convergence</h3>
+     <p>What information about a random variable survives a limit?</p><a href="probability-theory.pdf#page=2">Probability Theory, pp. 2–12 <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row ready" id="chapter-spaces">
+ <details class="plan-entry"><summary>
+  <span class="numeral">1</span>
+  <span class="description"><b>Probability spaces and integration</b><span>How does a measurable function turn observations into events?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>1.1</span><div><a href="prob-spaces.html#events">Events and observations</a></div></li><li><span>1.2</span><div><a href="prob-spaces.html#integration">Expectation by approximation</a></div></li><li><span>1.3</span><div><a href="prob-spaces.html#tails">From moments to tails</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Can a nonnegative variable have finite mean and infinite variance?</p><details class="reveal-hint"><summary>Hint</summary><p>Try a survival function equal to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">t^{-2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span> for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t\ge 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Integrate once with weight 1 and once with weight <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">2t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">t</span></span></span></span>.</p></details><a class="also" href="probability-theory.pdf#page=2">PDF · pp. 2–4 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 1, Probability spaces and integration" href="prob-spaces.html" data-file="prob-spaces.html" data-title="Probability spaces and integration" data-n="1">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-laws">
+ <details class="plan-entry"><summary>
+  <span class="numeral">2</span>
+  <span class="description"><b>Laws, independence and convolution</b><span>How does independence let us compute the law of a sum?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>2.1</span><div><a href="prob-laws.html#distribution">Reading a distribution function</a></div></li><li><span>2.2</span><div><a href="prob-laws.html#independence">Independence and products</a></div></li><li><span>2.3</span><div><a href="prob-laws.html#convolution">Adding an independent shift</a></div></li><li><span>2.4</span><div><a href="prob-laws.html#prediction">Mean or median?</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Which point minimizes the expected absolute distance to a random observation?</p><details class="reveal-hint"><summary>Hint</summary><p>Compare the probabilities on either side of a candidate point. Allow for an atom at the point itself.</p></details><a class="also" href="probability-theory.pdf#page=5">PDF · pp. 5–8 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 2, Laws, independence and convolution" href="prob-laws.html" data-file="prob-laws.html" data-title="Laws, independence and convolution" data-n="2">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-convergence">
+ <details class="plan-entry"><summary>
+  <span class="numeral">3</span>
+  <span class="description"><b>Convergence and laws of large numbers</b><span>When does a sequence of rare events occur only finitely often?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>3.1</span><div><a href="prob-convergence.html#modes">Four ways to converge</a></div></li><li><span>3.2</span><div><a href="prob-convergence.html#recurrence">Infinitely many hits</a></div></li><li><span>3.3</span><div><a href="prob-convergence.html#averages">The law of large numbers</a></div></li><li><span>3.4</span><div><a href="prob-convergence.html#moments">Which moments converge?</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>If <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X_n\to0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> in probability, must <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>n</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">\mathbb E|X_n|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbb">E</span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span></span> tend to zero?</p><details class="reveal-hint"><summary>Hint</summary><p>Put mass <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">n</span></span></span></span> at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> and the remaining mass at zero.</p></details><a class="also" href="probability-theory.pdf#page=9">PDF · pp. 9–12 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 3, Convergence and laws of large numbers" href="prob-convergence.html" data-file="prob-convergence.html" data-title="Convergence and laws of large numbers" data-n="3">Read <span aria-hidden="true">→</span></a></li></ol></section><section class="part-group" id="part-sums">
+     <div class="part-intro"><h3><span class="smalltitle">Part II</span>Sums of independent variables</h3>
+     <p>How do typical fluctuations differ from rare deviations?</p><a href="probability-theory.pdf#page=13">Probability Theory, pp. 13–23 <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row ready" id="chapter-transforms">
+ <details class="plan-entry"><summary>
+  <span class="numeral">4</span>
+  <span class="description"><b>Characteristic functions and Gaussian laws</b><span>Can a bounded oscillating function distinguish two probability laws?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>4.1</span><div><a href="prob-transforms.html#testing">Testing a law with exponentials</a></div></li><li><span>4.2</span><div><a href="prob-transforms.html#smoothing">Gaussian smoothing</a></div></li><li><span>4.3</span><div><a href="prob-transforms.html#rotation">Rotation and independence</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Why is a characteristic function uniformly continuous even when the first moment is infinite?</p><details class="reveal-hint"><summary>Hint</summary><p>Bound the difference at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">t+h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6984em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> by an expectation independent of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>.</p></details><a class="also" href="probability-theory.pdf#page=13">PDF · pp. 13–16 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 4, Characteristic functions and Gaussian laws" href="prob-transforms.html" data-file="prob-transforms.html" data-title="Characteristic functions and Gaussian laws" data-n="4">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-central-limit">
+ <details class="plan-entry"><summary>
+  <span class="numeral">5</span>
+  <span class="description"><b>The central limit theorem and Stirling’s formula</b><span>How much of a local probability can a Gaussian approximation predict?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>5.1</span><div><a href="prob-central-limit.html#waiting">Waiting times</a></div></li><li><span>5.2</span><div><a href="prob-central-limit.html#fluctuations">Gaussian fluctuations</a></div></li><li><span>5.3</span><div><a href="prob-central-limit.html#overtime">The price of overtime</a></div></li><li><span>5.4</span><div><a href="prob-central-limit.html#lattice">A single lattice point</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Why does weak convergence alone give no asymptotic equivalent for a lattice point mass?</p><details class="reveal-hint"><summary>Hint</summary><p>Compare the fixed intervals tested by weak convergence with a lattice interval whose width tends to zero.</p></details><a class="also" href="probability-theory.pdf#page=17">PDF · pp. 17–19 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 5, The central limit theorem and Stirling’s formula" href="prob-central-limit.html" data-file="prob-central-limit.html" data-title="The central limit theorem and Stirling’s formula" data-n="5">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-deviations">
+ <details class="plan-entry"><summary>
+  <span class="numeral">6</span>
+  <span class="description"><b>Large deviations and entropy</b><span>What makes an unlikely sample mean typical under a different law?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>6.1</span><div><a href="prob-deviations.html#bounds">Exponential bounds</a></div></li><li><span>6.2</span><div><a href="prob-deviations.html#tilting">Changing the law</a></div></li><li><span>6.3</span><div><a href="prob-deviations.html#entropy">Entropy and the cost of a bias</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>How do you choose the tilt for an upper bound on a sample mean?</p><details class="reveal-hint"><summary>Hint</summary><p>Differentiate the logarithm of the bound. The derivative of the log moment generating function is the tilted mean.</p></details><a class="also" href="probability-theory.pdf#page=20">PDF · pp. 20–23 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 6, Large deviations and entropy" href="prob-deviations.html" data-file="prob-deviations.html" data-title="Large deviations and entropy" data-n="6">Read <span aria-hidden="true">→</span></a></li></ol></section><section class="part-group" id="part-geometry">
+     <div class="part-intro"><h3><span class="smalltitle">Part III</span>Gaussian approximation and random matrices</h3>
+     <p>What can a test function or a trace tell us about a distribution?</p><a href="probability-theory.pdf#page=24">Probability Theory, pp. 24–32 <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row ready" id="chapter-approximation">
+ <details class="plan-entry"><summary>
+  <span class="numeral">7</span>
+  <span class="description"><b>Comparing laws and Gaussian approximation</b><span>How can replacing a single summand control an entire distribution?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>7.1</span><div><a href="prob-approximation.html#variation">Testing all events</a></div></li><li><span>7.2</span><div><a href="prob-approximation.html#replacement">Replacing one summand at a time</a></div></li><li><span>7.3</span><div><a href="prob-approximation.html#stein">The Gaussian Stein equation</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Which terms disappear when two centered summands have equal variance?</p><details class="reveal-hint"><summary>Hint</summary><p>Expand a smooth test function about the sum of the other variables and condition on that sum.</p></details><a class="also" href="probability-theory.pdf#page=24">PDF · pp. 24–26 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 7, Comparing laws and Gaussian approximation" href="prob-approximation.html" data-file="prob-approximation.html" data-title="Comparing laws and Gaussian approximation" data-n="7">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-matrices">
+ <details class="plan-entry"><summary>
+  <span class="numeral">8</span>
+  <span class="description"><b>Gaussian vectors and random matrices</b><span>How does rotational symmetry determine the distribution of a gap?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>8.1</span><div><a href="prob-matrices.html#direction">A uniform direction</a></div></li><li><span>8.2</span><div><a href="prob-matrices.html#volume">Gaussian volume</a></div></li><li><span>8.3</span><div><a href="prob-matrices.html#gap">Two eigenvalues and a radius</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Why does a two-dimensional radius have a density vanishing at the origin for a standard Gaussian?</p><details class="reveal-hint"><summary>Hint</summary><p>Compute how the area of a narrow annulus depends on its radius.</p></details><a class="also" href="probability-theory.pdf#page=27">PDF · pp. 27–29 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 8, Gaussian vectors and random matrices" href="prob-matrices.html" data-file="prob-matrices.html" data-title="Gaussian vectors and random matrices" data-n="8">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-semicircle">
+ <details class="plan-entry"><summary>
+  <span class="numeral">9</span>
+  <span class="description"><b>The semicircle law and its transform</b><span>How does counting lattice paths lead to a formula for a transform?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>9.1</span><div><a href="prob-semicircle.html#disk">From spectra to a disk</a></div></li><li><span>9.2</span><div><a href="prob-semicircle.html#moments">Catalan moments</a></div></li><li><span>9.3</span><div><a href="prob-semicircle.html#transform">The Stieltjes transform</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>How do you select the correct root of the quadratic equation for the transform?</p><details class="reveal-hint"><summary>Hint</summary><p>At infinity the first term of the transform records the total mass. Check the sign convention.</p></details><a class="also" href="probability-theory.pdf#page=30">PDF · pp. 30–32 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 9, The semicircle law and its transform" href="prob-semicircle.html" data-file="prob-semicircle.html" data-title="The semicircle law and its transform" data-n="9">Read <span aria-hidden="true">→</span></a></li></ol></section>
+ </div>
+ 
+ <script>
+ (()=>{
+  const toc=document.getElementById('chapters'),rows=[...toc.querySelectorAll('.plan-row')],groups=[...toc.querySelectorAll('.part-group')];
+  const find=id=>document.getElementById(id);
+  const visible=()=>rows.filter(r=>!r.hidden).map(r=>r.querySelector('details'));
+  function adjust(){find('expand').textContent=visible().every(d=>d.open)?'Collapse all':'Expand all'}
+  function filter(drafts){
+    find('drafts').setAttribute('aria-pressed',String(drafts));find('all').setAttribute('aria-pressed',String(!drafts));
+    rows.forEach(r=>r.hidden=drafts&&!r.classList.contains('ready'));
+    for(const g of groups){
+      g.hidden=!g.querySelector('.plan-row:not([hidden])');
+      toc.querySelector('.part-nav a[href="#'+g.id+'"]').parentNode.hidden=g.hidden;
+    }
+    adjust()
+  }
+  find('drafts').onclick=()=>filter(true);find('all').onclick=()=>filter(false);
+  find('expand').onclick=()=>{const items=visible(),to=!items.every(d=>d.open);items.forEach(d=>d.open=to);adjust()}
+  toc.addEventListener('toggle',adjust,true);
+  function jump(){
+    const el=find(location.hash.slice(1));
+    if(!el||!el.matches('.plan-row,.part-group'))return;
+    if(el.hidden)filter(false);
+    if(el.matches('.plan-row'))el.querySelector('details').open=true;
+    requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
+  }
+  toc.querySelector('.actions').hidden=false;
+  window.addEventListener('hashchange',jump);jump();adjust()
+ })()
+ </script>
+<div class="endnotes"><a href="/expository-notes#series">All expository notes</a><a class="back-top" href="#top">Back to top ↑</a></div></main></div>
+<script>
+function updateBookmark(){
+ try {
+  const entry=JSON.parse(localStorage.getItem('janry.prob.bookmark.v1'));
+  if(!Array.isArray(entry))return;
+  const [url,hash]=entry, link=[...document.querySelectorAll('[data-file]')].find(l=>l.dataset.file===url)
+  if(!link || !/^#[a-zA-Z0-9-]+$/.test(hash))return;
+  const saved=document.getElementById('saved')
+  saved.href=url+hash;
+  saved.textContent='Continue with Chapter '+link.dataset.n+' · '+link.dataset.title+' →'
+  saved.parentNode.hidden=false;
+ } catch {}
+}
+window.addEventListener('pageshow',updateBookmark)
+</script></body></html>
