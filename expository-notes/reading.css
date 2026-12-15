@@ -838,6 +838,26 @@ article .source-note { margin-top: 1.1rem; }
 }
 
 #sen-action {font:1.3rem/1.55 var(--serif);margin:.45rem 0 1rem;text-align:center;color:var(--ink)}
+#sen-example, #sen-example figcaption, figure#average, figure#twists {scroll-margin-top:4rem}
+.reading-path a + strong {margin-top:1.25rem}
+article:has(#sen-example) .abstract + section {margin-top:2.1rem}
+article:has(#sen-example) p.indent {text-indent:0; margin-top:.8em}
+article:has(#sen-example) .statement-head {line-height:1.55}
+article:has(#sen-example) .statement-head strong {white-space:nowrap}
+article:has(#sen-example) .proof + .proof {border-top:0; margin-top:-1.6rem}
+article:has(#sen-example) h3 {scroll-margin-top:4rem}
+#sen-result .calculation {display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-bottom:.8rem;white-space:normal}
+#sen-result .calculation small {display:block; color:var(--muted);font:500 .86rem/1.5 var(--sans)}
+#sen-result .calculation > div + div {border-left:1px solid var(--line)}
+@media (max-width:32rem) {
+  #sen-result .calculation {grid-template-columns:1fr}
+  #sen-result .calculation > div + div {border-left:0; border-top:1px solid var(--line);padding-top:.75rem}
+}
+.statement-head > .cite {white-space:nowrap; margin-left:.35em; font:500 .85rem/1.45 var(--sans)}
+@media (max-width:26rem) {
+  #average .numbers {display:grid; grid-template-columns:repeat(3, minmax(0,4.5rem))}
+  #average .numbers > span {grid-column:1/-1}
+}
 
 .experiment .numbers, #sen-example .numbers {gap:.45rem}
 .experiment .numbers>span, #sen-example .numbers>span{font:500 .87rem/1.45 var(--sans); color:var(--muted);padding-right:.25rem}
