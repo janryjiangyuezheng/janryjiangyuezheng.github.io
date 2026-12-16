@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Janry Zheng">
+  <title>Probability Theory · Janry Zheng</title>
+  <meta name="description" content="From two coin tosses to sums of independent random variables, we use laws and expectations to study what can be observed and how often large deviations occur.">
+  <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
+  <script>
+    // Honour the colour preference set on the main site, including system mode.
+    function applyTheme() {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        else delete document.documentElement.dataset.theme;
+      } catch {}
+    }
+    applyTheme();
+    window.addEventListener('storage', applyTheme);
+    window.addEventListener('pageshow', applyTheme);
+  </script>
+  
+  
+
+
+
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"></head>
+<body id="top">
+  <a class="skip-notes" href="#content">Skip to the text</a>
+  <div class="frame">
+    <header class="sitehead">
+      <p class="identity"><a href="/" rel="home"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Janry Jiangyue Zheng</a></p>
+      <p class="collection"><a href="/expository-notes">Expository notes</a></p>
+    </header>
+    <main class="book prob-foundations-book" id="content" tabindex="-1">
+<header class="cover">
+ <div>
+  <p class="metadata"><span><a href="/expository-notes#series">Series</a></span><span>Lecture notes · December 2026</span></p>
+  <h1>Probability Theory</h1>
+  <p class="byline">Janry Zheng</p>
+ </div>
+ <svg class="frontispiece" role="img" aria-label="Density of a uniform reading shifted by an independent Bernoulli variable" viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".10" stroke="none" d="M38 121V39h78v82Z"/><path fill="var(--ochre)" fill-opacity=".16" stroke="none" d="M116 121V80h78v41Z"/><path d="M29 121H207M38 128V21M116 118v6M194 118v6"/><path d="M38 39h78" stroke-width="2.6"/><path d="M116 80h78" stroke="var(--ochre)" stroke-width="2.6"/><path d="M116 39v82M194 80v41M38 80h78" stroke-dasharray="3 4" opacity=".55"/><text x="16" y="44" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">⅔</text><text x="16" y="85" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">⅓</text><text x="38" y="143" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">0</text><text x="116" y="143" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">1</text><text x="194" y="143" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">2</text></svg>
+</header>
+<div class="preface">
+ <h2 class="smalltitle" id="abstract">Abstract</h2>
+ <div><p>A device reports a uniform reading between zero and one. An independent switch sometimes replaces the reading by zero. What changes if the switch adds one instead? The first rule puts positive mass at a point. The second produces a density on two adjacent intervals. We use this example to connect observations, independence and convolution, then ask how moments control the probability of a large error.</p>
+ <div class="booklinks"><a class="start" href="prob-foundations-spaces.html">Start reading <span>→</span></a><a href="#chapters">Contents ↓</a></div>
+ <div class="paper-jump"><a href="probability-foundations.pdf" download>Download PDF · 23 pages ↓</a></div>
+ <p class="paper-jump"><a href="/expository-notes/probability-theory.html">Earlier edition ↗</a></p>
+ <p id="continue" hidden><a id="saved"></a></p>
+ <details class="assume"><summary>Prerequisites and reading order</summary><p>The four chapters of Part I develop the probability theory from the beginning. They assume familiarity with Lebesgue integration, monotone convergence and dominated convergence.</p><p>Each chapter ends with an exercise and a solution. Statement numbers agree with the PDF.</p></details></div>
+</div>
+<div id="chapters">
+ <div class="contents-bar"><h2 class="contents-title">Contents</h2>
+ <div class="actions" hidden>
+ <div role="group" aria-label="Chapters to show" hidden><button type="button" aria-pressed="true" id="all">All 4</button><button type="button" aria-pressed="false" id="drafts">Drafts 4</button></div>
+ <button id="expand" type="button">Expand all</button></div></div>
+ <p class="explain">Open any title for its outline and a review question. Each chapter includes an interactive example and a solved exercise.</p>
+ <nav aria-label="Parts of the book" class="part-nav"><ol><li><a href="#part-foundations"><span>I</span>Foundations of Probability Theory</a></li></ol></nav>
+ <section class="part-group" id="part-foundations">
+     <div class="part-intro"><h3><span class="smalltitle">Part I</span>Foundations of Probability Theory</h3>
+     <p>How can we compute with a random observation when all we know is its law?</p><a href="probability-foundations.pdf">Part I · 23 pages <span aria-hidden="true">↗</span></a></div>
+     <ol class="plan"><li class="plan-row ready" id="chapter-spaces">
+ <details class="plan-entry"><summary>
+  <span class="numeral">1</span>
+  <span class="description"><b>Probability Spaces and Random Variables</b><span>What can we learn about an outcome from one observation?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>1.1</span><div><a href="prob-foundations-spaces.html#section-1">Probability Spaces</a></div></li><li><span>1.2</span><div><a href="prob-foundations-spaces.html#section-2">Random Variables</a></div></li><li><span>1.3</span><div><a href="prob-foundations-spaces.html#section-3">Laws and Distribution Functions</a></div></li><li><span>1.4</span><div><a href="prob-foundations-spaces.html#section-4">Densities and Transformations</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>When a distribution function jumps, what does the height of the jump measure?</p><details class="reveal-hint"><summary>Hint</summary><p>Subtract the probability of the open half-line from that of the closed half-line.</p></details><a class="also" href="probability-foundations.pdf#page=2">PDF · pp. 2–7 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 1, Probability Spaces and Random Variables" href="prob-foundations-spaces.html" data-file="prob-foundations-spaces.html" data-title="Probability Spaces and Random Variables" data-n="1">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-independence">
+ <details class="plan-entry"><summary>
+  <span class="numeral">2</span>
+  <span class="description"><b>Independence</b><span>How can we check independence without testing every event?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>2.1</span><div><a href="prob-foundations-independence.html#section-1">Independence of Events</a></div></li><li><span>2.2</span><div><a href="prob-foundations-independence.html#section-2">Independence of σ-Algebras</a></div></li><li><span>2.3</span><div><a href="prob-foundations-independence.html#section-3">Independence of Random Variables</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Can three events be pairwise independent if one is determined by the other two?</p><details class="reveal-hint"><summary>Hint</summary><p>Toss two fair coins independently. Record the first head indicator, the second head indicator and whether the coins agree.</p></details><a class="also" href="probability-foundations.pdf#page=8">PDF · pp. 8–12 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 2, Independence" href="prob-foundations-independence.html" data-file="prob-foundations-independence.html" data-title="Independence" data-n="2">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-joint">
+ <details class="plan-entry"><summary>
+  <span class="numeral">3</span>
+  <span class="description"><b>Joint Distributions and Convolution</b><span>How does a joint law determine the distribution of a sum?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>3.1</span><div><a href="prob-foundations-joint.html#section-1">Random Vectors and Joint Distributions</a></div></li><li><span>3.2</span><div><a href="prob-foundations-joint.html#section-2">Independence and Product Measures</a></div></li><li><span>3.3</span><div><a href="prob-foundations-joint.html#section-3">Convolution</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Can a sum have a density if one of its summands has atoms?</p><details class="reveal-hint"><summary>Hint</summary><p>Take a uniform random variable on the unit interval and independently shift it by zero or one.</p></details><a class="also" href="probability-foundations.pdf#page=13">PDF · pp. 13–18 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 3, Joint Distributions and Convolution" href="prob-foundations-joint.html" data-file="prob-foundations-joint.html" data-title="Joint Distributions and Convolution" data-n="3">Read <span aria-hidden="true">→</span></a></li><li class="plan-row ready" id="chapter-expectation">
+ <details class="plan-entry"><summary>
+  <span class="numeral">4</span>
+  <span class="description"><b>Expectations, Inequalities and Convergence</b><span>When do bounds on expectations control rare events?</span></span>
+  <span class="toggle-mark" aria-hidden="true"></span></summary>
+  <div class="units"><ol><li><span>4.1</span><div><a href="prob-foundations-expectation.html#section-1">Expectation and Moments</a></div></li><li><span>4.2</span><div><a href="prob-foundations-expectation.html#section-2">Probability Inequalities</a></div></li><li><span>4.3</span><div><a href="prob-foundations-expectation.html#section-3">Convergence in Probability</a></div></li></ol><div class="revisit"><span class="smalltitle">Review</span><p>Can random variables converge in probability to zero while all their expectations are one?</p><details class="reveal-hint"><summary>Hint</summary><p>Give the value n to an event of probability 1/n and zero to its complement.</p></details><a class="also" href="probability-foundations.pdf#page=19">PDF · pp. 19–23 ↗</a></div></div>
+ </details><a class="read-draft" aria-label="Read Chapter 4, Expectations, Inequalities and Convergence" href="prob-foundations-expectation.html" data-file="prob-foundations-expectation.html" data-title="Expectations, Inequalities and Convergence" data-n="4">Read <span aria-hidden="true">→</span></a></li></ol></section>
+ </div>
+ 
+ <script>
+ (()=>{
+  const toc=document.getElementById('chapters'),rows=[...toc.querySelectorAll('.plan-row')],groups=[...toc.querySelectorAll('.part-group')];
+  const find=id=>document.getElementById(id);
+  const visible=()=>rows.filter(r=>!r.hidden).map(r=>r.querySelector('details'));
+  function adjust(){find('expand').textContent=visible().every(d=>d.open)?'Collapse all':'Expand all'}
+  function filter(drafts){
+    find('drafts').setAttribute('aria-pressed',String(drafts));find('all').setAttribute('aria-pressed',String(!drafts));
+    rows.forEach(r=>r.hidden=drafts&&!r.classList.contains('ready'));
+    for(const g of groups){
+      g.hidden=!g.querySelector('.plan-row:not([hidden])');
+      toc.querySelector('.part-nav a[href="#'+g.id+'"]').parentNode.hidden=g.hidden;
+    }
+    adjust()
+  }
+  find('drafts').onclick=()=>filter(true);find('all').onclick=()=>filter(false);
+  find('expand').onclick=()=>{const items=visible(),to=!items.every(d=>d.open);items.forEach(d=>d.open=to);adjust()}
+  toc.addEventListener('toggle',adjust,true);
+  function jump(){
+    const el=find(location.hash.slice(1));
+    if(!el||!el.matches('.plan-row,.part-group'))return;
+    if(el.hidden)filter(false);
+    if(el.matches('.plan-row'))el.querySelector('details').open=true;
+    requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
+  }
+  toc.querySelector('.actions').hidden=false;
+  window.addEventListener('hashchange',jump);jump();adjust()
+ })()
+ </script>
+<div class="endnotes"><a href="/expository-notes#series">All expository notes</a><a class="back-top" href="#top">Back to top ↑</a></div></main></div>
+<script>
+function updateBookmark(){
+ try {
+  const entry=JSON.parse(localStorage.getItem('janry.prob-foundations.bookmark.v1'));
+  if(!Array.isArray(entry))return;
+  const [url,hash]=entry, link=[...document.querySelectorAll('[data-file]')].find(l=>l.dataset.file===url)
+  if(!link || !/^#[a-zA-Z0-9-]+$/.test(hash))return;
+  const saved=document.getElementById('saved')
+  saved.href=url+hash;
+  saved.textContent='Continue with Chapter '+link.dataset.n+' · '+link.dataset.title+' →'
+  saved.parentNode.hidden=false;
+ } catch {}
+}
+window.addEventListener('pageshow',updateBookmark)
+</script></body></html>
