@@ -145,6 +145,59 @@
  .af-reader p>.katex {max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding-block:.08em}
 }
 @media print{.af-filter,.af-tools,.af-nav,.af-check,.experiment .numbers,.af-open{display:none}.af-legacy:target{display:block}}
+
+/* Volume I. Keep the examples on the same measure as the surrounding prose. */
+.auto-book #volume-one {scroll-margin-top:1rem}
+.af-course {max-width:49rem;margin:1.5rem 0 2rem}
+.af-course p,.af-course dl {font:1.1rem/1.55 var(--serif);margin:.6rem 0;text-wrap:pretty}
+.af-course .display-math {max-width:100%;overflow-x:auto}
+.af-course ol {list-style:none;margin:1.5rem 0 1rem;padding:0}
+.af-course li,.af-course dl>div {display:grid;grid-template-columns:7.3rem minmax(0,1fr);padding:.9rem 0;gap:.4rem;border-top:1px solid var(--line)}
+.af-course li>a,.af-course summary,.af-course dd a {font:520 .94rem/1.55 var(--sans);color:var(--accent)}
+.af-course li p {margin:.25rem 0 0;font-size:1.03rem}
+.af-course li strong {font:550 1.24rem/1.26 var(--display)}
+.af-course dl>div {grid-template-columns:14rem minmax(0,1fr);gap:1rem}
+.af-course dt {font-weight:600}
+.af-course dd {margin:0}
+.af-course details {padding:.75rem 0;border-block:1px solid var(--line);margin:0 0 1.2rem}
+.af-reader .af-study {display:flex;flex-wrap:wrap;align-items:baseline;gap:.52rem 1.25rem;margin-top:1rem;max-width:100%;font:500 .9rem/1.48 var(--sans);color:var(--accent)}
+.af-reader .af-study button {font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:0}
+.af-study :is(button,summary):hover {text-decoration:underline}
+.af-study .af-index[open] {flex-basis:100%;order:3}
+.af-study .af-index ol {list-style:none;padding:0;margin:.6rem 0 .1rem;columns:2;column-gap:1.45rem}
+.af-reader .af-index li {break-inside:avoid;margin:0;padding:.38rem 0;border-top:1px solid var(--line)}
+.af-index li span {display:block;font-weight:600;color:var(--muted);font-size:.83rem}
+.af-index li a {display:block;text-decoration:none}
+.af-index li a:hover {text-decoration:underline}
+.af-reader .af-start p+p {margin-top:.75em;text-indent:0}
+.af-reader .af-item,.af-reader .af-proof {margin:1.45em 0;min-width:0;scroll-margin-top:5rem}
+.af-reader .af-item {border-left:2px solid var(--accent);padding:.02rem 0 .02rem 1.1rem}
+.af-reader .af-item.af-result {border-color:var(--ochre)}
+.af-reader .af-item.af-example {border:0;padding-left:0}
+.af-reader .af-item:target {background:var(--tint);outline:.42rem solid var(--tint)}
+.af-reader article .af-item h3 {font:540 1.16rem/1.38 var(--display);margin:0 0 .45em;text-wrap:pretty;letter-spacing:normal}
+.af-reader .af-item h3 a {font:610 .87rem/1.45 var(--sans);color:var(--accent);white-space:nowrap;text-decoration:none;margin-right:.38rem}
+.af-reader .af-result h3 a {color:var(--ochre)}
+.af-reader .af-item h3 a:hover {text-decoration:underline}
+.af-reader article :is(.af-item,.af-proof) p {margin:.62em 0;text-indent:0}
+.af-reader article .af-item h3+p,.af-reader article .af-proof p:first-child {margin-top:0}
+.af-reader article :is(.af-item,.af-proof)>:last-child {margin-bottom:0}
+.af-reader .af-item+.af-proof {margin-top:-.45em}
+.af-reader .af-proof summary {color:var(--accent);font:490 .92rem/1.52 var(--sans);padding:.28em 0}
+.af-reader .af-proof summary em {font:italic 1.11rem/1.5 var(--serif)}
+.af-reader .af-proof>div {margin:.42em 0 0}
+.af-reader .af-endproof {font:1.1rem/1 var(--sans);display:block;text-align:right;text-decoration:none;margin:-.3em 0 .2em auto;width:1.5em}
+.af-reader .af-proof+ p,.af-reader .af-item+p {text-indent:0}
+@media(max-width:45rem){
+ .af-reader .af-index ol {columns:1}
+ .af-course li,.af-course dl>div{grid-template-columns:minmax(0,1fr);gap:.3rem}
+ .af-course p,.af-course dl{font-size:1.04rem}
+ .af-reader .af-item {padding-left:.78rem}
+ .af-reader article .af-item h3 a {display:block;margin:0 0 .18rem}
+ .af-reader .af-study {gap:.58rem 1rem}
+ .af-course .display-math .katex {font-size:1.04em}
+}
+@media print{.af-study{display:none}.af-reader .af-proof>div{display:block!important}}
 </style></head>
 <body id="top">
   <a class="skip-notes" href="#content">Skip to the text</a>
@@ -157,7 +210,7 @@
  <main class="reading chapter af-reader">
  <header class="chapter-header"><p class="metadata"><a href="automorphic-forms-and-representations.html">Automorphic Forms and Representations</a></p>
  <p class="context"><a href="automorphic-forms-and-representations.html#part-geometry">Volume III · From the special fiber to patched modules</a></p>
- <h1>Two components and their intersection points</h1><div class="paper-jump"><a href="automorphic-forms-and-representations.pdf#page=63">Print edition · p. 63</a> <a href="automorphic-forms-and-representations.pdf" download>Download PDF ↓</a></div></header>
+ <h1>Two components and their intersection points</h1><div class="paper-jump"><a href="automorphic-forms-and-representations.pdf#page=97">Print edition · p. 97</a> <a href="automorphic-forms-and-representations.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open><summary>Chapter A25<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-n="1" data-short="The model at the auxiliary place" href="#section-1">The model at the auxiliary place</a></li><li><a data-n="2" data-short="Normalization and vanishing cycles" href="#section-2">Normalization and vanishing cycles</a></li><li><a data-n="3" data-short="The localized filtration at both levels" href="#section-3">The localized filtration at both levels</a></li><li><a data-n="•" data-short="Exercise" href="#exercise">Exercise</a></li><li><a data-n="§" data-short="Sources" href="#references">Sources</a></li></ol><div class="reading-path"><strong><a href="automorphic-forms-and-representations.html#chapter-vanishing-cycles">All chapters ↗</a></strong><a href="auto-vanishing-cycles.html" aria-current="page"><span>A25</span> Two components and their intersection points</a><a href="auto-deformations.html"><span>A26</span> The local rings at the auxiliary prime</a><a href="auto-patching.html"><span>A27</span> Patching the degeneracy maps</a></div></div></details></nav>
  <article id="content" tabindex="-1"><div class="af-start"><p>How can the same finite set contribute twice to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>1</mn></msup></mrow><annotation encoding="application/x-tex">H^1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span> of a smooth curve, once as a subspace and once as a quotient?</p></div>
@@ -196,6 +249,7 @@
  <details class="proof" id="solution"><summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary><p>The difference of the two constants maps onto the one-dimensional space of constant functions on the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> nodes. Its cokernel has dimension <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6984em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. In the specialization sequence the map <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>C</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>→</mo><msup><mi>H</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H^2(C,k)\to H^2(X,k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span></span></span></span> is surjective from dimension two to dimension one. Its kernel has dimension one, so the image of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>1</mn></msup><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H^1(X,k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span></span></span></span> in the vanishing cycles again has dimension <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6984em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. The missing contributions arise from degree zero and degree two on the components. Both are Eisenstein, which is why the maps obstructing the two full copies vanish after localization.</p></details></section>
  <section class="references" id="references"><h2>Sources and further reading</h2><p>Manning and Shotton, <a href="https://link.springer.com/article/10.1007/s00208-020-02048-8">§§2.12–2.15</a>, especially Lemma 2.5, Theorems 2.6, 2.10 and 2.11, and Remark 2.7. The <a href="https://arxiv.org/pdf/1907.06043#page=12">proof of Theorem 2.11</a> identifies the specialization inputs from Jarvis §§14–18 and records equivariance for changing the level away from the node prime.</p></section>
  <nav aria-label="Turn the page" class="page-turn"><a rel="prev" href="auto-auxiliary.html"><small>← Previous · A24</small>A Frobenius element of order seven</a><a rel="next" href="auto-deformations.html"><small>Next → · A26</small>The local rings at the auxiliary prime</a></nav>
+
  <script>if(location.hash==='#solution')document.getElementById('solution').open=true;</script><div class="endnotes"><a href="automorphic-forms-and-representations.html">All chapters</a><a href="#top" class="back-top">Back to top <span aria-hidden="true">↑</span></a></div>
   </article>
 </main>

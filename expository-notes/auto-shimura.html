@@ -145,6 +145,59 @@
  .af-reader p>.katex {max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding-block:.08em}
 }
 @media print{.af-filter,.af-tools,.af-nav,.af-check,.experiment .numbers,.af-open{display:none}.af-legacy:target{display:block}}
+
+/* Volume I. Keep the examples on the same measure as the surrounding prose. */
+.auto-book #volume-one {scroll-margin-top:1rem}
+.af-course {max-width:49rem;margin:1.5rem 0 2rem}
+.af-course p,.af-course dl {font:1.1rem/1.55 var(--serif);margin:.6rem 0;text-wrap:pretty}
+.af-course .display-math {max-width:100%;overflow-x:auto}
+.af-course ol {list-style:none;margin:1.5rem 0 1rem;padding:0}
+.af-course li,.af-course dl>div {display:grid;grid-template-columns:7.3rem minmax(0,1fr);padding:.9rem 0;gap:.4rem;border-top:1px solid var(--line)}
+.af-course li>a,.af-course summary,.af-course dd a {font:520 .94rem/1.55 var(--sans);color:var(--accent)}
+.af-course li p {margin:.25rem 0 0;font-size:1.03rem}
+.af-course li strong {font:550 1.24rem/1.26 var(--display)}
+.af-course dl>div {grid-template-columns:14rem minmax(0,1fr);gap:1rem}
+.af-course dt {font-weight:600}
+.af-course dd {margin:0}
+.af-course details {padding:.75rem 0;border-block:1px solid var(--line);margin:0 0 1.2rem}
+.af-reader .af-study {display:flex;flex-wrap:wrap;align-items:baseline;gap:.52rem 1.25rem;margin-top:1rem;max-width:100%;font:500 .9rem/1.48 var(--sans);color:var(--accent)}
+.af-reader .af-study button {font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:0}
+.af-study :is(button,summary):hover {text-decoration:underline}
+.af-study .af-index[open] {flex-basis:100%;order:3}
+.af-study .af-index ol {list-style:none;padding:0;margin:.6rem 0 .1rem;columns:2;column-gap:1.45rem}
+.af-reader .af-index li {break-inside:avoid;margin:0;padding:.38rem 0;border-top:1px solid var(--line)}
+.af-index li span {display:block;font-weight:600;color:var(--muted);font-size:.83rem}
+.af-index li a {display:block;text-decoration:none}
+.af-index li a:hover {text-decoration:underline}
+.af-reader .af-start p+p {margin-top:.75em;text-indent:0}
+.af-reader .af-item,.af-reader .af-proof {margin:1.45em 0;min-width:0;scroll-margin-top:5rem}
+.af-reader .af-item {border-left:2px solid var(--accent);padding:.02rem 0 .02rem 1.1rem}
+.af-reader .af-item.af-result {border-color:var(--ochre)}
+.af-reader .af-item.af-example {border:0;padding-left:0}
+.af-reader .af-item:target {background:var(--tint);outline:.42rem solid var(--tint)}
+.af-reader article .af-item h3 {font:540 1.16rem/1.38 var(--display);margin:0 0 .45em;text-wrap:pretty;letter-spacing:normal}
+.af-reader .af-item h3 a {font:610 .87rem/1.45 var(--sans);color:var(--accent);white-space:nowrap;text-decoration:none;margin-right:.38rem}
+.af-reader .af-result h3 a {color:var(--ochre)}
+.af-reader .af-item h3 a:hover {text-decoration:underline}
+.af-reader article :is(.af-item,.af-proof) p {margin:.62em 0;text-indent:0}
+.af-reader article .af-item h3+p,.af-reader article .af-proof p:first-child {margin-top:0}
+.af-reader article :is(.af-item,.af-proof)>:last-child {margin-bottom:0}
+.af-reader .af-item+.af-proof {margin-top:-.45em}
+.af-reader .af-proof summary {color:var(--accent);font:490 .92rem/1.52 var(--sans);padding:.28em 0}
+.af-reader .af-proof summary em {font:italic 1.11rem/1.5 var(--serif)}
+.af-reader .af-proof>div {margin:.42em 0 0}
+.af-reader .af-endproof {font:1.1rem/1 var(--sans);display:block;text-align:right;text-decoration:none;margin:-.3em 0 .2em auto;width:1.5em}
+.af-reader .af-proof+ p,.af-reader .af-item+p {text-indent:0}
+@media(max-width:45rem){
+ .af-reader .af-index ol {columns:1}
+ .af-course li,.af-course dl>div{grid-template-columns:minmax(0,1fr);gap:.3rem}
+ .af-course p,.af-course dl{font-size:1.04rem}
+ .af-reader .af-item {padding-left:.78rem}
+ .af-reader article .af-item h3 a {display:block;margin:0 0 .18rem}
+ .af-reader .af-study {gap:.58rem 1rem}
+ .af-course .display-math .katex {font-size:1.04em}
+}
+@media print{.af-study{display:none}.af-reader .af-proof>div{display:block!important}}
 </style></head>
 <body id="top">
   <a class="skip-notes" href="#content">Skip to the text</a>
@@ -157,7 +210,7 @@
  <main class="reading chapter af-reader">
  <header class="chapter-header"><p class="metadata"><a href="automorphic-forms-and-representations.html">Automorphic Forms and Representations</a></p>
  <p class="context"><a href="automorphic-forms-and-representations.html#part-ihara">Volume III · The injectivity problem</a></p>
- <h1>A Shimura curve of discriminant fifty-five</h1><div class="paper-jump"><a href="automorphic-forms-and-representations.pdf#page=54">Print edition · p. 54</a> <a href="automorphic-forms-and-representations.pdf" download>Download PDF ↓</a></div></header>
+ <h1>A Shimura curve of discriminant fifty-five</h1><div class="paper-jump"><a href="automorphic-forms-and-representations.pdf#page=88">Print edition · p. 88</a> <a href="automorphic-forms-and-representations.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open><summary>Chapter A22<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-n="1" data-short="One split real place" href="#section-1">One split real place</a></li><li><a data-n="2" data-short="A small level and the two projections" href="#section-2">A small level and the two projections</a></li><li><a data-n="3" data-short="The precise injectivity statement" href="#section-3">The precise injectivity statement</a></li><li><a data-n="•" data-short="Exercise" href="#exercise">Exercise</a></li><li><a data-n="§" data-short="Sources" href="#references">Sources</a></li></ol><div class="reading-path"><strong><a href="automorphic-forms-and-representations.html#chapter-shimura">All chapters ↗</a></strong><a href="auto-shimura.html" aria-current="page"><span>A22</span> A Shimura curve of discriminant fifty-five</a><a href="auto-definite-ihara.html"><span>A23</span> The kernel on a definite Shimura set</a><a href="auto-auxiliary.html"><span>A24</span> A Frobenius element of order seven</a></div></div></details></nav>
  <article id="content" tabindex="-1"><div class="af-start"><p>At <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>37</mn></mrow><annotation encoding="application/x-tex">37</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">37</span></span></span></span> the two degeneracy maps have a singular trace matrix modulo <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn></mrow><annotation encoding="application/x-tex">7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>. Can their pullbacks still be independent on the Shimura curve of discriminant <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>55</mn></mrow><annotation encoding="application/x-tex">55</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">55</span></span></span></span>?</p></div>
@@ -224,6 +277,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
  <section class="references" id="references"><h2>Sources and further reading</h2><p>Manning and Shotton, <a href="https://link.springer.com/article/10.1007/s00208-020-02048-8">§§2.2–2.11 and 6.1</a>, especially Definitions 2.1–2.2, Lemma 6.4 and Theorem 6.5. Compare <a href="https://arxiv.org/pdf/1907.06043#page=33">the preprint, pp. 33–34</a>. The published statement specifies the restriction on <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>.</p>
 <p>Gee, <a href="https://arxiv.org/pdf/2202.05818#page=27">Fact 4.17</a>, gives the transfer criterion. The LMFDB expansions of <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/55/2/a/b/">55.2.a.b</a> and <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/">11.2.a.a</a> give the coefficients used above.</p></section>
  <nav aria-label="Turn the page" class="page-turn"><a rel="prev" href="auto-intersection.html"><small>← Previous · A21</small>Where the old and new subvarieties meet</a><a rel="next" href="auto-definite-ihara.html"><small>Next → · A23</small>The kernel on a definite Shimura set</a></nav>
+
  <script>if(location.hash==='#solution')document.getElementById('solution').open=true;</script><div class="endnotes"><a href="automorphic-forms-and-representations.html">All chapters</a><a href="#top" class="back-top">Back to top <span aria-hidden="true">↑</span></a></div>
   </article>
 </main>

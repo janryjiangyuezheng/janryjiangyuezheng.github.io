@@ -145,6 +145,59 @@
  .af-reader p>.katex {max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding-block:.08em}
 }
 @media print{.af-filter,.af-tools,.af-nav,.af-check,.experiment .numbers,.af-open{display:none}.af-legacy:target{display:block}}
+
+/* Volume I. Keep the examples on the same measure as the surrounding prose. */
+.auto-book #volume-one {scroll-margin-top:1rem}
+.af-course {max-width:49rem;margin:1.5rem 0 2rem}
+.af-course p,.af-course dl {font:1.1rem/1.55 var(--serif);margin:.6rem 0;text-wrap:pretty}
+.af-course .display-math {max-width:100%;overflow-x:auto}
+.af-course ol {list-style:none;margin:1.5rem 0 1rem;padding:0}
+.af-course li,.af-course dl>div {display:grid;grid-template-columns:7.3rem minmax(0,1fr);padding:.9rem 0;gap:.4rem;border-top:1px solid var(--line)}
+.af-course li>a,.af-course summary,.af-course dd a {font:520 .94rem/1.55 var(--sans);color:var(--accent)}
+.af-course li p {margin:.25rem 0 0;font-size:1.03rem}
+.af-course li strong {font:550 1.24rem/1.26 var(--display)}
+.af-course dl>div {grid-template-columns:14rem minmax(0,1fr);gap:1rem}
+.af-course dt {font-weight:600}
+.af-course dd {margin:0}
+.af-course details {padding:.75rem 0;border-block:1px solid var(--line);margin:0 0 1.2rem}
+.af-reader .af-study {display:flex;flex-wrap:wrap;align-items:baseline;gap:.52rem 1.25rem;margin-top:1rem;max-width:100%;font:500 .9rem/1.48 var(--sans);color:var(--accent)}
+.af-reader .af-study button {font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:0}
+.af-study :is(button,summary):hover {text-decoration:underline}
+.af-study .af-index[open] {flex-basis:100%;order:3}
+.af-study .af-index ol {list-style:none;padding:0;margin:.6rem 0 .1rem;columns:2;column-gap:1.45rem}
+.af-reader .af-index li {break-inside:avoid;margin:0;padding:.38rem 0;border-top:1px solid var(--line)}
+.af-index li span {display:block;font-weight:600;color:var(--muted);font-size:.83rem}
+.af-index li a {display:block;text-decoration:none}
+.af-index li a:hover {text-decoration:underline}
+.af-reader .af-start p+p {margin-top:.75em;text-indent:0}
+.af-reader .af-item,.af-reader .af-proof {margin:1.45em 0;min-width:0;scroll-margin-top:5rem}
+.af-reader .af-item {border-left:2px solid var(--accent);padding:.02rem 0 .02rem 1.1rem}
+.af-reader .af-item.af-result {border-color:var(--ochre)}
+.af-reader .af-item.af-example {border:0;padding-left:0}
+.af-reader .af-item:target {background:var(--tint);outline:.42rem solid var(--tint)}
+.af-reader article .af-item h3 {font:540 1.16rem/1.38 var(--display);margin:0 0 .45em;text-wrap:pretty;letter-spacing:normal}
+.af-reader .af-item h3 a {font:610 .87rem/1.45 var(--sans);color:var(--accent);white-space:nowrap;text-decoration:none;margin-right:.38rem}
+.af-reader .af-result h3 a {color:var(--ochre)}
+.af-reader .af-item h3 a:hover {text-decoration:underline}
+.af-reader article :is(.af-item,.af-proof) p {margin:.62em 0;text-indent:0}
+.af-reader article .af-item h3+p,.af-reader article .af-proof p:first-child {margin-top:0}
+.af-reader article :is(.af-item,.af-proof)>:last-child {margin-bottom:0}
+.af-reader .af-item+.af-proof {margin-top:-.45em}
+.af-reader .af-proof summary {color:var(--accent);font:490 .92rem/1.52 var(--sans);padding:.28em 0}
+.af-reader .af-proof summary em {font:italic 1.11rem/1.5 var(--serif)}
+.af-reader .af-proof>div {margin:.42em 0 0}
+.af-reader .af-endproof {font:1.1rem/1 var(--sans);display:block;text-align:right;text-decoration:none;margin:-.3em 0 .2em auto;width:1.5em}
+.af-reader .af-proof+ p,.af-reader .af-item+p {text-indent:0}
+@media(max-width:45rem){
+ .af-reader .af-index ol {columns:1}
+ .af-course li,.af-course dl>div{grid-template-columns:minmax(0,1fr);gap:.3rem}
+ .af-course p,.af-course dl{font-size:1.04rem}
+ .af-reader .af-item {padding-left:.78rem}
+ .af-reader article .af-item h3 a {display:block;margin:0 0 .18rem}
+ .af-reader .af-study {gap:.58rem 1rem}
+ .af-course .display-math .katex {font-size:1.04em}
+}
+@media print{.af-study{display:none}.af-reader .af-proof>div{display:block!important}}
 </style></head>
 <body id="top">
   <a class="skip-notes" href="#content">Skip to the text</a>
@@ -157,7 +210,7 @@
  <main class="reading chapter af-reader">
  <header class="chapter-header"><p class="metadata"><a href="automorphic-forms-and-representations.html">Automorphic Forms and Representations</a></p>
  <p class="context"><a href="automorphic-forms-and-representations.html#part-euler">Analytic lectures · Three analytic lectures</a></p>
- <h1>A pole and strong multiplicity one</h1><div class="paper-jump"><a href="automorphic-forms-and-representations.pdf#page=82">Print edition · p. 82</a> <a href="automorphic-forms-and-representations.pdf" download>Download PDF ↓</a></div></header>
+ <h1>A pole and strong multiplicity one</h1><div class="paper-jump"><a href="automorphic-forms-and-representations.pdf#page=116">Print edition · p. 116</a> <a href="automorphic-forms-and-representations.pdf" download>Download PDF ↓</a></div></header>
  <nav class="contents" id="chapters" aria-label="Contents"><details open><summary>Analytic lecture L3<span class="chapter-now" aria-hidden="true"></span></summary>
  <div class="chapter-list"><ol><li><a data-n="1" data-short="Pairing with the contragredient" href="#section-1">Pairing with the contragredient</a></li><li><a data-n="2" data-short="An Eisenstein residue and the Petersson pairing" href="#section-2">An Eisenstein residue and the Petersson pairing</a></li><li><a data-n="3" data-short="Removing finitely many factors" href="#section-3">Removing finitely many factors</a></li><li><a data-n="•" data-short="Exercise" href="#exercise">Exercise</a></li><li><a data-n="§" data-short="Sources" href="#references">Sources</a></li></ol><div class="reading-path"><strong><a href="automorphic-forms-and-representations.html#chapter-rankin">All chapters ↗</a></strong><a href="auto-characters.html"><span>L1</span> From a Dirichlet character to Tate’s integral</a><a href="auto-standard.html"><span>L2</span> A Mellin transform in rank two</a><a href="auto-rankin.html" aria-current="page"><span>L3</span> A pole and strong multiplicity one</a></div></div></details></nav>
  <article id="content" tabindex="-1"><div class="af-start"><p>If the local representations agree at almost every place, how can a pole at one force agreement everywhere? The delicate step is to check that removing the finitely many unknown local factors preserves the pole.</p></div>
@@ -220,6 +273,7 @@
  <section class="references" id="references"><h2>Sources and further reading</h2><p><a href="https://people.math.osu.edu/cogdell.1/pcmi-www.pdf#page=26">Cogdell, §2.3, in particular Theorem 2.2</a> treats the family of equal-rank integrals. The level-one calculation here exhibits the Petersson pairing for one explicit choice.</p>
 <p><a href="https://people.math.osu.edu/cogdell.1/pcmi-www.pdf#page=48">Cogdell, §§4.2–4.3, Theorem 4.2 and the proof on the next page</a> gives the global pole criterion and the local regularity and nonvanishing used in removing places.</p></section>
  <nav aria-label="Turn the page" class="page-turn"><a rel="prev" href="auto-standard.html"><small>← Previous · L2</small>A Mellin transform in rank two</a><a href="automorphic-forms-and-representations.html#part-euler"><small>Book</small>Table of contents</a></nav>
+
  <script>if(location.hash==='#solution')document.getElementById('solution').open=true;</script><div class="endnotes"><a href="automorphic-forms-and-representations.html">All chapters</a><a href="#top" class="back-top">Back to top <span aria-hidden="true">↑</span></a></div>
   </article>
 </main>
