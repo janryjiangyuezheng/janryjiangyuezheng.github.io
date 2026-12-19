@@ -1,51 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="author" content="Janry Zheng">
-  <title>The Hodge–Tate Period Map · Janry Zheng</title>
-  <meta name="description" content="Topic outline · The Hodge–Tate Period Map">
-  <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
-  <script>
-    // Honour the colour preference set on the main site, including system mode.
-    function applyTheme() {
-      try {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-        else delete document.documentElement.dataset.theme;
-      } catch {}
-    }
-    applyTheme();
-    window.addEventListener('storage', applyTheme);
-    window.addEventListener('pageshow', applyTheme);
-  </script>
-  
-  
-
-
-
-<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="series.css"></head>
-<body id="top">
-  <a class="skip-notes" href="#content">Skip to the text</a>
-  <div class="frame">
-    <header class="sitehead">
-      <p class="identity"><a href="/" rel="home"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Janry Jiangyue Zheng</a></p>
-      <p class="collection"><a href="/expository-notes">Expository notes</a></p>
-    </header>
-    <main class="book sketch" id="content" tabindex="-1">
-    <header class="sketch-head">
-      <p class="metadata"><span><a href="/expository-notes#topics">Topics</a></span><span>Outline</span></p>
-      <h1>The Hodge–Tate Period Map</h1>
-      
-      <p class="sketch-question">How can an elliptic curve determine a point on a projective line without a choice of splitting?</p>
-    </header>
-    <ol class="sketch-steps"><li><span class="numeral">1</span><div><h2>Choose a basis</h2><p>Fix a basis of the Tate module. After extending scalars, compare a two-dimensional space with its dual.</p></div></li><li><span class="numeral">2</span><div><h2>Find the line</h2><p>Use the Hodge–Tate filtration to pick out a line. Track which convention places it in the dual space.</p></div></li><li><span class="numeral">3</span><div><h2>Forget the complement</h2><p>Change a splitting while holding the distinguished line fixed. Then change the basis of the Tate module and follow the point in projective coordinates.</p></div></li></ol>
-    <section class="sketch-review"><h2 class="smalltitle">Try it</h2>
-      <p>A covector has coordinates <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>:</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a:b]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">]</span></span></span></span>. Which line in the original vector space does it annihilate?</p>
-      <details><summary>Check your answer</summary><p>It annihilates the line spanned by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>b</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-b,a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span>. Rescaling the covector leaves the projective point <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mi>b</mi><mo>:</mo><mi>a</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-b:a]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mclose">]</span></span></span></span> unchanged.</p></details>
-    </section>
-    <nav class="sketch-links" aria-label="Related reading"><h2 class="smalltitle">Related reading</h2><a href="/seminar-notes/hodge-tate-decomposition.html#r-relative-filtration">The filtration and the dual line ↗</a></nav>
-    <div class="endnotes"><a href="/expository-notes#topics">All topics</a><a href="#top">Back to top ↑</a></div>
-    </main></div></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>The Hodge–Tate Period Map</title><link rel="canonical" href="pdiv-tate.html#hodge-tate-period-map">
+<meta http-equiv="refresh" content="0; url=pdiv-tate.html#hodge-tate-period-map">
+</head><body><a href="pdiv-tate.html#hodge-tate-period-map">The Hodge–Tate Period Map</a></body></html>
