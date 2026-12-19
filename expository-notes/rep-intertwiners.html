@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -380,7 +394,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=16">Complete PDF · p. 16 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(7)</span></summary><ol><li><a href="#item-I-5-1"><span>Definition I.5.1</span><span>Intertwiner and commutant</span></a></li><li><a href="#item-I-5-2"><span>Lemma I.5.2</span><span>Schur’s lemma</span></a></li><li><a href="#item-I-5-3"><span>Example I.5.3</span><span>Real endomorphisms of a simple plane</span></a></li><li><a href="#item-I-5-4"><span>Definition I.5.4</span><span>Isotypic component</span></a></li><li><a href="#item-I-5-5"><span>Proposition I.5.5</span><span>Evaluation and multiplicity</span></a></li><li><a href="#item-I-5-6"><span>Remark I.5.6</span><span>The division ring correction</span></a></li><li><a href="#item-I-5-7"><span>Proposition I.5.7</span><span>The invariant tensor description</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

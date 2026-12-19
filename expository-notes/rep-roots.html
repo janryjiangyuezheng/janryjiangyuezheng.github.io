@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -380,7 +394,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=21">Original PDF · Ch. 10, p. 21 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=104">Complete PDF · p. 104 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=21">Original edition · Ch. 10, p. 21 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(10)</span></summary><ol><li><a href="#item-V-10-1"><span>Example V.10.1</span><span>Six simultaneous eigenlines</span></a></li><li><a href="#item-V-10-2"><span>Definition V.10.2</span><span>Cartan subalgebra in the semisimple case</span></a></li><li><a href="#item-V-10-3"><span>Theorem V.10.3</span><span>Centralizers and conjugacy <small>cited</small></span></a></li><li><a href="#item-V-10-4"><span>Definition V.10.4</span><span>Roots and root spaces</span></a></li><li><a href="#item-V-10-5"><span>Lemma V.10.5</span><span>Pairing by the Killing form</span></a></li><li><a href="#item-V-10-6"><span>Notation V.10.6</span><span>Killing dual of a root</span></a></li><li><a href="#item-V-10-7"><span>Proposition V.10.7</span><span>The root triple</span></a></li><li><a href="#item-V-10-8"><span>Lemma V.10.8</span><span>Multiplicity one and integral multiples</span></a></li><li><a href="#item-V-10-9"><span>Proposition V.10.9</span><span>Root strings and reflection symmetry</span></a></li><li><a href="#item-V-10-10"><span>Example V.10.10</span><span>A string of length two</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

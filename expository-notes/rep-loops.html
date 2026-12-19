@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="VII.1"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-quantum">Vol. VII · Loops &amp; quantum groups</a></p>
  <p class="context">Lecture VII.1 · Infinite-Dimensional Lie Algebras and Quantum Groups · Original Ch. 24</p><h1>The residue cocycle and central extensions of loop algebras</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-quantum">Volume VII</a><a href="rep-level.html">Next → VII.2</a></div>
-        <div><a href="representation-theory.html#chapter-loops">Original order</a><a href="rep-compact.html">← Ch. 23</a><a href="rep-poisson.html">Ch. 25 →</a></div></nav><div class="paper-jump"><a href="representation-theory.pdf#page=49">Original PDF · Ch. 24, p. 49 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+        <div><a href="representation-theory.html#chapter-loops">Original order</a><a href="rep-compact.html">← Ch. 23</a><a href="rep-poisson.html">Ch. 25 →</a></div></nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=170">Complete PDF · p. 170 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=49">Original edition · Ch. 24, p. 49 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(10)</span></summary><ol><li><a href="#item-VII-1-1"><span>Definition VII.1.1</span><span>Polynomial loops</span></a></li><li><a href="#item-VII-1-2"><span>Proposition VII.1.2</span><span>Completion at the puncture</span></a></li><li><a href="#item-VII-1-3"><span>Definition VII.1.3</span><span>Central extension and section cocycle</span></a></li><li><a href="#item-VII-1-4"><span>Lemma VII.1.4</span><span>The change of section formula</span></a></li><li><a href="#item-VII-1-5"><span>Definition VII.1.5</span><span>Residue pairing</span></a></li><li><a href="#item-VII-1-6"><span>Proposition VII.1.6</span><span>The mode commutator</span></a></li><li><a href="#item-VII-1-7"><span>Corollary VII.1.7</span><span>An obstruction to splitting and to finite dimension</span></a></li><li><a href="#item-VII-1-8"><span>Definition VII.1.8</span><span>Torsor of lifts</span></a></li><li><a href="#item-VII-1-9"><span>Example VII.1.9</span><span>From lifts to a line</span></a></li><li><a href="#item-VII-1-10"><span>Remark VII.1.10</span><span>Checking the sign</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

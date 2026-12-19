@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -384,7 +398,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=7">Original PDF · Ch. 3, p. 7 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=78">Complete PDF · p. 78 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=7">Original edition · Ch. 3, p. 7 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(8)</span></summary><ol><li><a href="#item-V-3-1"><span>Definition V.3.1</span><span>Orbits and stabilizers</span></a></li><li><a href="#item-V-3-2"><span>Theorem V.3.2</span><span>Closed subgroups and their quotients <small>cited</small></span></a></li><li><a href="#item-V-3-3"><span>Definition V.3.3</span><span>Homogeneous space</span></a></li><li><a href="#item-V-3-4"><span>Proposition V.3.4</span><span>The orbit immersion</span></a></li><li><a href="#item-V-3-5"><span>Example V.3.5</span><span>The tangent plane at the north pole</span></a></li><li><a href="#item-V-3-6"><span>Definition V.3.6</span><span>Complete flag</span></a></li><li><a href="#item-V-3-7"><span>Proposition V.3.7</span><span>The flag stabilizer</span></a></li><li><a href="#item-V-3-8"><span>Example V.3.8</span><span>A flag constrained by a linear operator</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

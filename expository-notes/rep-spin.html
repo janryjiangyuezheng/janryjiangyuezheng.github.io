@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -380,7 +394,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=41">Original PDF · Ch. 20, p. 41 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=138">Complete PDF · p. 138 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=41">Original edition · Ch. 20, p. 41 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(9)</span></summary><ol><li><a href="#item-V-19-1"><span>Definition V.19.1</span><span>Clifford operators on an exterior algebra</span></a></li><li><a href="#item-V-19-2"><span>Proposition V.19.2</span><span>The infinitesimal spin action</span></a></li><li><a href="#item-V-19-3"><span>Corollary V.19.3</span><span>The weights of a spinor</span></a></li><li><a href="#item-V-19-4"><span>Definition V.19.4</span><span>Half-spin spaces</span></a></li><li><a href="#item-V-19-5"><span>Proposition V.19.5</span><span>Irreducibility in even dimension</span></a></li><li><a href="#item-V-19-6"><span>Proposition V.19.6</span><span>An extra orthogonal direction</span></a></li><li><a href="#item-V-19-7"><span>Theorem V.19.7</span><span>The spin double cover <small>cited</small></span></a></li><li><a href="#item-V-19-8"><span>Corollary V.19.8</span><span>The sign on the kernel</span></a></li><li><a href="#item-V-19-9"><span>Example V.19.9</span><span>Two eigenlines along the same loop</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

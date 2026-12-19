@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="V.16"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-lie">Vol. V · Lie groups and algebras</a></p>
  <p class="context">Lecture V.16 · Lie Groups and Lie Algebras · Original Ch. 17</p><h1>Kostant’s formula and tensor product multiplicities</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-lie">Volume V</a><a href="rep-sl3.html">← Previous V.15</a><a href="rep-symplectic.html">Next → V.17</a></div>
-        <div><a href="representation-theory.html#chapter-multiplicity">Original order</a><a href="rep-algebraic.html">← Ch. 16</a><a href="rep-symplectic.html">Ch. 18 →</a></div></nav><div class="paper-jump"><a href="representation-theory.pdf#page=35">Original PDF · Ch. 17, p. 35 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+        <div><a href="representation-theory.html#chapter-multiplicity">Original order</a><a href="rep-algebraic.html">← Ch. 16</a><a href="rep-symplectic.html">Ch. 18 →</a></div></nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=127">Complete PDF · p. 127 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=35">Original edition · Ch. 17, p. 35 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(10)</span></summary><ol><li><a href="#item-V-16-1"><span>Definition V.16.1</span><span>Kostant partition function</span></a></li><li><a href="#item-V-16-2"><span>Theorem V.16.2</span><span>Kostant multiplicity formula</span></a></li><li><a href="#item-V-16-3"><span>Example V.16.3</span><span>The central coefficient of the adjoint character</span></a></li><li><a href="#item-V-16-4"><span>Proposition V.16.4</span><span>Folding shifted weights</span></a></li><li><a href="#item-V-16-5"><span>Example V.16.5</span><span>A cancellation after reflection</span></a></li><li><a href="#item-V-16-6"><span>Corollary V.16.6</span><span>Clebsch–Gordan decomposition</span></a></li><li><a href="#item-V-16-7"><span>Example V.16.7</span><span>A wall term and a cancelling pair</span></a></li><li><a href="#item-V-16-8"><span>Definition V.16.8</span><span>Schur polynomial</span></a></li><li><a href="#item-V-16-9"><span>Proposition V.16.9</span><span>Polynomiality and the determinant twist</span></a></li><li><a href="#item-V-16-10"><span>Example V.16.10</span><span>A determinant twist in two variables</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

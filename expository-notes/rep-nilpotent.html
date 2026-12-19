@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -384,7 +398,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=15">Original PDF · Ch. 7, p. 15 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=92">Complete PDF · p. 92 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=15">Original edition · Ch. 7, p. 15 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(9)</span></summary><ol><li><a href="#item-V-7-1"><span>Definition V.7.1</span><span>Nilpotence and index</span></a></li><li><a href="#item-V-7-2"><span>Proposition V.7.2</span><span>Recovering the Jordan partition</span></a></li><li><a href="#item-V-7-3"><span>Example V.7.3</span><span>A quasinilpotent integral operator</span></a></li><li><a href="#item-V-7-4"><span>Proposition V.7.4</span><span>Additive Jordan decomposition</span></a></li><li><a href="#item-V-7-5"><span>Example V.7.5</span><span>Interpolation with a repeated root</span></a></li><li><a href="#item-V-7-6"><span>Remark V.7.6</span><span>Descent of the decomposition</span></a></li><li><a href="#item-V-7-7"><span>Proposition V.7.7</span><span>Completing a matrix to a triple</span></a></li><li><a href="#item-V-7-8"><span>Theorem V.7.8</span><span>Jacobson and Morozov <small>cited</small></span></a></li><li><a href="#item-V-7-9"><span>Example V.7.9</span><span>Two Jordan partitions</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

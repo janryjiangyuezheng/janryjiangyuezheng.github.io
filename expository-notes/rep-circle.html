@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="VIII.3"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-real">Vol. VIII · Compact and real groups</a></p>
  <p class="context">Lecture VIII.3 · Representations of Compact and Real Reductive Groups</p><h1>The circle model of the SL₂(ℝ) principal series</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-real">Volume VIII</a><a href="rep-compact.html">← Previous VIII.2</a><a href="rep-ladder.html">Next → VIII.4</a></div>
-        </nav><div class="rep-tools">
+        </nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=192">Complete PDF · p. 192 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(9)</span></summary><ol><li><a href="#item-VIII-3-1"><span>Definition VIII.3.1</span><span>Homogeneous principal series</span></a></li><li><a href="#item-VIII-3-2"><span>Remark VIII.3.2</span><span>The modulus in the induction convention</span></a></li><li><a href="#item-VIII-3-3"><span>Proposition VIII.3.3</span><span>Restriction to the circle</span></a></li><li><a href="#item-VIII-3-4"><span>Definition VIII.3.4</span><span>Rotation weights and finite vectors</span></a></li><li><a href="#item-VIII-3-5"><span>Lemma VIII.3.5</span><span>The algebraic sum of modes</span></a></li><li><a href="#item-VIII-3-6"><span>Example VIII.3.6</span><span>A stretch can leave the finite sum</span></a></li><li><a href="#item-VIII-3-7"><span>Notation VIII.3.7</span><span>Symmetric directions</span></a></li><li><a href="#item-VIII-3-8"><span>Proposition VIII.3.8</span><span>The two neighboring weights</span></a></li><li><a href="#item-VIII-3-9"><span>Remark VIII.3.9</span><span>A test at the constant mode</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -384,7 +398,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=33">Original PDF · Ch. 16, p. 33 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=151">Complete PDF · p. 151 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=33">Original edition · Ch. 16, p. 33 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(9)</span></summary><ol><li><a href="#item-VI-1-1"><span>Definition VI.1.1</span><span>Torus characters and determinant twists</span></a></li><li><a href="#item-VI-1-2"><span>Lemma VI.1.2</span><span>The missing character</span></a></li><li><a href="#item-VI-1-3"><span>Theorem VI.1.3</span><span>Highest weights for the special linear group <small>cited</small></span></a></li><li><a href="#item-VI-1-4"><span>Proposition VI.1.4</span><span>Lifting a highest weight to the general linear group</span></a></li><li><a href="#item-VI-1-5"><span>Definition VI.1.5</span><span>Polynomial representation</span></a></li><li><a href="#item-VI-1-6"><span>Corollary VI.1.6</span><span>Polynomiality from the last weight</span></a></li><li><a href="#item-VI-1-7"><span>Example VI.1.7</span><span>A nonconstant action of scalar degree zero</span></a></li><li><a href="#item-VI-1-8"><span>Proposition VI.1.8</span><span>A second double cover</span></a></li><li><a href="#item-VI-1-9"><span>Example VI.1.9</span><span>Two lifts of the same three-dimensional module</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

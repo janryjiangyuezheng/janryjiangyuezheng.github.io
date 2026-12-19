@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="V.20"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-lie">Vol. V · Lie groups and algebras</a></p>
  <p class="context">Lecture V.20 · Lie Groups and Lie Algebras · Original Ch. 21</p><h1>The seven-dimensional representation of G₂</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-lie">Volume V</a><a href="rep-spin.html">← Previous V.19</a><a href="rep-poisson.html">Next → V.21</a></div>
-        <div><a href="representation-theory.html#chapter-exceptional">Original order</a><a href="rep-spin.html">← Ch. 20</a><a href="rep-real.html">Ch. 22 →</a></div></nav><div class="paper-jump"><a href="representation-theory.pdf#page=43">Original PDF · Ch. 21, p. 43 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+        <div><a href="representation-theory.html#chapter-exceptional">Original order</a><a href="rep-spin.html">← Ch. 20</a><a href="rep-real.html">Ch. 22 →</a></div></nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=142">Complete PDF · p. 142 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=43">Original edition · Ch. 21, p. 43 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(11)</span></summary><ol><li><a href="#item-V-20-1"><span>Notation V.20.1</span><span>Lengths and positive roots</span></a></li><li><a href="#item-V-20-2"><span>Lemma V.20.2</span><span>The missing central weight</span></a></li><li><a href="#item-V-20-3"><span>Proposition V.20.3</span><span>The seven-dimensional module</span></a></li><li><a href="#item-V-20-4"><span>Example V.20.4</span><span>The imaginary octonions</span></a></li><li><a href="#item-V-20-5"><span>Proposition V.20.5</span><span>The exterior square of the fundamental module</span></a></li><li><a href="#item-V-20-6"><span>Example V.20.6</span><span>A quotient by octonion multiplication</span></a></li><li><a href="#item-V-20-7"><span>Example V.20.7</span><span>Forty-eight roots in rank four</span></a></li><li><a href="#item-V-20-8"><span>Example V.20.8</span><span>An orthogonal slice in rank eight</span></a></li><li><a href="#item-V-20-9"><span>Definition V.20.9</span><span>Virtual character</span></a></li><li><a href="#item-V-20-10"><span>Example V.20.10</span><span>Removing a weight versus removing a summand</span></a></li><li><a href="#item-V-20-11"><span>Remark V.20.11</span><span>A test using the highest long root</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

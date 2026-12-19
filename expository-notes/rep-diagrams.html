@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -380,7 +394,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=25">Original PDF · Ch. 12, p. 25 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=112">Complete PDF · p. 112 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=25">Original edition · Ch. 12, p. 25 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(11)</span></summary><ol><li><a href="#item-V-12-1"><span>Definition V.12.1</span><span>Cartan matrix and Dynkin diagram</span></a></li><li><a href="#item-V-12-2"><span>Example V.12.2</span><span>Reading the direction of an arrow</span></a></li><li><a href="#item-V-12-3"><span>Proposition V.12.3</span><span>Reconstruction from the diagram</span></a></li><li><a href="#item-V-12-4"><span>Example V.12.4</span><span>Type A from matrix units</span></a></li><li><a href="#item-V-12-5"><span>Proposition V.12.5</span><span>Infinitesimal isometries as two-tensors</span></a></li><li><a href="#item-V-12-6"><span>Theorem V.12.6</span><span>Classification in finite type <small>cited</small></span></a></li><li><a href="#item-V-12-7"><span>Lemma V.12.7</span><span>A single trivalent vertex</span></a></li><li><a href="#item-V-12-8"><span>Theorem V.12.8</span><span>Chevalley–Serre presentation <small>cited</small></span></a></li><li><a href="#item-V-12-9"><span>Example V.12.9</span><span>A double commutator in three dimensions</span></a></li><li><a href="#item-V-12-10"><span>Example V.12.10</span><span>Dual classical systems</span></a></li><li><a href="#item-V-12-11"><span>Example V.12.11</span><span>Intervals and roots</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

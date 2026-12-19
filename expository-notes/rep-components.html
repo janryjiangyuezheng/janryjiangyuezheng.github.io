@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -384,7 +398,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=232">Complete PDF · p. 232 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(8)</span></summary><ol><li><a href="#item-XI-2-1"><span>Notation XI.2.1</span><span>Image and kernel</span></a></li><li><a href="#item-XI-2-2"><span>Lemma XI.2.2</span><span>One entry of the flag must be fixed</span></a></li><li><a href="#item-XI-2-3"><span>Definition XI.2.3</span><span>The two families</span></a></li><li><a href="#item-XI-2-4"><span>Proposition XI.2.4</span><span>A nodal union of projective lines</span></a></li><li><a href="#item-XI-2-5"><span>Example XI.2.5</span><span>A one-parameter path on each component</span></a></li><li><a href="#item-XI-2-6"><span>Corollary XI.2.6</span><span>Cohomology of the union</span></a></li><li><a href="#item-XI-2-7"><span>Theorem XI.2.7</span><span>The top representation in type A <small>cited</small></span></a></li><li><a href="#item-XI-2-8"><span>Corollary XI.2.8</span><span>The standard representation of the symmetric group</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

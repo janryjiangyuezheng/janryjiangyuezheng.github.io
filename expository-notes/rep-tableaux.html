@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -384,7 +398,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=59">Original PDF · Ch. 29, p. 59 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=51">Complete PDF · p. 51 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=59">Original edition · Ch. 29, p. 59 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(10)</span></summary><ol><li><a href="#item-III-5-1"><span>Definition III.5.1</span><span>Young symmetrizer and Specht module</span></a></li><li><a href="#item-III-5-2"><span>Lemma III.5.2</span><span>Row and column collision</span></a></li><li><a href="#item-III-5-3"><span>Theorem III.5.3</span><span>Classification by partitions</span></a></li><li><a href="#item-III-5-4"><span>Theorem III.5.4</span><span>Frobenius’s character formula <small>cited</small></span></a></li><li><a href="#item-III-5-5"><span>Example III.5.5</span><span>The three-cycle</span></a></li><li><a href="#item-III-5-6"><span>Proposition III.5.6</span><span>Branching rule</span></a></li><li><a href="#item-III-5-7"><span>Theorem III.5.7</span><span>Hook-length formula <small>cited</small></span></a></li><li><a href="#item-III-5-8"><span>Example III.5.8</span><span>A five-dimensional representation</span></a></li><li><a href="#item-III-5-9"><span>Proposition III.5.9</span><span>Restriction to the alternating group</span></a></li><li><a href="#item-III-5-10"><span>Example III.5.10</span><span>One dimension by two counts</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

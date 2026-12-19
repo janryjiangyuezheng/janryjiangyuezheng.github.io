@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="IX.5"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-padic">Vol. IX · p-adic groups</a></p>
  <p class="context">Lecture IX.5 · Representations of p-adic Groups</p><h1>Inertial support and Weil–Deligne monodromy for GL₂</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-padic">Volume IX</a><a href="rep-iwahori.html">← Previous IX.4</a></div>
-        </nav><div class="rep-tools">
+        </nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=212">Complete PDF · p. 212 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(9)</span></summary><ol><li><a href="#item-IX-5-1"><span>Definition IX.5.1</span><span>Supercuspidal support</span></a></li><li><a href="#item-IX-5-2"><span>Definition IX.5.2</span><span>Inertial equivalence</span></a></li><li><a href="#item-IX-5-3"><span>Theorem IX.5.3</span><span>Bernstein decomposition over the complex numbers <small>cited</small></span></a></li><li><a href="#item-IX-5-4"><span>Example IX.5.4</span><span>Twisting within a block</span></a></li><li><a href="#item-IX-5-5"><span>Definition IX.5.5</span><span>A Weil–Deligne parameter</span></a></li><li><a href="#item-IX-5-6"><span>Lemma IX.5.6</span><span>Two monodromy classes</span></a></li><li><a href="#item-IX-5-7"><span>Theorem IX.5.7</span><span>The two rank-two parameters <small>cited</small></span></a></li><li><a href="#item-IX-5-8"><span>Corollary IX.5.8</span><span>The conductor distinguishes the constituents</span></a></li><li><a href="#item-IX-5-9"><span>Example IX.5.9</span><span>An irreducible Weil action</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

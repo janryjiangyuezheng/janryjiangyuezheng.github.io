@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="V.17"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-lie">Vol. V · Lie groups and algebras</a></p>
  <p class="context">Lecture V.17 · Lie Groups and Lie Algebras · Original Ch. 18</p><h1>Symplectic contraction and primitive exterior powers</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-lie">Volume V</a><a href="rep-multiplicity.html">← Previous V.16</a><a href="rep-orthogonal.html">Next → V.18</a></div>
-        <div><a href="representation-theory.html#chapter-symplectic">Original order</a><a href="rep-multiplicity.html">← Ch. 17</a><a href="rep-orthogonal.html">Ch. 19 →</a></div></nav><div class="paper-jump"><a href="representation-theory.pdf#page=37">Original PDF · Ch. 18, p. 37 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+        <div><a href="representation-theory.html#chapter-symplectic">Original order</a><a href="rep-multiplicity.html">← Ch. 17</a><a href="rep-orthogonal.html">Ch. 19 →</a></div></nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=130">Complete PDF · p. 130 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=37">Original edition · Ch. 18, p. 37 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(7)</span></summary><ol><li><a href="#item-V-17-1"><span>Definition V.17.1</span><span>A symplectic basis</span></a></li><li><a href="#item-V-17-2"><span>Example V.17.2</span><span>A trivial summand of the exterior square</span></a></li><li><a href="#item-V-17-3"><span>Definition V.17.3</span><span>Primitive wedges</span></a></li><li><a href="#item-V-17-4"><span>Lemma V.17.4</span><span>Surjectivity of contraction</span></a></li><li><a href="#item-V-17-5"><span>Theorem V.17.5</span><span>The fundamental symplectic representations</span></a></li><li><a href="#item-V-17-6"><span>Example V.17.6</span><span>Equal dimensions and opposite central signs</span></a></li><li><a href="#item-V-17-7"><span>Example V.17.7</span><span>Distinct traces on a single element</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

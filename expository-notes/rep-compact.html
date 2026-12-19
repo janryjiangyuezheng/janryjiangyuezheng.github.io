@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="VIII.2"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-real">Vol. VIII · Compact and real groups</a></p>
  <p class="context">Lecture VIII.2 · Representations of Compact and Real Reductive Groups · Original Ch. 23</p><h1>Peter–Weyl theory and spherical harmonics</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-real">Volume VIII</a><a href="rep-real.html">← Previous VIII.1</a><a href="rep-circle.html">Next → VIII.3</a></div>
-        <div><a href="representation-theory.html#chapter-compact">Original order</a><a href="rep-real.html">← Ch. 22</a><a href="rep-loops.html">Ch. 24 →</a></div></nav><div class="paper-jump"><a href="representation-theory.pdf#page=47">Original PDF · Ch. 23, p. 47 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+        <div><a href="representation-theory.html#chapter-compact">Original order</a><a href="rep-real.html">← Ch. 22</a><a href="rep-loops.html">Ch. 24 →</a></div></nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=187">Complete PDF · p. 187 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=47">Original edition · Ch. 23, p. 47 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(14)</span></summary><ol><li><a href="#item-VIII-2-1"><span>Theorem VIII.2.1</span><span>Haar probability <small>cited</small></span></a></li><li><a href="#item-VIII-2-2"><span>Definition VIII.2.2</span><span>Averaging operator</span></a></li><li><a href="#item-VIII-2-3"><span>Lemma VIII.2.3</span><span>Projection and complete reducibility</span></a></li><li><a href="#item-VIII-2-4"><span>Theorem VIII.2.4</span><span>Schur orthogonality</span></a></li><li><a href="#item-VIII-2-5"><span>Theorem VIII.2.5</span><span>Peter–Weyl completeness <small>cited</small></span></a></li><li><a href="#item-VIII-2-6"><span>Example VIII.2.6</span><span>Density for the rotation group</span></a></li><li><a href="#item-VIII-2-7"><span>Notation VIII.2.7</span><span>The sphere as a quotient</span></a></li><li><a href="#item-VIII-2-8"><span>Proposition VIII.2.8</span><span>One copy of each rotation type</span></a></li><li><a href="#item-VIII-2-9"><span>Definition VIII.2.9</span><span>Spherical harmonics</span></a></li><li><a href="#item-VIII-2-10"><span>Proposition VIII.2.10</span><span>The polynomial model</span></a></li><li><a href="#item-VIII-2-11"><span>Corollary VIII.2.11</span><span>Angular eigenvalues</span></a></li><li><a href="#item-VIII-2-12"><span>Theorem VIII.2.12</span><span>Radial Coulomb spectrum <small>cited</small></span></a></li><li><a href="#item-VIII-2-13"><span>Example VIII.2.13</span><span>The first two levels</span></a></li><li><a href="#item-VIII-2-14"><span>Remark VIII.2.14</span><span>Evaluation on continuous functions</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -380,7 +394,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=206">Complete PDF · p. 206 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(5)</span></summary><ol><li><a href="#item-IX-3-1"><span>Definition IX.3.1</span><span>Sphere indicators and adjacency</span></a></li><li><a href="#item-IX-3-2"><span>Lemma IX.3.2</span><span>The first return</span></a></li><li><a href="#item-IX-3-3"><span>Proposition IX.3.3</span><span>The radial recurrence</span></a></li><li><a href="#item-IX-3-4"><span>Example IX.3.4</span><span>Three steps on the trivalent tree</span></a></li><li><a href="#item-IX-3-5"><span>Theorem IX.3.5</span><span>The spherical Hecke algebra for the tree</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

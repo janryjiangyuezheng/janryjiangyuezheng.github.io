@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -380,7 +394,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=31">Original PDF · Ch. 15, p. 31 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=124">Complete PDF · p. 124 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=31">Original edition · Ch. 15, p. 31 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(8)</span></summary><ol><li><a href="#item-V-15-1"><span>Notation V.15.1</span><span>Weights of the defining module and its dual</span></a></li><li><a href="#item-V-15-2"><span>Example V.15.2</span><span>The hexagon and its center</span></a></li><li><a href="#item-V-15-3"><span>Definition V.15.3</span><span>Mixed tensors and contraction</span></a></li><li><a href="#item-V-15-4"><span>Proposition V.15.4</span><span>The traceless tensor model</span></a></li><li><a href="#item-V-15-5"><span>Example V.15.5</span><span>The first contraction with two vector slots</span></a></li><li><a href="#item-V-15-6"><span>Proposition V.15.6</span><span>Two adjoint summands in the tensor cube</span></a></li><li><a href="#item-V-15-7"><span>Definition V.15.7</span><span>Two multiplicities</span></a></li><li><a href="#item-V-15-8"><span>Example V.15.8</span><span>Four zero weights in the mixed summand</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

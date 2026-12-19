@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="XI.3"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-geometric">Vol. XI · Geometric methods</a></p>
  <p class="context">Lecture XI.3 · Geometric Representation Theory</p><h1>Lattice convolution and the tensor square in geometric Satake</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-geometric">Volume XI</a><a href="rep-components.html">← Previous XI.2</a></div>
-        </nav><div class="rep-tools">
+        </nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=235">Complete PDF · p. 235 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(10)</span></summary><ol><li><a href="#item-XI-3-1"><span>Definition XI.3.1</span><span>Lattice and affine Grassmannian</span></a></li><li><a href="#item-XI-3-2"><span>Definition XI.3.2</span><span>Two-step convolution space</span></a></li><li><a href="#item-XI-3-3"><span>Lemma XI.3.3</span><span>A smooth projective surface</span></a></li><li><a href="#item-XI-3-4"><span>Proposition XI.3.4</span><span>Fibers over the two endpoint types</span></a></li><li><a href="#item-XI-3-5"><span>Definition XI.3.5</span><span>Relevant strata</span></a></li><li><a href="#item-XI-3-6"><span>Proposition XI.3.6</span><span>Both strata are relevant</span></a></li><li><a href="#item-XI-3-7"><span>Theorem XI.3.7</span><span>Semismall decomposition theorem <small>cited</small></span></a></li><li><a href="#item-XI-3-8"><span>Corollary XI.3.8</span><span>A single summand at the exceptional point</span></a></li><li><a href="#item-XI-3-9"><span>Theorem XI.3.9</span><span>Geometric Satake for the general linear group <small>cited</small></span></a></li><li><a href="#item-XI-3-10"><span>Example XI.3.10</span><span>Recovering the determinant</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -380,7 +394,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=160">Complete PDF · p. 160 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(6)</span></summary><ol><li><a href="#item-VI-3-1"><span>Definition VI.3.1</span><span>Frobenius twist</span></a></li><li><a href="#item-VI-3-2"><span>Proposition VI.3.2</span><span>The orbit of a pure power</span></a></li><li><a href="#item-VI-3-3"><span>Remark VI.3.3</span><span>Linearizing the power map</span></a></li><li><a href="#item-VI-3-4"><span>Theorem VI.3.4</span><span>The first symmetric power with a proper Frobenius submodule</span></a></li><li><a href="#item-VI-3-5"><span>Example VI.3.5</span><span>Detecting the extension with one shear</span></a></li><li><a href="#item-VI-3-6"><span>Remark VI.3.6</span><span>A second finite-group invariant</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

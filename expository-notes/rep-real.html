@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="VIII.1"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-real">Vol. VIII · Compact and real groups</a></p>
  <p class="context">Lecture VIII.1 · Representations of Compact and Real Reductive Groups · Original Ch. 22</p><h1>Real forms and quaternionic representations</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-real">Volume VIII</a><a href="rep-compact.html">Next → VIII.2</a></div>
-        <div><a href="representation-theory.html#chapter-real">Original order</a><a href="rep-exceptional.html">← Ch. 21</a><a href="rep-compact.html">Ch. 23 →</a></div></nav><div class="paper-jump"><a href="representation-theory.pdf#page=45">Original PDF · Ch. 22, p. 45 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+        <div><a href="representation-theory.html#chapter-real">Original order</a><a href="rep-exceptional.html">← Ch. 21</a><a href="rep-compact.html">Ch. 23 →</a></div></nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=183">Complete PDF · p. 183 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=45">Original edition · Ch. 22, p. 45 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(12)</span></summary><ol><li><a href="#item-VIII-1-1"><span>Definition VIII.1.1</span><span>Real form of a Lie algebra</span></a></li><li><a href="#item-VIII-1-2"><span>Lemma VIII.1.2</span><span>An involution determines a real form</span></a></li><li><a href="#item-VIII-1-3"><span>Example VIII.1.3</span><span>Split and compact forms</span></a></li><li><a href="#item-VIII-1-4"><span>Definition VIII.1.4</span><span>Real and quaternionic structures</span></a></li><li><a href="#item-VIII-1-5"><span>Proposition VIII.1.5</span><span>Parity for the compact rank-one group</span></a></li><li><a href="#item-VIII-1-6"><span>Definition VIII.1.6</span><span>Self-duality and the indicator</span></a></li><li><a href="#item-VIII-1-7"><span>Lemma VIII.1.7</span><span>The sign of an invariant form</span></a></li><li><a href="#item-VIII-1-8"><span>Theorem VIII.1.8</span><span>Frobenius–Schur indicator</span></a></li><li><a href="#item-VIII-1-9"><span>Example VIII.1.9</span><span>A genuine zero</span></a></li><li><a href="#item-VIII-1-10"><span>Example VIII.1.10</span><span>A real character without a real model</span></a></li><li><a href="#item-VIII-1-11"><span>Example VIII.1.11</span><span>A fixed basis in degree two</span></a></li><li><a href="#item-VIII-1-12"><span>Remark VIII.1.12</span><span>The role of compactness</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="IV.3"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-modular">Vol. IV · Modular representations</a></p>
  <p class="context">Lecture IV.3 · Modular Representation Theory</p><h1>Brauer characters, decomposition numbers and blocks of S₃</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-modular">Volume IV</a><a href="rep-covers.html">← Previous IV.2</a><a href="rep-defining.html">Next → IV.4</a></div>
-        </nav><div class="rep-tools">
+        </nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=63">Complete PDF · p. 63 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(8)</span></summary><ol><li><a href="#item-IV-3-1"><span>Definition IV.3.1</span><span>Brauer character for the triangle</span></a></li><li><a href="#item-IV-3-2"><span>Lemma IV.3.2</span><span>Recovering the two composition multiplicities</span></a></li><li><a href="#item-IV-3-3"><span>Definition IV.3.3</span><span>Decomposition numbers</span></a></li><li><a href="#item-IV-3-4"><span>Proposition IV.3.4</span><span>The decomposition matrix in characteristic three</span></a></li><li><a href="#item-IV-3-5"><span>Remark IV.3.5</span><span>The off-diagonal information is lost</span></a></li><li><a href="#item-IV-3-6"><span>Definition IV.3.6</span><span>Cartan matrix and blocks</span></a></li><li><a href="#item-IV-3-7"><span>Proposition IV.3.7</span><span>A single block</span></a></li><li><a href="#item-IV-3-8"><span>Remark IV.3.8</span><span>The general factorization</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

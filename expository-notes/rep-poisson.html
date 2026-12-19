@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="V.21"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-lie">Vol. V · Lie groups and algebras</a></p>
  <p class="context">Lecture V.21 · Lie Groups and Lie Algebras · Original Ch. 25</p><h1>Lie–Poisson brackets and the Toda lattice</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-lie">Volume V</a><a href="rep-exceptional.html">← Previous V.20</a></div>
-        <div><a href="representation-theory.html#chapter-poisson">Original order</a><a href="rep-loops.html">← Ch. 24</a><a href="rep-triangle.html">Ch. 26 →</a></div></nav><div class="paper-jump"><a href="representation-theory.pdf#page=51">Original PDF · Ch. 25, p. 51 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+        <div><a href="representation-theory.html#chapter-poisson">Original order</a><a href="rep-loops.html">← Ch. 24</a><a href="rep-triangle.html">Ch. 26 →</a></div></nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=146">Complete PDF · p. 146 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=51">Original edition · Ch. 25, p. 51 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(11)</span></summary><ol><li><a href="#item-V-21-1"><span>Definition V.21.1</span><span>The positive Lie–Poisson bracket</span></a></li><li><a href="#item-V-21-2"><span>Proposition V.21.2</span><span>Commutators and leading symbols</span></a></li><li><a href="#item-V-21-3"><span>Example V.21.3</span><span>A quadratic symbol</span></a></li><li><a href="#item-V-21-4"><span>Remark V.21.4</span><span>The zero fiber of the Rees algebra</span></a></li><li><a href="#item-V-21-5"><span>Definition V.21.5</span><span>The open three-particle system</span></a></li><li><a href="#item-V-21-6"><span>Proposition V.21.6</span><span>The reduced bracket and equations of motion</span></a></li><li><a href="#item-V-21-7"><span>Definition V.21.7</span><span>Lax matrices for the open chain</span></a></li><li><a href="#item-V-21-8"><span>Proposition V.21.8</span><span>Matrix form of the equations</span></a></li><li><a href="#item-V-21-9"><span>Theorem V.21.9</span><span>Isospectral evolution</span></a></li><li><a href="#item-V-21-10"><span>Example V.21.10</span><span>A scattering trajectory</span></a></li><li><a href="#item-V-21-11"><span>Corollary V.21.11</span><span>Traces without eigenvectors</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

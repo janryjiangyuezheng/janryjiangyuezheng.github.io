@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -388,7 +402,7 @@
         if (turn) turn.replaceWith(menu.cloneNode(true))
       })
     })()
-  </script><div class="paper-jump"><a href="representation-theory.pdf#page=55">Original PDF · Ch. 27, p. 55 ↗</a><a href="representation-theory.pdf" download>Download original · 30 chapters ↓</a></div><div class="rep-tools">
+  </script><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=39">Complete PDF · p. 39 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a><a class="original-page" href="representation-theory.pdf#page=55">Original edition · Ch. 27, p. 55 ↗</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(8)</span></summary><ol><li><a href="#item-III-2-1"><span>Definition III.2.1</span><span>Character and class function</span></a></li><li><a href="#item-III-2-2"><span>Lemma III.2.2</span><span>The fixed-vector formula</span></a></li><li><a href="#item-III-2-3"><span>Notation III.2.3</span><span>Hermitian product on class functions</span></a></li><li><a href="#item-III-2-4"><span>Theorem III.2.4</span><span>Character orthogonality</span></a></li><li><a href="#item-III-2-5"><span>Corollary III.2.5</span><span>The norm test</span></a></li><li><a href="#item-III-2-6"><span>Proposition III.2.6</span><span>Completeness of irreducible characters</span></a></li><li><a href="#item-III-2-7"><span>Example III.2.7</span><span>The tensor square of the standard plane</span></a></li><li><a href="#item-III-2-8"><span>Remark III.2.8</span><span>Where semisimplicity enters</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>

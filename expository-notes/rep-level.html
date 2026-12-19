@@ -41,6 +41,22 @@
 .rep-reading .lecture-order > div > a:first-child {
   color: var(--muted);
 }
+.rep-reading .chapter-header .paper-jump {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0.6rem 0;
+}
+.rep-reading .paper-jump a + a {
+  margin-left: 0;
+}
+.rep-reading .paper-jump .complete-page {
+  font-weight: 620;
+}
+.rep-reading .paper-jump .original-page {
+  color: var(--muted);
+}
 .rep-reading .lecture-lead {
   color: var(--accent);
   font: italic 1.28rem/1.44 var(--serif);
@@ -103,14 +119,12 @@
   .rep-reading .lecture-order {
     gap: 0 0.7rem;
   }
-  .rep-reading .chapter-header .paper-jump {
-    flex-wrap: wrap;
-  }
   .rep-reading .lecture-lead {
     font-size: 1.15rem;
   }
 }
 @media print {
+  .rep-reading .chapter-header .paper-jump,
   .lecture-order {
     display: none !important;
   }
@@ -317,7 +331,7 @@
     <main class="reading chapter rep-reading">
  <header class="chapter-header" data-lecture="VII.2"><p class="metadata"><a href="representation-theory.html">Representation Theory</a><a class="volume-back" href="representation-theory.html#v-quantum">Vol. VII · Loops &amp; quantum groups</a></p>
  <p class="context">Lecture VII.2 · Infinite-Dimensional Lie Algebras and Quantum Groups</p><h1>Integrable highest weights of affine sl₂ at level one</h1><nav class="lecture-order" aria-label="Lecture order"><div><a href="representation-theory.html#v-quantum">Volume VII</a><a href="rep-loops.html">← Previous VII.1</a><a href="rep-quantum.html">Next → VII.3</a></div>
-        </nav><div class="rep-tools">
+        </nav><div class="paper-jump"><a class="complete-page" href="representation-theory-complete.pdf#page=174">Complete PDF · p. 174 ↗</a><a href="representation-theory-complete.pdf" download>Download all 67 lectures ↓</a></div><div class="rep-tools">
 <details class="rep-index"><summary>Definitions and results <span>(10)</span></summary><ol><li><a href="#item-VII-2-1"><span>Definition VII.2.1</span><span>The untwisted affine algebra</span></a></li><li><a href="#item-VII-2-2"><span>Notation VII.2.2</span><span>Level and normalization</span></a></li><li><a href="#item-VII-2-3"><span>Lemma VII.2.3</span><span>An infinite string of oscillators</span></a></li><li><a href="#item-VII-2-4"><span>Notation VII.2.4</span><span>Choice of positive directions</span></a></li><li><a href="#item-VII-2-5"><span>Proposition VII.2.5</span><span>Simple triples and generation</span></a></li><li><a href="#item-VII-2-6"><span>Definition VII.2.6</span><span>Integrable highest weight module</span></a></li><li><a href="#item-VII-2-7"><span>Lemma VII.2.7</span><span>The lengths of the simple strings</span></a></li><li><a href="#item-VII-2-8"><span>Theorem VII.2.8</span><span>Integrable highest weight classification <small>cited</small></span></a></li><li><a href="#item-VII-2-9"><span>Corollary VII.2.9</span><span>Counting the labels at a fixed level</span></a></li><li><a href="#item-VII-2-10"><span>Example VII.2.10</span><span>Level one</span></a></li></ol></details>
 <button hidden type="button" class="proofs-toggle">Hide all proofs</button>
 </div></header>
