@@ -379,9 +379,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     @media screen and (max-width: 35rem) {
       :root { --prose: 415 1.165rem/1.55 var(--display); --technical: 400 1.085rem/1.64 var(--serif); --guide: 400 .992rem/1.71 var(--sans); }
-      .sitehead { gap: .4rem; padding-block: .68rem; }
+      .sitehead { flex-wrap: wrap; gap: .4rem; padding-block: .68rem; }
       .identity a { gap: .38rem; }
-      .collection, .metadata { font-size: .67rem; letter-spacing: .078em; }
+      .collection, .metadata { font-size: .75rem; letter-spacing: .06em; }
       .metadata, .metadata span + span { gap: .58rem; }
       .metadata span + span::before { width: 1.4rem; }
       .titleblock { margin: 1.76rem 0 1.44rem; }
@@ -400,8 +400,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     @media screen and (max-width: 22rem) {
       .frame { width: calc(100% - 2rem); }
-      .collection { display: none; }
-      .metadata { font-size: .61rem; }
       .metadata span + span::before { width: .84rem; }
     }
     @media print {
@@ -794,7 +792,7 @@ html:has(#note-panel[open]) { overflow: hidden; }
 @media screen and (max-width: 23.5rem) {
   .sitehead { flex-wrap: wrap; }
   .identity { font-size: 1.03rem; }
-  .collection { display: block; font-size: .63rem; letter-spacing: .055em; }
+  .collection { letter-spacing: .055em; }
 }
 @media screen and (max-width: 23rem) {
   .metadata span + span::before { display: none; }

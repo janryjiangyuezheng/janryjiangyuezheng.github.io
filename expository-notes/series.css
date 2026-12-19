@@ -33,7 +33,7 @@
 .page-turn small,
 .label {
   display: block;
-  font: 580 0.74rem/1.5 var(--sans);
+  font: 580 0.78rem/1.5 var(--sans);
   letter-spacing: 0.102em;
   text-transform: uppercase;
   color: var(--ochre);
@@ -425,7 +425,8 @@
   }
   .contents-title span,
   .smalltitle {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
   }
   .bookpart {
     padding: 1.1rem 0 1.4rem;
