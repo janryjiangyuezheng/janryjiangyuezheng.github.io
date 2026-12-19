@@ -130,8 +130,8 @@
 </header>
 <section aria-labelledby="abstract" class="geo-guide">
     <div class="preface">
-      <h2 class="smalltitle" id="abstract">How to read these notes</h2>
-      <div><p>There are two starting points. With multivariable calculus and linear algebra, begin with manifolds in Part I. With point-set topology and basic group theory, begin with loops in Part II. The two approaches meet in Part III, where integration relates differential forms to topological invariants.</p>
+      <h2 class="smalltitle" id="abstract"><span id="topics">Topics Covered</span></h2>
+      <div><p>These notes connect the geometry of smooth manifolds with algebraic topology through integration and de Rham cohomology. Applications include characteristic classes and the cohomology of Lie groups.</p>
         <div class="booklinks">
           <a class="start" href="geo-charts.html">Start Part I <span>→</span></a>
           <a href="geo-loops.html">Start Part II →</a>
@@ -139,6 +139,9 @@
           <a href="geometry-and-topology.pdf" download>PDF · 250 pages ↓</a>
         </div>
         <p id="continue" hidden><a id="saved"></a></p>
+        <details class="assume"><summary>Prerequisites and reading order</summary>
+          <p>There are two starting points. With multivariable calculus and linear algebra, begin with manifolds in Part I. With point-set topology and basic group theory, begin with loops in Part II. The two approaches meet in Part III, where integration relates differential forms to topological invariants.</p>
+        </details>
       </div>
     </div>
     <div class="geo-part">
@@ -396,6 +399,11 @@
     requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
   }
   toc.querySelector('.actions').hidden=false;
+  // A filter may have hidden the current target without changing the URL.
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('.topic-list a');
+    if(link && link.hash===location.hash && find(link.hash.slice(1))?.hidden)jump()
+  });
   window.addEventListener('hashchange',jump);jump();adjust()
  })()
  </script>

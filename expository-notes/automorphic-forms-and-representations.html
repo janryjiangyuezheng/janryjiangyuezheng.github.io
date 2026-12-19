@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Janry Zheng">
   <title>Automorphic Forms and Representations · Janry Zheng</title>
-  <meta name="description" content="Follow a weight-two newform from its Fourier expansion to its local components, Galois representation and a congruence on a quaternion algebra. The final part studies lattices in local types and Taylor–Wiles patching.">
+  <meta name="description" content="A weight-two newform of level 11 connects Hecke operators, automorphic representations, quaternion algebras and Galois representations.">
   <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
   <script>
     // Honour the colour preference set on the main site, including system mode.
@@ -276,12 +276,18 @@
  <svg class="frontispiece" role="img" aria-label="The Hecke correspondence at two. Class A has one loop and two arrows to B. Class B has three arrows to A." viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="1.8"><path d="M53 72 C-4 86 8 13 51 63 M46 52 L51 63 39 60"/><path d="M65 70 Q116 7 169 70 M158 66 L169 70 167 59"/><path stroke="var(--ochre)" d="M169 84 Q116 147 65 84 M67 95 L65 84 76 88"/></g><circle cx="59" cy="77" r="5" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/><circle cx="175" cy="77" r="5" stroke-width="1.7" fill="var(--paper)" stroke="currentColor"/><text x="24" y="39" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">1</text><text x="116" y="28" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">2</text><text x="116" y="137" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">3</text><text x="48" y="103" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">A</text><text x="186" y="103" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">B</text></svg>
 </header>
 <div class="preface">
- <div><h2 class="smalltitle" id="abstract">Overview</h2>
+ <div><h2 class="smalltitle" id="abstract"><span id="topics">Topics Covered</span></h2>
  <p class="af-status">8 parts · 32 chapter plans<br>Full chapters to follow</p></div>
- <div><p>Why does the coefficient <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span> of a modular form of level <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn></mrow><annotation encoding="application/x-tex">11</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">11</span></span></span></span> reappear as an eigenvalue of a matrix counting neighbors? We follow one form through the adèles, separate its local components and recover a polynomial of Frobenius. On a quaternion algebra the same eigenvalue leads to a question about integral lattices.</p>
+ <div><p>This outline follows a weight-two newform of level 11 from its Fourier coefficients to its local components and Galois representation.</p>
  <nav class="booklinks" aria-label="Guide to the series">
  <a class="start" href="#chapters">Chapter outline <span>↓</span></a>
  <a href="#paths">Reading paths ↓</a><a href="#two-classes">Try a prime ↓</a><a href="#bibliography">References ↓</a></nav>
+ <ul class="topic-list"><li><a href="#part-primes"><strong>Modular forms on the adèles</strong></a><span class="topic-separator"> — </span>Fourier coefficients, weight, level and adelization.</li>
+<li><a href="#part-factors"><strong>Local representations</strong></a><span class="topic-separator"> — </span>Hecke operators, newvectors, Whittaker models and multiplicity one.</li>
+<li><a href="#part-euler"><strong>Euler products</strong></a><span class="topic-separator"> — </span>Local factors, Rankin–Selberg integrals and functoriality.</li>
+<li><a href="#part-quaternions"><strong>Quaternion algebras</strong></a><span class="topic-separator"> — </span>Brandt matrices and the Jacquet–Langlands correspondence.</li>
+<li><a href="#part-galois"><strong>Galois representations</strong></a><span class="topic-separator"> — </span>Frobenius polynomials and local–global compatibility.</li>
+<li><a href="#part-lattices"><strong>Integral structures</strong></a><span class="topic-separator"> — </span>Lattices in local types, Taylor–Wiles patching and Breuil’s lattice conjecture.</li></ul>
  <details class="assume"><summary>Prerequisites and reading order</summary>
  <p>These notes are for graduate students familiar with linear algebra, elementary number theory, finite group representations and holomorphic functions. We build the local fields and adèles needed for the first examples over the rationals.</p><p>Part I uses Fourier analysis for the functional equation. Parts II–IV introduce smooth representations, Haar measure on compact open subgroups and the real group action as needed. Part V can be read separately after Part IV.</p><p>For Parts VI–VIII bring Galois theory, discrete valuation rings and tensor products. We recall the geometric meaning of a modular curve and state the cohomological inputs. The last three chapters also use local rings, completions and the language of deformations.</p>
  <p>Parts I–IV form the core. The examples, exercises, hints and references below can be used directly. The proof descriptions indicate the intended scope of the chapters.</p>
@@ -752,6 +758,11 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
     requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
   }
   toc.querySelector('.actions').hidden=false;
+  // A filter may have hidden the current target without changing the URL.
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('.topic-list a');
+    if(link && link.hash===location.hash && find(link.hash.slice(1))?.hidden)jump()
+  });
   window.addEventListener('hashchange',jump);jump();adjust()
  })()
  </script><aside class="af-block" id="further"><h2>Further directions</h2><div>

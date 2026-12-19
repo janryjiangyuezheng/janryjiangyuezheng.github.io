@@ -51,6 +51,45 @@
   font: 425 1.36rem/1.48 var(--display);
   text-wrap: pretty;
 }
+#abstract,
+#topics,
+.part-group {
+  scroll-margin-top: 4rem;
+}
+.topic-list {
+  margin: 1rem 0 1.35rem;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+  font: 400 1.04rem/1.52 var(--serif);
+  text-wrap: pretty;
+}
+.topic-list li {
+  padding-inline-start: 0.2rem;
+}
+.topic-list li + li {
+  margin-top: 0.66rem;
+}
+.topic-list li::marker {
+  color: var(--ochre);
+}
+.topic-list a {
+  color: var(--accent);
+  text-underline-offset: 0.16em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.topic-list strong {
+  font: 650 1.075em/1.35 var(--display);
+}
+.topic-list a:hover,
+.topic-list a:focus-visible {
+  text-decoration-color: currentColor;
+}
+.topic-list + h3.smalltitle {
+  margin-bottom: 0.5rem;
+}
+.preface h3 + .topic-list {
+  margin-top: 0;
+}
 .booklinks {
   display: flex;
   align-items: center;
@@ -363,6 +402,18 @@
   .preface p {
     font-size: 1.19rem;
     line-height: 1.46;
+  }
+  .topic-list {
+    font-size: 1rem;
+    margin-top: 0.85rem;
+  }
+  .topic-list a {
+    display: block;
+    width: fit-content;
+    margin-bottom: 0.12rem;
+  }
+  .topic-separator {
+    display: none;
   }
   .preface .assume p {
     font-size: 0.97rem;

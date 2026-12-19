@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Janry Zheng">
   <title>Representation Theory · Janry Zheng</title>
-  <meta name="description" content="The current chapters cover Lie theory and finite group representations, with an emphasis on highest weights, characters and tensor products.">
+  <meta name="description" content="The available chapters focus on Lie theory and finite group representations, with applications to tensor products and harmonic analysis.">
   <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
   <script>
     // Honour the colour preference set on the main site, including system mode.
@@ -78,6 +78,45 @@
   margin: 0;
   font: 425 1.36rem/1.48 var(--display);
   text-wrap: pretty;
+}
+#abstract,
+#topics,
+.part-group {
+  scroll-margin-top: 4rem;
+}
+.topic-list {
+  margin: 1rem 0 1.35rem;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+  font: 400 1.04rem/1.52 var(--serif);
+  text-wrap: pretty;
+}
+.topic-list li {
+  padding-inline-start: 0.2rem;
+}
+.topic-list li + li {
+  margin-top: 0.66rem;
+}
+.topic-list li::marker {
+  color: var(--ochre);
+}
+.topic-list a {
+  color: var(--accent);
+  text-underline-offset: 0.16em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.topic-list strong {
+  font: 650 1.075em/1.35 var(--display);
+}
+.topic-list a:hover,
+.topic-list a:focus-visible {
+  text-decoration-color: currentColor;
+}
+.topic-list + h3.smalltitle {
+  margin-bottom: 0.5rem;
+}
+.preface h3 + .topic-list {
+  margin-top: 0;
 }
 .booklinks {
   display: flex;
@@ -391,6 +430,18 @@
   .preface p {
     font-size: 1.19rem;
     line-height: 1.46;
+  }
+  .topic-list {
+    font-size: 1rem;
+    margin-top: 0.85rem;
+  }
+  .topic-list a {
+    display: block;
+    width: fit-content;
+    margin-bottom: 0.12rem;
+  }
+  .topic-separator {
+    display: none;
   }
   .preface .assume p {
     font-size: 0.97rem;
@@ -1266,9 +1317,6 @@ html {
 .rep-book .preface {
   margin-bottom: 1.6rem;
 }
-.rep-book #continue {
-  margin: -0.65rem 0 1.08rem;
-}
 .rep-book .rep-nav {
   position: sticky;
   top: 0;
@@ -1840,10 +1888,17 @@ html {
  <svg class="frontispiece" role="img" aria-label="Six roots of type A₂ around a zero weight of multiplicity two" viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(110 77)"><path d="M0 0L57 -33V33Z" fill="var(--ochre)" stroke="none" fill-opacity=".13"/><g transform="rotate(0)"><path d="M0 0H66L33 57.16" stroke-width="1.35"/><path d="M0 0L64.95 37.5" stroke-dasharray="3 4" stroke-opacity=".5"/><circle cx="66" cy="0" r="4.1" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/></g><g transform="rotate(60)"><path d="M0 0H66L33 57.16" stroke-width="1.35"/><path d="M0 0L64.95 37.5" stroke-dasharray="3 4" stroke-opacity=".5"/><circle cx="66" cy="0" r="4.1" stroke-width="1.7" fill="var(--paper)" stroke="currentColor"/></g><g transform="rotate(120)"><path d="M0 0H66L33 57.16" stroke-width="1.35"/><path d="M0 0L64.95 37.5" stroke-dasharray="3 4" stroke-opacity=".5"/><circle cx="66" cy="0" r="4.1" stroke-width="1.7" fill="var(--paper)" stroke="currentColor"/></g><g transform="rotate(180)"><path d="M0 0H66L33 57.16" stroke-width="1.35"/><path d="M0 0L64.95 37.5" stroke-dasharray="3 4" stroke-opacity=".5"/><circle cx="66" cy="0" r="4.1" stroke-width="1.7" fill="var(--paper)" stroke="currentColor"/></g><g transform="rotate(240)"><path d="M0 0H66L33 57.16" stroke-width="1.35"/><path d="M0 0L64.95 37.5" stroke-dasharray="3 4" stroke-opacity=".5"/><circle cx="66" cy="0" r="4.1" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/></g><g transform="rotate(300)"><path d="M0 0H66L33 57.16" stroke-width="1.35"/><path d="M0 0L64.95 37.5" stroke-dasharray="3 4" stroke-opacity=".5"/><circle cx="66" cy="0" r="4.1" stroke-width="1.7" fill="var(--paper)" stroke="currentColor"/></g><circle cx="0" cy="0" r="7" stroke-width="1.7" fill="var(--paper)" stroke="currentColor"/><circle cx="0" cy="0" r="2.4" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/></g><text x="193" y="81" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">α₁</text><text x="64" y="11" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">α₂</text></svg>
 </header>
 <div class="preface">
- <h2 class="smalltitle" id="abstract">Abstract</h2>
- <div><p>The current chapters cover Lie groups and Lie algebras, highest weight theory, finite group characters and Schur–Weyl duality. Planned topics include modular, <span class="together"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>-adic</span> and geometric representation theory, quantum groups and tensor categories.</p></div>
+ <h2 class="smalltitle" id="abstract"><span id="topics">Topics Covered</span></h2>
+ <div><p>These chapters introduce finite group representations through the symmetries of a triangle and Lie theory through rotations in three dimensions.</p>
+ <div class="booklinks"><a class="start" href="rep-rotations.html">Start reading <span>→</span></a><a href="#chapters">Contents ↓</a><a href="representation-theory.pdf" title="Lie theory and the finite group companion" download>PDF · 63 pages ↓</a></div>
+ <p id="continue" hidden><a id="saved"></a></p>
+ <ul class="topic-list"><li><a href="#v-finite"><strong>Finite groups</strong></a><span class="topic-separator"> — </span>Characters, induction and the branching rule for symmetric groups.</li>
+<li><a href="#v-lie"><strong>Lie groups and Lie algebras</strong></a><span class="topic-separator"> — </span>Root systems, highest weights, Weyl’s character formula and spin representations.</li>
+<li><a href="#v-algebraic"><strong>Algebraic groups</strong></a><span class="topic-separator"> — </span>Determinant twists, Schur functors and Schur–Weyl duality.</li>
+<li><a href="#v-quantum"><strong>Loop algebras</strong></a><span class="topic-separator"> — </span>A central extension constructed from residues.</li>
+<li><a href="#v-real"><strong>Compact and real groups</strong></a><span class="topic-separator"> — </span>Real and quaternionic structures, the Peter–Weyl theorem and spherical harmonics.</li></ul>
+ </div>
 </div>
-<p id="continue" hidden><a id="saved"></a></p>
 <nav class="rep-nav" aria-label="Representation Theory"><a href="#volumes" aria-label="Volumes">Volumes</a>
 <a href="#routes" aria-label="Reading paths"><span class="long-name">Reading paths</span><span class="compact-name">Paths</span></a>
 <a href="#gl2" aria-label="The Many Lives of GL₂"><span class="long-name">The Many Lives of GL₂</span><span class="compact-name">GL₂</span></a>
@@ -2436,6 +2491,11 @@ html {
     requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
   }
   toc.querySelector('.actions').hidden=false;
+  // A filter may have hidden the current target without changing the URL.
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('.topic-list a');
+    if(link && link.hash===location.hash && find(link.hash.slice(1))?.hidden)jump()
+  });
   window.addEventListener('hashchange',jump);jump();adjust()
  })()
  </script>
@@ -2498,7 +2558,7 @@ html {
     }
     picker.value = volume
     if (target?.matches('.volume, [data-rep-view]')) {
-      if (panel.getBoundingClientRect().top < nav.offsetHeight)
+      if (target.matches('.volume, #chapters') || panel.getBoundingClientRect().top < nav.offsetHeight)
         panel.scrollIntoView({ block: 'start' })
     } else if (
       target?.closest('[data-rep-view]') &&

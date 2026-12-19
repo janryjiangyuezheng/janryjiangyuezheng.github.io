@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Janry Zheng">
   <title>Perfectoid Spaces · Janry Zheng</title>
-  <meta name="description" content="The series introduces adic spaces and tilting, with applications to perfectoid covers and Hodge–Tate comparison on the torus.">
+  <meta name="description" content="This outline introduces adic spaces and tilting, with an application to Hodge–Tate comparison on a torus.">
   <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
   <script>
     // Honour the colour preference set on the main site, including system mode.
@@ -44,11 +44,15 @@
  <svg class="frontispiece" role="img" aria-label="Concentric discs for the two Gauss norms." viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="98" cy="78" r="63" stroke-width="1.6"/><circle cx="98" cy="78" r="28" fill="var(--tint)" stroke="var(--ochre)" stroke-width="1.6"/><path d="M98 78L161 78" stroke-dasharray="3 3"/><circle cx="98" cy="78" r="2" stroke-width="1.7" fill="var(--paper)" stroke="currentColor"/><circle cx="126" cy="78" r="4" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/><circle cx="161" cy="78" r="4" stroke-width="1.7" fill="var(--paper)" stroke="currentColor"/><text x="180" y="82" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">1</text><text x="130" y="63" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">|p|</text></svg>
 </header>
 <div class="preface">
- <h2 class="smalltitle" id="abstract">Abstract</h2>
- <div><p>We introduce adic spaces through valuations and rational domains, then develop tilting for perfectoid fields and spaces. A perfectoid cover of the torus illustrates how Hodge–Tate comparison relates Kummer classes to logarithmic differentials.</p>
+ <h2 class="smalltitle" id="abstract"><span id="topics">Topics Covered</span></h2>
+ <div><p>This outline introduces adic spaces and tilting, with an application to Hodge–Tate comparison on a torus.</p>
  <div class="booklinks"><a class="start" href="#chapters">View outline <span>↓</span></a><a href="/expository-notes/perfectoid-spaces.html#chapter-perfectoid-disc">Try the root tower ↗</a></div>
- 
  <p id="continue" hidden><a id="saved"></a></p>
+ <ul class="topic-list"><li><a href="#part-valuations"><strong>Adic spaces</strong></a><span class="topic-separator"> — </span>Valuations, Huber pairs and points of the closed unit disc.</li>
+<li><a href="#part-disc"><strong>Rational domains</strong></a><span class="topic-separator"> — </span>Gauss norms and analytic functions on discs and annuli.</li>
+<li><a href="#part-fields"><strong>Perfectoid fields</strong></a><span class="topic-separator"> — </span>Constructing the tilt in characteristic <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>.</li>
+<li><a href="#part-spaces"><strong>Perfectoid spaces</strong></a><span class="topic-separator"> — </span>The perfectoid disc and tilting on affinoid charts.</li>
+<li><a href="#part-torus"><strong>Hodge–Tate comparison</strong></a><span class="topic-separator"> — </span>The Kummer tower on the torus and the logarithmic differential <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">d\log T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span>.</li></ul>
  <details class="assume"><summary>Prerequisites and reading order</summary><p>Begin with nonarchimedean fields and valuations. Parts I–II introduce adic spaces over <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">Q</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb Q_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.975em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> through the closed unit disc. In Parts III–V we work over <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mi mathvariant="double-struck">C</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">C=\mathbb C_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.975em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> and its tilt.</p><p>If you know Huber pairs and rational opens, start at Chapter 5. For the Fargues–Fontaine curve, read Chapters 5–8. For the Hodge–Tate calculation, continue to Chapters 9–10, which use basic étale cohomology.</p></details></div>
 </div>
 <div id="chapters">
@@ -180,6 +184,11 @@
     requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
   }
   toc.querySelector('.actions').hidden=false;
+  // A filter may have hidden the current target without changing the URL.
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('.topic-list a');
+    if(link && link.hash===location.hash && find(link.hash.slice(1))?.hidden)jump()
+  });
   window.addEventListener('hashchange',jump);jump();adjust()
  })()
  </script>

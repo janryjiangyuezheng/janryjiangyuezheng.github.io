@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Janry Zheng">
   <title>Complex Analysis · Janry Zheng</title>
-  <meta name="description" content="From a single contour integral, recover the value of a function, read off a Laurent coefficient and count the zeros inside a curve.">
+  <meta name="description" content="The available chapter covers the argument principle and Rouché’s theorem. The outline runs from complex differentiation to conformal maps.">
   <link rel="icon" type="image/svg+xml" href="/mathematics.svg">
   <script>
     // Honour the colour preference set on the main site, including system mode.
@@ -44,11 +44,13 @@
  <svg class="frontispiece" role="img" aria-label="A positively oriented contour encircling one pole." viewBox="0 0 220 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 82H212M92 148V6" opacity=".38"/><path d="M52 41C19 69 49 134 98 131S186 114 181 77S106 0 52 41Z" stroke-width="1.7"/><path d="M174 79l7-7 6 6" stroke-width="1.7"/><circle cx="125" cy="65" r="4" stroke-width="1.7" fill="var(--ochre)" stroke="var(--ochre)"/><text x="140" y="61" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">a</text><text x="50" y="26" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" text-anchor="middle" font-size="16">γ</text></svg>
 </header>
 <div class="preface">
- <h2 class="smalltitle" id="abstract">Abstract</h2>
- <div><p>Contour integration relates the local behavior of a holomorphic function to its values along a boundary. Cauchy’s formula and Laurent expansions lead to the residue theorem, the argument principle and Rouché’s theorem. Winding numbers also describe the obstruction to choosing a branch of the logarithm and connect zero counting with the geometry of conformal maps.</p>
- <div class="booklinks"><a class="start" href="complex-argument.html">Read Chapter 4 <span>→</span></a><a href="#chapters">Contents ↓</a></div>
- <div class="paper-jump"><a href="complex-analysis.pdf" download>Paper PDF · 7 pages ↓</a><br>The Argument Principle and Rouché’s Theorem</div>
+ <h2 class="smalltitle" id="abstract"><span id="topics">Topics Covered</span></h2>
+ <div><p>Chapter 4 is a self-contained draft on counting zeros with the argument principle and Rouché’s theorem. The other five chapters are outlined below.</p>
+ <div class="booklinks"><a class="start" href="complex-argument.html">Read Chapter 4 <span>→</span></a><a href="#chapters">Contents ↓</a><a href="complex-analysis.pdf" title="The Argument Principle and Rouché’s Theorem" download>Chapter 4 PDF · 7 pages ↓</a></div>
  <p id="continue" hidden><a id="saved"></a></p>
+ <ul class="topic-list"><li><a href="#part-integrals"><strong>Holomorphic functions</strong></a><span class="topic-separator"> — </span>The Cauchy–Riemann equations, contour integration and Cauchy’s integral formula.</li>
+<li><a href="#part-singularities"><strong>Singularities and zeros</strong></a><span class="topic-separator"> — </span>Laurent series, residues, winding numbers and zero counts.</li>
+<li><a href="#part-maps"><strong>Logarithms and conformal maps</strong></a><span class="topic-separator"> — </span>Branch cuts, analytic continuation and automorphisms of the disc.</li></ul>
  <details class="assume"><summary>Prerequisites and reading order</summary><p>Start with calculus on the real plane and integration along parametrized curves. Part II concentrates on computations. Part III returns to the geometry of maps.</p><p>The logarithm also gives a first example of a period in the opening chapter of The Fargues–Fontaine Curve.</p><p>Chapter 4 and its companion paper can be read independently with a working knowledge of contour integration and residues.</p></details></div>
 </div>
 <div id="chapters">
@@ -132,6 +134,11 @@
     requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
   }
   toc.querySelector('.actions').hidden=false;
+  // A filter may have hidden the current target without changing the URL.
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('.topic-list a');
+    if(link && link.hash===location.hash && find(link.hash.slice(1))?.hidden)jump()
+  });
   window.addEventListener('hashchange',jump);jump();adjust()
  })()
  </script>
